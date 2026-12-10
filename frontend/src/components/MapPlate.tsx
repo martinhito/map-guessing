@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import ChoroplethMap, { paletteVars } from "./ChoroplethMap";
 import { fetchBasemap } from "@/lib/api";
+import { rampVars } from "@/lib/ramp";
 import { Basemap, PuzzleResponse } from "@/lib/types";
 
 interface Props {
@@ -26,7 +27,6 @@ export default function MapPlate({ puzzle, answer, solved, sourceUrl, period }: 
   const [expanded, setExpanded] = useState(false);
   const [sourceShown, setSourceShown] = useState(false);
   const map = puzzle.map;
-  const plateNo = puzzle.number ? String(puzzle.number).padStart(3, "0") : "—";
 
   useEffect(() => {
     if (!expanded) return;
@@ -41,26 +41,20 @@ export default function MapPlate({ puzzle, answer, solved, sourceUrl, period }: 
 
   return (
     <section className="plate" aria-label="Today's map">
-      <span className="plate-corner tl" />
-      <span className="plate-corner tr" />
-      <span className="plate-corner bl" />
-      <span className="plate-corner br" />
-
       <header className="plate-head">
-        <div className="plate-no">
-          <span>Plate</span>
-          <strong>№ {plateNo}</strong>
-        </div>
         <div className="plate-title">
-          {answer ? (
-            <h2 className={`plate-answer${solved ? " is-solved" : ""}`}>{answer}</h2>
-          ) : (
-            <h2 className="plate-redacted" aria-label="Title redacted">
-              <span style={{ width: "5.5ch" }} />
-              <span style={{ width: "9ch" }} />
-              <span style={{ width: "4ch" }} />
-            </h2>
-          )}
+          <h2>
+            <span className="plate-lead">This is a map of</span>
+            {answer ? (
+              <span className={`plate-answer${solved ? " is-solved" : ""}`}>{answer}</span>
+            ) : (
+              <span className="plate-unknown" aria-label="unknown">
+                <i className="s1">?</i>
+                <i className="s3">?</i>
+                <i className="s5">?</i>
+              </span>
+            )}
+          </h2>
           <p className="plate-geo">{map ? GEOGRAPHY[map.basemap] : "Map"}</p>
         </div>
         <div className="plate-tools">
@@ -125,7 +119,7 @@ export default function MapPlate({ puzzle, answer, solved, sourceUrl, period }: 
         // Portalled to <body>: the plate's entrance animation leaves a transform
         // behind, which would otherwise trap a fixed-position child inside it.
         createPortal(
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Map, enlarged">
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Map, enlarged" style={rampVars(map)}>
           <button type="button" className="lightbox-close" onClick={() => setExpanded(false)} aria-label="Close">
             ×
           </button>
@@ -148,19 +142,21 @@ export default function MapPlate({ puzzle, answer, solved, sourceUrl, period }: 
   );
 }
 
+/** The map's key: one block per colour class, each saying the range it covers. */
 function Legend({ puzzle }: { puzzle: PuzzleResponse }) {
   const map = puzzle.map!;
+  const labels = map.breakLabels;
+  const last = map.palette.light.length - 1;
   return (
-    <div className="legend" style={paletteVars(map)} aria-label="Colour scale, low to high">
-      <span className="legend-end">low</span>
+    <div className="legend" style={paletteVars(map)} aria-label="Colour key, lowest to highest">
       <div className="legend-scale">
         {map.palette.light.map((_, i) => (
-          <span key={i} className={`legend-swatch c${i}`}>
-            {i < map.breakLabels.length && <em>{map.breakLabels[i]}</em>}
+          <span key={i} className={`legend-block c${i} k${i}`}>
+            <b>{i === 0 ? `< ${labels[0]}` : i === last ? `${labels[last - 1]} +` : labels[i - 1]}</b>
+            <em>{i === 0 ? "lowest" : i === last ? "highest" : `to ${labels[i]}`}</em>
           </span>
         ))}
       </div>
-      <span className="legend-end">high</span>
       {map.missing > 0 && (
         <span className="legend-nodata">
           <i /> no data

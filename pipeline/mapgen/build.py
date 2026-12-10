@@ -131,6 +131,12 @@ def build(dataset_id: str, refresh: bool = False) -> dict:
                 "name": palette_name,
                 "light": scale.ramp(palette_name, n_classes, "light"),
                 "dark": scale.ramp(palette_name, n_classes, "dark"),
+                # The site dresses itself in the day's colours and grades guesses on
+                # six steps, so it gets a full ramp even if the map has fewer classes.
+                "ui": {
+                    "light": scale.ramp(palette_name, 6, "light"),
+                    "dark": scale.ramp(palette_name, 6, "dark"),
+                },
             },
             "breaks": brks,
             "breakLabels": [scale.format_value(b, fmt) for b in brks],

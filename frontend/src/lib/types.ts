@@ -10,7 +10,7 @@ export interface MapRegion {
 export interface MapData {
   basemap: "us-states" | "world";
   labelMode: "all" | "hover";
-  palette: { name: string; light: string[]; dark: string[] };
+  palette: { name: string; light: string[]; dark: string[]; ui?: { light: string[]; dark: string[] } };
   breaks: number[];
   breakLabels: string[];
   regions: Record<string, MapRegion>;

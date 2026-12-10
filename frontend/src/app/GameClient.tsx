@@ -7,6 +7,7 @@ import MapPlate from "@/components/MapPlate";
 import ResultModal from "@/components/ResultModal";
 import { useGame } from "@/hooks/useGame";
 import { resetPuzzle } from "@/lib/api";
+import { rampVars } from "@/lib/ramp";
 
 interface Props {
   /** Play a specific puzzle instead of today's (admin preview). */
@@ -53,24 +54,35 @@ export default function GameClient({ puzzleId }: Props) {
   };
 
   return (
-    <div className="page">
+    <div className="page" style={rampVars(puzzle?.map ?? null)}>
       <header className="masthead">
         <div className="masthead-inner">
           <a className="brand" href="/">
-            <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="18" />
-              <path className="needle-n" d="M20 5l5 15h-10z" />
-              <path className="needle-s" d="M20 35l-5-15h10z" />
-              <circle className="pin" cx="20" cy="20" r="2.2" />
-            </svg>
+            <span className="issue" aria-label={puzzle?.number ? `Map number ${puzzle.number}` : undefined}>
+              {puzzle?.number ? String(puzzle.number).padStart(3, "0") : "?"}
+            </span>
             <span>
               <strong>Can You Guess the Map?</strong>
-              <em>One untitled map a day</em>
+              <em>One map · no title · six tries</em>
             </span>
           </a>
           <div className="masthead-meta">
             {puzzle && <span className="dateline">{formatDate(puzzle.id)}</span>}
-            <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Switch between light and dark">
+            <span className="strip" aria-hidden="true">
+              <i className="s0" />
+              <i className="s1" />
+              <i className="s2" />
+              <i className="s3" />
+              <i className="s4" />
+              <i className="s5" />
+            </span>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+            >
               {theme === "dark" ? (
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                   <circle cx="12" cy="12" r="4" />

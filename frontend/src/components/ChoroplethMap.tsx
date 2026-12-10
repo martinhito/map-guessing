@@ -2,6 +2,7 @@
 
 import { CSSProperties, PointerEvent as ReactPointerEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 import { fetchBasemap } from "@/lib/api";
+import { inkFor } from "@/lib/ramp";
 import { Basemap, BasemapRegion, MapData } from "@/lib/types";
 
 interface Props {
@@ -20,12 +21,6 @@ const IDENTITY: View = { k: 1, x: 0, y: 0 };
 const MAX_ZOOM = 10;
 // Below this clearance a state's value goes to the offshore column instead of inside it.
 const CALLOUT_MIN_R = 13;
-
-/** Readable ink for a fill: dark on light classes, light on dark ones. */
-function inkFor(hex: string): string {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.42 ? "#16202b" : "#ffffff";
-}
 
 /** Palette as CSS variables, so switching theme repaints without re-rendering. */
 export function paletteVars(map: MapData): CSSProperties {

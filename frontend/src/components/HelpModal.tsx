@@ -1,6 +1,7 @@
 "use client";
 
 import Modal from "./Modal";
+import RampMeter from "./RampMeter";
 import { HEAT, HEAT_ORDER } from "@/lib/heat";
 
 export default function HelpModal({ onClose }: { onClose: () => void }) {
@@ -23,7 +24,8 @@ export default function HelpModal({ onClose }: { onClose: () => void }) {
           matter. You do not need to say “by state” or “by country”.
         </li>
         <li>
-          <strong>Follow the heat.</strong> Each miss is graded by how close it is. Some come with a nudge.
+          <strong>Read your guess on the map&rsquo;s own scale.</strong> Each miss lands on one of the day&rsquo;s six
+          colours, from far off to nearly there. Some come with a nudge.
         </li>
         <li>
           <strong>Hints cost a guess.</strong> They go from the broad category to something more pointed.
@@ -33,11 +35,7 @@ export default function HelpModal({ onClose }: { onClose: () => void }) {
       <ul className="heat-scale">
         {HEAT_ORDER.map((key) => (
           <li key={key} className={`heat-${key}`}>
-            <span className="meter" aria-hidden="true">
-              {[1, 2, 3, 4, 5].map((step) => (
-                <i key={step} className={step <= HEAT[key].level ? "on" : ""} />
-              ))}
-            </span>
+            <RampMeter heat={HEAT[key]} compact />
             {HEAT[key].label}
           </li>
         ))}

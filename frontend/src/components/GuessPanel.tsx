@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { HEAT, heatOf } from "@/lib/heat";
+import RampMeter from "./RampMeter";
+import { heatOf } from "@/lib/heat";
 import { Attempt, PuzzleResponse } from "@/lib/types";
 
 interface Props {
@@ -78,15 +79,13 @@ export default function GuessPanel({
   return (
     <section className="notes" aria-label="Your guesses">
       <header className="notes-head">
-        <p className="eyebrow">Field notes</p>
-        <h2>What is this a map of?</h2>
-        <p className="notes-sub">
+        <h2>
           {gameOver
             ? solved
-              ? "You named it. Come back tomorrow for a new plate."
-              : "Out of guesses. The title is back on the plate."
-            : "Name the statistic. Every miss tells you how warm you are."}
-        </p>
+              ? "You named it. New map tomorrow."
+              : "Out of guesses. The answer is on the map."
+            : "What is it showing? You get six tries."}
+        </h2>
       </header>
 
       {!gameOver && (
@@ -102,7 +101,7 @@ export default function GuessPanel({
               setValue(event.target.value);
               setNotice(null);
             }}
-            placeholder="e.g. median home price"
+            placeholder="Type a guess…"
             maxLength={120}
             autoComplete="off"
             autoCapitalize="off"
@@ -110,14 +109,8 @@ export default function GuessPanel({
             enterKeyHint="go"
             disabled={busy}
           />
-          <button type="submit" disabled={busy || !value.trim()} aria-label="Submit guess">
-            {busy ? (
-              <span className="spinner small" />
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            )}
+          <button type="submit" disabled={busy || !value.trim()}>
+            {busy ? <span className="spinner small" /> : "Guess"}
           </button>
         </form>
       )}
@@ -151,14 +144,11 @@ export default function GuessPanel({
                 {attempt.nudge && <p className="log-nudge">{attempt.nudge}</p>}
               </div>
               <div className="log-heat">
-                {!attempt.isHint && (
-                  <span className="meter" aria-hidden="true">
-                    {[1, 2, 3, 4, 5].map((step) => (
-                      <i key={step} className={step <= heat.level ? "on" : ""} />
-                    ))}
-                  </span>
-                )}
-                <span className="log-label">{heat.label}</span>
+                <span className="log-label">
+                  {heat.label}
+                  {!attempt.isHint && <small>{heat.step}/6</small>}
+                </span>
+                {!attempt.isHint && <RampMeter heat={heat} />}
               </div>
             </li>
           );
@@ -173,7 +163,12 @@ export default function GuessPanel({
         ) : (
           <>
             <span className="count">
-              <strong>{left}</strong> {left === 1 ? "guess" : "guesses"} left
+              Tries left
+              <span className="pips" aria-label={`${left} of ${puzzle.maxGuesses}`}>
+                {Array.from({ length: puzzle.maxGuesses }).map((_, i) => (
+                  <i key={i} className={i < left ? "on" : ""} />
+                ))}
+              </span>
             </span>
             {hintsLeft > 0 &&
               (confirmHint ? (
@@ -194,20 +189,13 @@ export default function GuessPanel({
                   disabled={busy || left <= 1}
                   title={left <= 1 ? "A hint costs a guess, and this is your last one" : "A hint costs one guess"}
                 >
-                  <span className="hint-dot" /> Hint · {hintsLeft} left
+                  Hint · costs a try
                 </button>
               ))}
           </>
         )}
       </footer>
 
-      <ul className="key" aria-label="What the labels mean">
-        {(["cold", "cool", "warm", "hot", "burning"] as const).map((k) => (
-          <li key={k} className={`heat-${k}`}>
-            <i /> {HEAT[k].label}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

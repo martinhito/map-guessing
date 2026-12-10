@@ -7,18 +7,18 @@ export type HeatKey = "correct" | "burning" | "hot" | "warm" | "cool" | "cold" |
 export interface Heat {
   key: HeatKey;
   label: string;
-  level: number; // filled segments on the five-step meter
+  step: number; // position on the six-step scale, 1 = coldest, 6 = correct; 0 for hints
   emoji: string;
 }
 
 export const HEAT: Record<HeatKey, Heat> = {
-  correct: { key: "correct", label: "Correct", level: 5, emoji: "🟩" },
-  burning: { key: "burning", label: "Burning", level: 4, emoji: "🟥" },
-  hot: { key: "hot", label: "Hot", level: 3, emoji: "🟧" },
-  warm: { key: "warm", label: "Warm", level: 2, emoji: "🟨" },
-  cool: { key: "cool", label: "Cool", level: 1, emoji: "🟦" },
-  cold: { key: "cold", label: "Cold", level: 0, emoji: "⬛" },
-  hint: { key: "hint", label: "Hint", level: 0, emoji: "🟪" },
+  correct: { key: "correct", label: "Correct", step: 6, emoji: "🟩" },
+  burning: { key: "burning", label: "Burning", step: 5, emoji: "🟥" },
+  hot: { key: "hot", label: "Hot", step: 4, emoji: "🟧" },
+  warm: { key: "warm", label: "Warm", step: 3, emoji: "🟨" },
+  cool: { key: "cool", label: "Cool", step: 2, emoji: "🟦" },
+  cold: { key: "cold", label: "Cold", step: 1, emoji: "⬛" },
+  hint: { key: "hint", label: "Hint", step: 0, emoji: "🟪" },
 };
 
 export function heatOf(attempt: Attempt, threshold: number): Heat {

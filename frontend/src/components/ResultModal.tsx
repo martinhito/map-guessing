@@ -74,7 +74,7 @@ export default function ResultModal({ puzzle, solved, answer, attempts, sourceUr
       <div className={`stamp ${solved ? "is-solved" : "is-missed"}`}>
         {solved ? `Solved in ${used}` : "Unsolved"}
       </div>
-      <p className="eyebrow">Plate № {puzzle.number ? String(puzzle.number).padStart(3, "0") : puzzle.id} showed</p>
+      <p className="eyebrow">Map № {puzzle.number ? String(puzzle.number).padStart(3, "0") : puzzle.id} showed</p>
       <h2 className="modal-title answer">{answer}</h2>
       {puzzle.sourceText && (
         <p className="modal-source">
@@ -95,7 +95,11 @@ export default function ResultModal({ puzzle, solved, answer, attempts, sourceUr
         {attempts.map((attempt, i) => {
           const heat = heatOf(attempt, puzzle.similarityThreshold);
           return (
-            <span key={i} className={`trail-chip heat-${heat.key}`} title={`${attempt.guess} · ${heat.label}`}>
+            <span
+              key={i}
+              className={`trail-chip ${heat.step ? `s${heat.step - 1}` : "is-hint"}`}
+              title={`${attempt.guess} · ${heat.label}`}
+            >
               {i + 1}
             </span>
           );
