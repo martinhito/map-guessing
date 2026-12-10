@@ -2,7 +2,7 @@
 
 import { CSSProperties, PointerEvent as ReactPointerEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 import { fetchBasemap } from "@/lib/api";
-import { inkFor } from "@/lib/ramp";
+import { darkSteps, inkFor } from "@/lib/ramp";
 import { Basemap, BasemapRegion, MapData } from "@/lib/types";
 
 interface Props {
@@ -29,7 +29,7 @@ export function paletteVars(map: MapData): CSSProperties {
     vars[`--l${i}`] = color;
     vars[`--kl${i}`] = inkFor(color);
   });
-  map.palette.dark.forEach((color, i) => {
+  darkSteps(map.palette.light, map.palette.dark).forEach((color, i) => {
     vars[`--d${i}`] = color;
     vars[`--kd${i}`] = inkFor(color);
   });

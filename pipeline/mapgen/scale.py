@@ -22,9 +22,9 @@ RAMPS = {
 
 # The lightest class must stay clear of the paper, the darkest clear of the ink.
 _LIGHT = {"l": (0.93, 0.36), "c": (0.045, 0.125)}
-# Dark mode is its own set of steps, not a flip: low values recede into the
-# night surface and high values glow.
-_DARK = {"l": (0.33, 0.90), "c": (0.05, 0.135)}
+# Dark mode keeps the same direction as light: darker always means more. The
+# steps are lifted so the darkest class still stands clear of the night surface.
+_DARK = {"l": (0.95, 0.47), "c": (0.05, 0.135)}
 
 
 def _oklch_to_hex(l: float, c: float, h: float) -> str:

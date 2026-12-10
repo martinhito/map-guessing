@@ -5,9 +5,9 @@
    whole site, and everything is built from chunky, outlined, slightly tilted
    pieces, like stickers on a board.
 
-   --s0 .. --s5 are today's colours, lightest to darkest (light theme) or
-   dimmest to brightest (dark theme). They come from the puzzle, so the site
-   looks different every day. --sk0 .. --sk5 are the readable ink on each.
+   --s0 .. --s5 are today's colours, lightest to darkest in both themes:
+   darker always means more. They come from the puzzle, so the site looks
+   different every day. --sk0 .. --sk5 are the readable ink on each.
    ========================================================================== */
 
 :root {
