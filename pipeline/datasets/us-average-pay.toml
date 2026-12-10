@@ -1,6 +1,7 @@
 answer = "Average annual pay"
 basemap = "us-states"
 category = "Economy"
+focus = "It is about paychecks."
 unit_hint = "US dollars per worker, per year"
 clue = "It comes from employers' payroll records, not from households."
 palette = "moss"

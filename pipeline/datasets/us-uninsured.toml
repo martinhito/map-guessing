@@ -1,6 +1,7 @@
 answer = "Adults without health insurance"
 basemap = "us-states"
 category = "Health"
+focus = "It is about paying for care, not about being ill."
 unit_hint = "percent of adults"
 clue = "Texas is the highest. Massachusetts is near the bottom."
 palette = "iris"

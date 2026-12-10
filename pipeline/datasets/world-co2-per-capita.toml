@@ -1,6 +1,7 @@
 answer = "CO2 emissions per capita"
 basemap = "world"
 category = "Environment"
+focus = "It is about what goes into the air."
 unit_hint = "tonnes per person, per year"
 clue = "Qatar, Bahrain and Kuwait all rank near the top."
 palette = "ember"

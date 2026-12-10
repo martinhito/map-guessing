@@ -1,6 +1,7 @@
 answer = "Fertility rate"
 basemap = "world"
 category = "Population"
+focus = "It is about family size."
 unit_hint = "births per woman"
 clue = "Chad and Somalia lead. South Korea is near the bottom."
 palette = "plum"

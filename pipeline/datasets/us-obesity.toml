@@ -1,6 +1,7 @@
 answer = "Adult obesity rate"
 basemap = "us-states"
 category = "Health"
+focus = "It is about people's bodies, not their habits."
 unit_hint = "percent of adults"
 clue = "It is worked out from height and weight."
 palette = "ember"

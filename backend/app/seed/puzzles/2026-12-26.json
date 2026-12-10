@@ -1,6 +1,7 @@
 {
  "id": "2026-12-26",
  "datasetId": "world-over-65",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Share of population aged 65 and over",
  "maxGuesses": 6,
@@ -83,7 +84,7 @@
   "dependency ratio"
  ],
  "hints": [
-  "Category: Population",
+  "Category: Population. It is about age.",
   "The numbers are: percent of population",
   "Japan and Italy are near the top. Qatar and the UAE are at the bottom."
  ],
@@ -1257,7 +1258,7 @@
   },
   "missing": 22
  },
- "createdAt": "2026-12-10T14:38:52.062144+00:00",
+ "createdAt": "2026-12-10T14:40:25.079745+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-26"
 }

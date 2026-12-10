@@ -1,6 +1,7 @@
 answer = "Share of workers employed in agriculture"
 basemap = "world"
 category = "Economy"
+focus = "It is about what people do for a living."
 unit_hint = "percent of all employment"
 clue = "Above 70% in Burundi and Niger. Near zero in Singapore."
 palette = "ember"

@@ -1,6 +1,7 @@
 answer = "Population"
 basemap = "us-states"
 category = "Population"
+focus = "It is the most basic count there is."
 unit_hint = "people"
 clue = "California, Texas, Florida, New York. In that order."
 palette = "iris"

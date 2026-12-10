@@ -1,6 +1,7 @@
 {
  "id": "2026-12-17",
  "datasetId": "world-women-in-parliament",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Share of parliament seats held by women",
  "maxGuesses": 6,
@@ -88,7 +89,7 @@
   "voting"
  ],
  "hints": [
-  "Category: Politics",
+  "Category: Politics. It is about who holds office.",
   "The numbers are: percent of seats",
   "Rwanda has led the world for years."
  ],
@@ -1141,7 +1142,7 @@
   },
   "missing": 47
  },
- "createdAt": "2026-12-10T14:38:50.941494+00:00",
+ "createdAt": "2026-12-10T14:40:23.967603+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-17"
 }

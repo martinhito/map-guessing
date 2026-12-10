@@ -1,6 +1,7 @@
 {
  "id": "2026-12-23",
  "datasetId": "us-average-pay",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Average annual pay",
  "maxGuesses": 6,
@@ -99,7 +100,7 @@
   "taxes"
  ],
  "hints": [
-  "Category: Economy",
+  "Category: Economy. It is about paychecks.",
   "The numbers are: US dollars per worker, per year",
   "It comes from employers' payroll records, not from households."
  ],
@@ -507,7 +508,7 @@
   },
   "missing": 0
  },
- "createdAt": "2026-12-10T14:38:51.687417+00:00",
+ "createdAt": "2026-12-10T14:40:24.704483+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-23"
 }

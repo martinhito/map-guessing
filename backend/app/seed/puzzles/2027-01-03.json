@@ -1,6 +1,7 @@
 {
  "id": "2027-01-03",
  "datasetId": "world-agriculture-employment",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Share of workers employed in agriculture",
  "maxGuesses": 6,
@@ -88,7 +89,7 @@
   "agricultural land"
  ],
  "hints": [
-  "Category: Economy",
+  "Category: Economy. It is about what people do for a living.",
   "The numbers are: percent of all employment",
   "Above 70% in Burundi and Niger. Near zero in Singapore."
  ],
@@ -1128,7 +1129,7 @@
   },
   "missing": 50
  },
- "createdAt": "2026-12-10T14:38:53.101539+00:00",
+ "createdAt": "2026-12-10T14:40:26.120173+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2027-01-03"
 }

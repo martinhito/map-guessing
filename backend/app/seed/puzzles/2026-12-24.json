@@ -1,6 +1,7 @@
 {
  "id": "2026-12-24",
  "datasetId": "us-population",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Population",
  "maxGuesses": 6,
@@ -68,7 +69,7 @@
   "congressional districts"
  ],
  "hints": [
-  "Category: Population",
+  "Category: Population. It is the most basic count there is.",
   "The numbers are: people",
   "California, Texas, Florida, New York. In that order."
  ],
@@ -479,7 +480,7 @@
   },
   "missing": 0
  },
- "createdAt": "2026-12-10T14:38:51.819091+00:00",
+ "createdAt": "2026-12-10T14:40:24.835985+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-24"
 }

@@ -108,7 +108,8 @@ def build(dataset_id: str, refresh: bool = False) -> dict:
         "answer": spec["answer"],
         "category": spec["category"],
         "hints": [
-            f"Category: {spec['category']}",
+            # 1: the field, narrowed one notch  2: what the numbers are  3: who is top and bottom
+            f"Category: {spec['category']}. {spec['focus']}" if spec.get("focus") else f"Category: {spec['category']}",
             f"The numbers are: {spec['unit_hint']}",
             spec["clue"],
         ],

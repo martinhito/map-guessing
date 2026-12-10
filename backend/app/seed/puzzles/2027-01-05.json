@@ -1,6 +1,7 @@
 {
  "id": "2027-01-05",
  "datasetId": "us-unemployment",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Unemployment rate",
  "maxGuesses": 6,
@@ -75,7 +76,7 @@
   "employed"
  ],
  "hints": [
-  "Category: Economy",
+  "Category: Economy. It is about work.",
   "The numbers are: percent of the labor force",
   "It is published every month and moves markets."
  ],
@@ -486,7 +487,7 @@
   },
   "missing": 0
  },
- "createdAt": "2026-12-10T14:38:53.387645+00:00",
+ "createdAt": "2026-12-10T14:40:26.376325+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2027-01-05"
 }

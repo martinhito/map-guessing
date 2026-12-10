@@ -1,6 +1,7 @@
 {
  "id": "2026-12-13",
  "datasetId": "us-precipitation",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Annual precipitation",
  "maxGuesses": 6,
@@ -81,7 +82,7 @@
   "dry"
  ],
  "hints": [
-  "Category: Climate",
+  "Category: Climate. It falls from the sky.",
   "The numbers are: inches over a year",
   "Nevada got the least. Kentucky and Tennessee got the most."
  ],
@@ -469,7 +470,7 @@
   },
   "missing": 3
  },
- "createdAt": "2026-12-10T14:38:50.437411+00:00",
+ "createdAt": "2026-12-10T14:40:23.478997+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-13"
 }

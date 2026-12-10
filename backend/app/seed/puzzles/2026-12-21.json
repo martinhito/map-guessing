@@ -1,6 +1,7 @@
 {
  "id": "2026-12-21",
  "datasetId": "world-electricity-access",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Access to electricity",
  "maxGuesses": 6,
@@ -78,7 +79,7 @@
   "poverty"
  ],
  "hints": [
-  "Category: Energy",
+  "Category: Energy. It is about a basic household service.",
   "The numbers are: percent of population",
   "Universal in most places. South Sudan and Chad are the exceptions."
  ],
@@ -1240,7 +1241,7 @@
   },
   "missing": 24
  },
- "createdAt": "2026-12-10T14:38:51.425166+00:00",
+ "createdAt": "2026-12-10T14:40:24.444971+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-21"
 }

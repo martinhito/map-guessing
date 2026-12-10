@@ -1,6 +1,7 @@
 answer = "Unemployment rate"
 basemap = "us-states"
 category = "Economy"
+focus = "It is about work."
 unit_hint = "percent of the labor force"
 clue = "It is published every month and moves markets."
 palette = "plum"

@@ -1,6 +1,7 @@
 {
  "id": "2026-12-28",
  "datasetId": "us-uninsured",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Adults without health insurance",
  "maxGuesses": 6,
@@ -84,7 +85,7 @@
   "insured"
  ],
  "hints": [
-  "Category: Health",
+  "Category: Health. It is about paying for care, not about being ill.",
   "The numbers are: percent of adults",
   "Texas is the highest. Massachusetts is near the bottom."
  ],
@@ -486,7 +487,7 @@
   },
   "missing": 1
  },
- "createdAt": "2026-12-10T14:38:52.313123+00:00",
+ "createdAt": "2026-12-10T14:40:25.351828+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-28"
 }

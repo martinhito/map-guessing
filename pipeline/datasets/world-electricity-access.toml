@@ -1,6 +1,7 @@
 answer = "Access to electricity"
 basemap = "world"
 category = "Energy"
+focus = "It is about a basic household service."
 unit_hint = "percent of population"
 clue = "Universal in most places. South Sudan and Chad are the exceptions."
 palette = "tide"

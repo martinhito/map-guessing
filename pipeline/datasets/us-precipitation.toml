@@ -1,6 +1,7 @@
 answer = "Annual precipitation"
 basemap = "us-states"
 category = "Climate"
+focus = "It falls from the sky."
 unit_hint = "inches over a year"
 clue = "Nevada got the least. Kentucky and Tennessee got the most."
 palette = "tide"

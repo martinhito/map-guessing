@@ -1,6 +1,7 @@
 answer = "Adults diagnosed with depression"
 basemap = "us-states"
 category = "Health"
+focus = "It is about the mind, not the body."
 unit_hint = "percent of adults"
 clue = "A doctor has to have told them so."
 palette = "tide"

@@ -1,6 +1,7 @@
 {
  "id": "2026-12-11",
  "datasetId": "world-military-spending",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Military spending as a share of GDP",
  "maxGuesses": 6,
@@ -85,7 +86,7 @@
   "arms"
  ],
  "hints": [
-  "Category: Politics",
+  "Category: Politics. It is about one line of the national budget.",
   "The numbers are: percent of GDP",
   "Ukraine tops the list. Costa Rica has none to speak of."
  ],
@@ -976,7 +977,7 @@
   },
   "missing": 80
  },
- "createdAt": "2026-12-10T14:38:50.183697+00:00",
+ "createdAt": "2026-12-10T14:40:23.227600+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-11"
 }

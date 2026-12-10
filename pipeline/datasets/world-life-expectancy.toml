@@ -1,6 +1,7 @@
 answer = "Life expectancy at birth"
 basemap = "world"
 category = "Health"
+focus = "It is an average over a whole lifetime."
 unit_hint = "years"
 clue = "Hong Kong is near the top. Nigeria and Chad are at the bottom."
 palette = "lagoon"

@@ -1,6 +1,7 @@
 {
  "id": "2026-12-19",
  "datasetId": "world-arable-land",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Arable land",
  "maxGuesses": 6,
@@ -85,7 +86,7 @@
   "pasture"
  ],
  "hints": [
-  "Category: Environment",
+  "Category: Environment. It is about what the land is used for.",
   "The numbers are: percent of land area",
   "Bangladesh, Denmark and Ukraine are very high. Deserts are not."
  ],
@@ -1225,7 +1226,7 @@
   },
   "missing": 30
  },
- "createdAt": "2026-12-10T14:38:51.182926+00:00",
+ "createdAt": "2026-12-10T14:40:24.204244+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-19"
 }

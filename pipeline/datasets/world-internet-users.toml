@@ -1,6 +1,7 @@
 answer = "Share of people using the internet"
 basemap = "world"
 category = "Technology"
+focus = "It is about being connected."
 unit_hint = "percent of population"
 clue = "Near-universal in the Gulf states. Rare in Burundi and Chad."
 palette = "tide"

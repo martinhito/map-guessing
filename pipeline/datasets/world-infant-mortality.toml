@@ -1,6 +1,7 @@
 answer = "Infant mortality rate"
 basemap = "world"
 category = "Health"
+focus = "It is about the very start of life."
 unit_hint = "deaths per 1,000 live births"
 clue = "Highest in South Sudan and Nigeria. Japan is among the lowest."
 palette = "ember"

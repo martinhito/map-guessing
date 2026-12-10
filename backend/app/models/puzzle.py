@@ -49,6 +49,7 @@ class PuzzleMetadata(BaseModel):
     map: Optional[dict[str, Any]] = None
     provenance: Optional[dict[str, Any]] = None
     datasetId: Optional[str] = None
+    seedVersion: Optional[int] = None  # set on puzzles that came from app/seed
     # Source attribution
     sourceText: Optional[str] = None  # e.g. "US Census Bureau"
     sourceUrl: Optional[str] = None  # Link to original data (shown after game ends)

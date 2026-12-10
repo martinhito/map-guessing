@@ -1,6 +1,7 @@
 answer = "Arable land"
 basemap = "world"
 category = "Environment"
+focus = "It is about what the land is used for."
 unit_hint = "percent of land area"
 clue = "Bangladesh, Denmark and Ukraine are very high. Deserts are not."
 palette = "clay"

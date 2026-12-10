@@ -1,6 +1,7 @@
 answer = "Forest cover"
 basemap = "world"
 category = "Environment"
+focus = "It is about what covers the land."
 unit_hint = "percent of land area"
 clue = "Suriname and Gabon are almost entirely this."
 palette = "moss"

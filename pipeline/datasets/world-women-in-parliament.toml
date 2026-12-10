@@ -1,6 +1,7 @@
 answer = "Share of parliament seats held by women"
 basemap = "world"
 category = "Politics"
+focus = "It is about who holds office."
 unit_hint = "percent of seats"
 clue = "Rwanda has led the world for years."
 palette = "plum"

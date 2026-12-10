@@ -1,6 +1,7 @@
 {
  "id": "2026-12-12",
  "datasetId": "us-smoking",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Adults who smoke cigarettes",
  "maxGuesses": 6,
@@ -82,7 +83,7 @@
   "addiction"
  ],
  "hints": [
-  "Category: Health",
+  "Category: Health. It is a daily habit.",
   "The numbers are: percent of adults",
   "Utah is lowest by a wide margin."
  ],
@@ -487,7 +488,7 @@
   },
   "missing": 1
  },
- "createdAt": "2026-12-10T14:38:50.310404+00:00",
+ "createdAt": "2026-12-10T14:40:23.352763+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-12"
 }

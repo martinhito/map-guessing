@@ -84,3 +84,25 @@ def test_seeding_twice_adds_nothing(client):
 
     assert seed_puzzles(get_s3_service(), get_settings().seed_dir) == []
     assert len(get_s3_service().get_puzzle_index().puzzles) == 1
+
+
+def test_a_newer_seed_refreshes_content_but_keeps_the_schedule(client, tmp_path):
+    import json
+
+    from app.services.s3 import get_s3_service
+    from app.services.seed import seed_puzzles
+    from tests.conftest import PUZZLE
+
+    service = get_s3_service()
+    service.schedule_puzzle("2020-01-01", "2020-02-02")  # an admin moves it
+
+    seed = tmp_path / "puzzles"
+    seed.mkdir()
+    newer = {**PUZZLE, "imageUrl": "", "datasetId": None, "seedVersion": 5, "hints": ["A better first hint"]}
+    (seed / "2020-01-01.json").write_text(json.dumps(newer))
+
+    assert seed_puzzles(service, tmp_path) == ["2020-01-01"]
+    refreshed = service.get_puzzle("2020-01-01")
+    assert refreshed.hints == ["A better first hint"] and refreshed.seedVersion == 5
+    assert refreshed.scheduledDate == "2020-02-02"
+    assert seed_puzzles(service, tmp_path) == []  # same version again: nothing to do

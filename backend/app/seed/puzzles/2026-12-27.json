@@ -1,6 +1,7 @@
 {
  "id": "2026-12-27",
  "datasetId": "world-gdp-per-capita",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "GDP per capita",
  "maxGuesses": 6,
@@ -88,7 +89,7 @@
   "prosperity"
  ],
  "hints": [
-  "Category: Economy",
+  "Category: Economy. It is about prosperity, shared out per person.",
   "The numbers are: US dollars per person, per year",
   "Monaco, Liechtenstein and Luxembourg lead."
  ],
@@ -1242,7 +1243,7 @@
   },
   "missing": 27
  },
- "createdAt": "2026-12-10T14:38:52.184892+00:00",
+ "createdAt": "2026-12-10T14:40:25.209989+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-27"
 }

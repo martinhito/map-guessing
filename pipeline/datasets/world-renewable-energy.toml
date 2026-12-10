@@ -1,6 +1,7 @@
 answer = "Renewable share of energy use"
 basemap = "world"
 category = "Energy"
+focus = "It is about where power comes from."
 unit_hint = "percent of all energy consumed"
 clue = "High where people burn wood or dam rivers. Near zero in the Gulf."
 palette = "moss"

@@ -1,6 +1,7 @@
 answer = "Birth rate"
 basemap = "us-states"
 category = "Population"
+focus = "It is one of the ways a population grows."
 unit_hint = "per 1,000 residents, in one year"
 clue = "Utah leads. Northern New England trails."
 palette = "plum"

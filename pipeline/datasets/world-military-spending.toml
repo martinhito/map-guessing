@@ -1,6 +1,7 @@
 answer = "Military spending as a share of GDP"
 basemap = "world"
 category = "Politics"
+focus = "It is about one line of the national budget."
 unit_hint = "percent of GDP"
 clue = "Ukraine tops the list. Costa Rica has none to speak of."
 palette = "clay"

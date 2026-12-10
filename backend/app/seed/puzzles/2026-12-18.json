@@ -1,6 +1,7 @@
 {
  "id": "2026-12-18",
  "datasetId": "world-population-density",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Population density",
  "maxGuesses": 6,
@@ -64,7 +65,7 @@
   "number of people"
  ],
  "hints": [
-  "Category: Population",
+  "Category: Population. It is about crowding.",
   "The numbers are: people per square kilometer",
   "Bangladesh is crowded. Mongolia is not."
  ],
@@ -1236,7 +1237,7 @@
   },
   "missing": 23
  },
- "createdAt": "2026-12-10T14:38:51.062002+00:00",
+ "createdAt": "2026-12-10T14:40:24.087454+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-18"
 }

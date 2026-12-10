@@ -1,6 +1,7 @@
 answer = "Population density"
 basemap = "world"
 category = "Population"
+focus = "It is about crowding."
 unit_hint = "people per square kilometer"
 clue = "Bangladesh is crowded. Mongolia is not."
 palette = "iris"

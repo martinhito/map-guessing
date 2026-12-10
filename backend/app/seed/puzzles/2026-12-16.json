@@ -1,6 +1,7 @@
 {
  "id": "2026-12-16",
  "datasetId": "world-infant-mortality",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Infant mortality rate",
  "maxGuesses": 6,
@@ -82,7 +83,7 @@
   "hunger"
  ],
  "hints": [
-  "Category: Health",
+  "Category: Health. It is about the very start of life.",
   "The numbers are: deaths per 1,000 live births",
   "Highest in South Sudan and Nigeria. Japan is among the lowest."
  ],
@@ -1167,7 +1168,7 @@
   },
   "missing": 41
  },
- "createdAt": "2026-12-10T14:38:50.809204+00:00",
+ "createdAt": "2026-12-10T14:40:23.837640+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-16"
 }

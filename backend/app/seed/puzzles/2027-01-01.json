@@ -1,6 +1,7 @@
 {
  "id": "2027-01-01",
  "datasetId": "us-binge-drinking",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Adults who binge drink",
  "maxGuesses": 6,
@@ -82,7 +83,7 @@
   "alcohol use"
  ],
  "hints": [
-  "Category: Health",
+  "Category: Health. It is a habit, taken too far.",
   "The numbers are: percent of adults",
   "Iowa, Montana and Nebraska rank high. Utah is last."
  ],
@@ -484,7 +485,7 @@
   },
   "missing": 1
  },
- "createdAt": "2026-12-10T14:38:52.846903+00:00",
+ "createdAt": "2026-12-10T14:40:25.868456+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2027-01-01"
 }

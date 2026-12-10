@@ -1,6 +1,7 @@
 {
  "id": "2027-01-02",
  "datasetId": "world-internet-users",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Share of people using the internet",
  "maxGuesses": 6,
@@ -91,7 +92,7 @@
   "connectivity"
  ],
  "hints": [
-  "Category: Technology",
+  "Category: Technology. It is about being connected.",
   "The numbers are: percent of population",
   "Near-universal in the Gulf states. Rare in Burundi and Chad."
  ],
@@ -1139,7 +1140,7 @@
   },
   "missing": 48
  },
- "createdAt": "2026-12-10T14:38:52.977090+00:00",
+ "createdAt": "2026-12-10T14:40:25.991651+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2027-01-02"
 }

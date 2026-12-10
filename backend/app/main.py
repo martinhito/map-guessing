@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
     if get_settings().use_db_store:
         added = seed_puzzles(get_s3_service(), get_settings().seed_dir)
         if added:
-            print(f"Seeded {len(added)} puzzles: {added[0]} .. {added[-1]}")
+            print(f"Seeded or refreshed {len(added)} puzzles: {added[0]} .. {added[-1]}")
     yield
     # Shutdown: cleanup if needed
 

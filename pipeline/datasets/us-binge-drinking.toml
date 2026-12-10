@@ -1,6 +1,7 @@
 answer = "Adults who binge drink"
 basemap = "us-states"
 category = "Health"
+focus = "It is a habit, taken too far."
 unit_hint = "percent of adults"
 clue = "Iowa, Montana and Nebraska rank high. Utah is last."
 palette = "plum"

@@ -1,6 +1,7 @@
 {
  "id": "2026-12-30",
  "datasetId": "world-forest-area",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Forest cover",
  "maxGuesses": 6,
@@ -85,7 +86,7 @@
   "greenery"
  ],
  "hints": [
-  "Category: Environment",
+  "Category: Environment. It is about what covers the land.",
   "The numbers are: percent of land area",
   "Suriname and Gabon are almost entirely this."
  ],
@@ -1249,7 +1250,7 @@
   },
   "missing": 25
  },
- "createdAt": "2026-12-10T14:38:52.569260+00:00",
+ "createdAt": "2026-12-10T14:40:25.610472+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-30"
 }

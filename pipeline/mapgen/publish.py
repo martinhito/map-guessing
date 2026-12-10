@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SEED_DIR = ROOT / "backend" / "app" / "seed"
 PREFIX = "puzzles/"
 
+# Bump this when the seed puzzles' content changes (hints, synonyms, colours).
+# On its next start the backend refreshes any seeded puzzle with a lower number.
+SEED_VERSION = 2
+
 
 class SeedTarget:
     """Files under backend/app/seed, shipped with the code. The backend loads
@@ -76,6 +80,7 @@ def puzzle_document(card: dict, puzzle_id: str, image_url: str) -> dict:
     return {
         "id": puzzle_id,
         "datasetId": card["datasetId"],
+        "seedVersion": SEED_VERSION,
         "imageUrl": image_url,
         "answer": answer,
         "maxGuesses": 6,

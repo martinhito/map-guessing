@@ -1,6 +1,7 @@
 answer = "Adults who smoke cigarettes"
 basemap = "us-states"
 category = "Health"
+focus = "It is a daily habit."
 unit_hint = "percent of adults"
 clue = "Utah is lowest by a wide margin."
 palette = "clay"

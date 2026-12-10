@@ -1,6 +1,7 @@
 answer = "Share of people living in cities"
 basemap = "world"
 category = "Population"
+focus = "It is about where people live."
 unit_hint = "percent of population"
 clue = "Singapore is entirely this. Papua New Guinea and Malawi are very low."
 palette = "clay"

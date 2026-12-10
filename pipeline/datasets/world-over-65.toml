@@ -1,6 +1,7 @@
 answer = "Share of population aged 65 and over"
 basemap = "world"
 category = "Population"
+focus = "It is about age."
 unit_hint = "percent of population"
 clue = "Japan and Italy are near the top. Qatar and the UAE are at the bottom."
 palette = "iris"

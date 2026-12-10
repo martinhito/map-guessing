@@ -1,6 +1,7 @@
 {
  "id": "2026-12-25",
  "datasetId": "world-fertility",
+ "seedVersion": 2,
  "imageUrl": "",
  "answer": "Fertility rate",
  "maxGuesses": 6,
@@ -83,7 +84,7 @@
   "children per family"
  ],
  "hints": [
-  "Category: Population",
+  "Category: Population. It is about family size.",
   "The numbers are: births per woman",
   "Chad and Somalia lead. South Korea is near the bottom."
  ],
@@ -1261,7 +1262,7 @@
   },
   "missing": 22
  },
- "createdAt": "2026-12-10T14:38:51.939296+00:00",
+ "createdAt": "2026-12-10T14:40:24.954943+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-25"
 }

@@ -1,6 +1,7 @@
 answer = "Average annual temperature"
 basemap = "us-states"
 category = "Climate"
+focus = "You feel it the moment you step outside."
 unit_hint = "degrees Fahrenheit, averaged over a year"
 clue = "Florida is at the top. North Dakota and Maine are at the bottom."
 palette = "ember"

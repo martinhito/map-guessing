@@ -1,6 +1,7 @@
 answer = "GDP per capita"
 basemap = "world"
 category = "Economy"
+focus = "It is about prosperity, shared out per person."
 unit_hint = "US dollars per person, per year"
 clue = "Monaco, Liechtenstein and Luxembourg lead."
 palette = "moss"

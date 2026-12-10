@@ -1,6 +1,7 @@
 answer = "Life expectancy at birth"
 basemap = "us-states"
 category = "Health"
+focus = "It is an average over a whole lifetime."
 unit_hint = "years"
 clue = "Hawaii leads the country; the Deep South trails."
 palette = "lagoon"
