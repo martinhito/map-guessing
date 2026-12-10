@@ -1,8 +1,8 @@
 """Schedule built puzzle cards as daily puzzles.
 
-A published puzzle is the same JSON document the game has always read
-(``puzzles/<date>.json`` plus ``puzzles/index.json``), written either to the
-local store the backend uses when no S3 bucket is configured, or to S3.
+A published puzzle is the JSON document the game reads (``puzzles/<date>.json``
+plus ``puzzles/index.json``). It is written either to the seed folder shipped
+with the backend, or directly into a database.
 """
 
 from __future__ import annotations
@@ -15,13 +15,16 @@ from pathlib import Path
 from . import build, render
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCAL_STORE = ROOT / "backend" / "puzzle_store"
+SEED_DIR = ROOT / "backend" / "app" / "seed"
 PREFIX = "puzzles/"
 
 
-class LocalTarget:
-    def __init__(self, root: Path, public_base: str):
-        self.root, self.public_base = root, public_base.rstrip("/")
+class SeedTarget:
+    """Files under backend/app/seed, shipped with the code. The backend loads
+    them into its database on startup and fills in the image URLs then."""
+
+    def __init__(self, root: Path = SEED_DIR):
+        self.root = root
 
     def read(self, key: str) -> bytes | None:
         path = self.root / key
@@ -33,28 +36,38 @@ class LocalTarget:
         path.write_bytes(body)
 
     def url(self, key: str) -> str:
-        return f"{self.public_base}/puzzle-assets/{key}"
+        return ""
 
 
-class S3Target:
-    def __init__(self):
-        import boto3
+class DbTarget:
+    """Straight into a running game's database (DATABASE_URL), e.g. Railway's."""
 
-        self.bucket = os.environ["S3_BUCKET_NAME"]
-        self.region = os.environ.get("AWS_REGION", "us-east-1")
-        self.client = boto3.client("s3", region_name=self.region)
+    def __init__(self, public_base: str):
+        import sys
+
+        if not os.environ.get("DATABASE_URL"):
+            raise RuntimeError("Set DATABASE_URL to the database to publish into")
+        if not public_base:
+            raise RuntimeError("Pass --public-base with the API's public URL (it goes into image links)")
+        sys.path.insert(0, str(ROOT / "backend"))
+        from app.db.database import engine
+        from app.db.models import Base
+        from app.services.db_store import DbObjectClient
+
+        Base.metadata.create_all(bind=engine)
+        self.client = DbObjectClient()
+        self.public_base = public_base.rstrip("/")
 
     def read(self, key: str) -> bytes | None:
-        try:
-            return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
-        except self.client.exceptions.NoSuchKey:
+        if not self.client.has(key):
             return None
+        return self.client.get_object(Bucket="", Key=key)["Body"].read()
 
     def write(self, key: str, body: bytes, content_type: str) -> None:
-        self.client.put_object(Bucket=self.bucket, Key=key, Body=body, ContentType=content_type)
+        self.client.put_object(Bucket="", Key=key, Body=body, ContentType=content_type)
 
     def url(self, key: str) -> str:
-        return f"https://{self.bucket}.s3.{self.region}.amazonaws.com/{key}"
+        return f"{self.public_base}/puzzle-assets/{key}"
 
 
 def puzzle_document(card: dict, puzzle_id: str, image_url: str) -> dict:

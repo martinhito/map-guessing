@@ -10,9 +10,11 @@ sys.path.insert(0, str(BACKEND))
 # Point the app at a throwaway store and database before it is imported.
 _tmp = Path(tempfile.mkdtemp(prefix="mapguess-test-"))
 os.environ.update(
-    PUZZLE_STORE="local",
-    PUZZLE_STORE_DIR=str(_tmp / "store"),
-    DATABASE_URL=f"sqlite:///{_tmp / 'test.db'}",
+    PUZZLE_STORE="db",
+    SEED_DIR=str(_tmp / "seed"),
+    PUBLIC_BASE_URL="http://testserver",
+    # Set MG_TEST_DATABASE_URL to run the suite against Postgres (an empty database).
+    DATABASE_URL=os.environ.get("MG_TEST_DATABASE_URL") or f"sqlite:///{_tmp / 'test.db'}",
     MATCH_ENGINE="decision",
     ALLOW_GAME_RESET="true",
 )
@@ -37,15 +39,9 @@ PUZZLE = {
     "scheduledDate": "2020-01-01",
 }
 
-store = _tmp / "store" / "puzzles"
-store.mkdir(parents=True)
-(store / "2020-01-01.json").write_text(json.dumps(PUZZLE))
-(store / "index.json").write_text(
-    json.dumps(
-        {
-            "puzzles": [{"id": "2020-01-01", "answer": PUZZLE["answer"], "imageUrl": PUZZLE["imageUrl"]}],
-            "dailySchedule": {"2020-01-01": "2020-01-01"},
-            "endlessPool": [],
-        }
-    )
-)
+# The app seeds its database from this folder on startup.
+seed = _tmp / "seed" / "puzzles"
+(seed / "images").mkdir(parents=True)
+(seed / "index.json").write_text("{}")  # the pipeline's bookkeeping file; must be ignored
+(seed / "2020-01-01.json").write_text(json.dumps({**PUZZLE, "imageUrl": ""}))
+(seed / "images" / "2020-01-01.png").write_bytes(b"\x89PNG fake image bytes")

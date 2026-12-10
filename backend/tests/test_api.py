@@ -65,3 +65,22 @@ def test_hints_cost_a_guess(client):
 def test_stats_survive(client):
     stats = client.get("/api/player/stats", headers={"X-Player-ID": "p_one"}).json()
     assert stats["totalSolved"] == 1 and stats["guessDistribution"] == {"2": 1}
+
+
+def test_images_come_from_the_database_and_answers_do_not(client):
+    body = client.get("/api/puzzle").json()
+    assert body["imageUrl"] == "http://testserver/puzzle-assets/puzzles/images/2020-01-01.png"
+    image = client.get("/puzzle-assets/puzzles/images/2020-01-01.png")
+    assert image.status_code == 200 and image.headers["content-type"] == "image/png"
+    # The puzzle document (which holds the answer) and the index are stored the same way but never served.
+    assert client.get("/puzzle-assets/puzzles/2020-01-01.json").status_code == 404
+    assert client.get("/puzzle-assets/puzzles/index.json").status_code == 404
+
+
+def test_seeding_twice_adds_nothing(client):
+    from app.config import get_settings
+    from app.services.s3 import get_s3_service
+    from app.services.seed import seed_puzzles
+
+    assert seed_puzzles(get_s3_service(), get_settings().seed_dir) == []
+    assert len(get_s3_service().get_puzzle_index().puzzles) == 1

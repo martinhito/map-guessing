@@ -1,0 +1,495 @@
+{
+ "id": "2026-12-23",
+ "datasetId": "us-average-pay",
+ "imageUrl": "",
+ "answer": "Average annual pay",
+ "maxGuesses": 6,
+ "similarityThreshold": 0.85,
+ "similarityMode": "decision",
+ "answerVariants": [
+  {
+   "text": "average annual pay"
+  },
+  {
+   "text": "average salary"
+  },
+  {
+   "text": "average pay"
+  },
+  {
+   "text": "average wage"
+  },
+  {
+   "text": "average wages"
+  },
+  {
+   "text": "annual pay"
+  },
+  {
+   "text": "salary"
+  },
+  {
+   "text": "salaries"
+  },
+  {
+   "text": "wages"
+  },
+  {
+   "text": "average annual salary"
+  },
+  {
+   "text": "average income per worker"
+  },
+  {
+   "text": "mean salary"
+  },
+  {
+   "text": "average earnings"
+  },
+  {
+   "text": "yearly pay"
+  },
+  {
+   "text": "how much workers earn"
+  },
+  {
+   "text": "worker pay"
+  },
+  {
+   "text": "average annual wage"
+  },
+  {
+   "text": "earnings"
+  },
+  {
+   "text": "average yearly salary"
+  },
+  {
+   "text": "pay"
+  },
+  {
+   "text": "average income"
+  },
+  {
+   "text": "income"
+  },
+  {
+   "text": "median income"
+  },
+  {
+   "text": "median salary"
+  },
+  {
+   "text": "average worker income"
+  }
+ ],
+ "relatedTerms": [
+  "household income",
+  "gdp per capita",
+  "gdp",
+  "minimum wage",
+  "cost of living",
+  "wealth",
+  "money",
+  "rent",
+  "home prices",
+  "economy",
+  "rich",
+  "poverty",
+  "taxes"
+ ],
+ "hints": [
+  "Category: Economy",
+  "The numbers are: US dollars per worker, per year",
+  "It comes from employers' payroll records, not from households."
+ ],
+ "guidedHints": [
+  {
+   "triggerWords": [
+    "household",
+    "family"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Close. This counts each job, not each home.",
+   "priority": 1
+  },
+  {
+   "triggerWords": [
+    "gdp",
+    "cost of living",
+    "wealth",
+    "rich",
+    "money",
+    "minimum"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Follow the money to the paycheck.",
+   "priority": 2
+  }
+ ],
+ "sourceText": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages",
+ "sourceUrl": "https://www.bls.gov/cew/",
+ "provenance": {
+  "apiUrl": "https://data.bls.gov/cew/data/api/2025/a/industry/10.csv",
+  "period": "2025",
+  "publisher": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages",
+  "retrieved": "2026-12-09T16:16:02Z",
+  "seriesId": "QCEW 2025 annual, industry 10, avg_annual_pay",
+  "boundary": "U.S. Census Bureau cartographic boundaries (via us-atlas)"
+ },
+ "map": {
+  "basemap": "us-states",
+  "labelMode": "all",
+  "palette": {
+   "name": "moss",
+   "light": [
+    "#dbf2b7",
+    "#a7d289",
+    "#72b268",
+    "#3f9052",
+    "#0d6d42",
+    "#004a32"
+   ],
+   "dark": [
+    "#2b3c00",
+    "#38600e",
+    "#428637",
+    "#53ac67",
+    "#74d09b",
+    "#a5f1cf"
+   ]
+  },
+  "breaks": [
+   63000,
+   66000,
+   70000,
+   74000,
+   81000
+  ],
+  "breakLabels": [
+   "$63k",
+   "$66k",
+   "$70k",
+   "$74k",
+   "$81k"
+  ],
+  "regions": {
+   "01": {
+    "v": 64479.0,
+    "l": "$64.5k",
+    "c": 1,
+    "s": 16.3
+   },
+   "02": {
+    "v": 75391.0,
+    "l": "$75.4k",
+    "c": 4,
+    "s": 16.9
+   },
+   "04": {
+    "v": 72894.0,
+    "l": "$72.9k",
+    "c": 3,
+    "s": 19.0
+   },
+   "05": {
+    "v": 61152.0,
+    "l": "$61.2k",
+    "c": 0,
+    "s": 18.0
+   },
+   "06": {
+    "v": 96963.0,
+    "l": "$97k",
+    "c": 5,
+    "s": 19.0
+   },
+   "08": {
+    "v": 84153.0,
+    "l": "$84.2k",
+    "c": 5,
+    "s": 19.0
+   },
+   "09": {
+    "v": 90982.0,
+    "l": "$91k",
+    "c": 5,
+    "s": 0.0
+   },
+   "10": {
+    "v": 75665.0,
+    "l": "$75.7k",
+    "c": 4,
+    "s": 0.0
+   },
+   "11": {
+    "v": 128901.0,
+    "l": "$129k",
+    "c": 5,
+    "s": 0.0
+   },
+   "12": {
+    "v": 72772.0,
+    "l": "$72.8k",
+    "c": 3,
+    "s": 10.2
+   },
+   "13": {
+    "v": 73032.0,
+    "l": "$73k",
+    "c": 3,
+    "s": 19.0
+   },
+   "15": {
+    "v": 70649.0,
+    "l": "$70.6k",
+    "c": 3,
+    "s": 0.0
+   },
+   "16": {
+    "v": 62392.0,
+    "l": "$62.4k",
+    "c": 0,
+    "s": 18.5
+   },
+   "17": {
+    "v": 80038.0,
+    "l": "$80k",
+    "c": 4,
+    "s": 19.0
+   },
+   "18": {
+    "v": 65067.0,
+    "l": "$65.1k",
+    "c": 1,
+    "s": 12.0
+   },
+   "19": {
+    "v": 63469.0,
+    "l": "$63.5k",
+    "c": 1,
+    "s": 17.3
+   },
+   "20": {
+    "v": 63212.0,
+    "l": "$63.2k",
+    "c": 1,
+    "s": 17.8
+   },
+   "21": {
+    "v": 62521.0,
+    "l": "$62.5k",
+    "c": 0,
+    "s": 13.1
+   },
+   "22": {
+    "v": 63090.0,
+    "l": "$63.1k",
+    "c": 1,
+    "s": 12.0
+   },
+   "23": {
+    "v": 65787.0,
+    "l": "$65.8k",
+    "c": 1,
+    "s": 11.0
+   },
+   "24": {
+    "v": 81539.0,
+    "l": "$81.5k",
+    "c": 5,
+    "s": 0.0
+   },
+   "25": {
+    "v": 100085.0,
+    "l": "$100k",
+    "c": 5,
+    "s": 0.0
+   },
+   "26": {
+    "v": 70809.0,
+    "l": "$70.8k",
+    "c": 3,
+    "s": 12.4
+   },
+   "27": {
+    "v": 76940.0,
+    "l": "$76.9k",
+    "c": 4,
+    "s": 18.3
+   },
+   "28": {
+    "v": 53223.0,
+    "l": "$53.2k",
+    "c": 0,
+    "s": 13.4
+   },
+   "29": {
+    "v": 66459.0,
+    "l": "$66.5k",
+    "c": 2,
+    "s": 19.0
+   },
+   "30": {
+    "v": 62882.0,
+    "l": "$62.9k",
+    "c": 0,
+    "s": 19.0
+   },
+   "31": {
+    "v": 63063.0,
+    "l": "$63.1k",
+    "c": 1,
+    "s": 17.7
+   },
+   "32": {
+    "v": 69776.0,
+    "l": "$69.8k",
+    "c": 2,
+    "s": 19.0
+   },
+   "33": {
+    "v": 80892.0,
+    "l": "$80.9k",
+    "c": 4,
+    "s": 0.0
+   },
+   "34": {
+    "v": 86247.0,
+    "l": "$86.2k",
+    "c": 5,
+    "s": 0.0
+   },
+   "35": {
+    "v": 63124.0,
+    "l": "$63.1k",
+    "c": 1,
+    "s": 19.0
+   },
+   "36": {
+    "v": 99941.0,
+    "l": "$99.9k",
+    "c": 5,
+    "s": 13.2
+   },
+   "37": {
+    "v": 71533.0,
+    "l": "$71.5k",
+    "c": 3,
+    "s": 13.4
+   },
+   "38": {
+    "v": 67580.0,
+    "l": "$67.6k",
+    "c": 2,
+    "s": 17.8
+   },
+   "39": {
+    "v": 68298.0,
+    "l": "$68.3k",
+    "c": 2,
+    "s": 15.8
+   },
+   "40": {
+    "v": 60996.0,
+    "l": "$61k",
+    "c": 0,
+    "s": 19.0
+   },
+   "41": {
+    "v": 73706.0,
+    "l": "$73.7k",
+    "c": 3,
+    "s": 19.0
+   },
+   "42": {
+    "v": 74308.0,
+    "l": "$74.3k",
+    "c": 4,
+    "s": 13.5
+   },
+   "44": {
+    "v": 71123.0,
+    "l": "$71.1k",
+    "c": 3,
+    "s": 0.0
+   },
+   "45": {
+    "v": 63728.0,
+    "l": "$63.7k",
+    "c": 1,
+    "s": 12.7
+   },
+   "46": {
+    "v": 60575.0,
+    "l": "$60.6k",
+    "c": 0,
+    "s": 17.3
+   },
+   "47": {
+    "v": 70409.0,
+    "l": "$70.4k",
+    "c": 3,
+    "s": 9.7
+   },
+   "48": {
+    "v": 77964.0,
+    "l": "$78k",
+    "c": 4,
+    "s": 19.0
+   },
+   "49": {
+    "v": 69316.0,
+    "l": "$69.3k",
+    "c": 2,
+    "s": 19.0
+   },
+   "50": {
+    "v": 67247.0,
+    "l": "$67.2k",
+    "c": 2,
+    "s": 0.0
+   },
+   "51": {
+    "v": 80093.0,
+    "l": "$80.1k",
+    "c": 4,
+    "s": 12.9
+   },
+   "53": {
+    "v": 99675.0,
+    "l": "$99.7k",
+    "c": 5,
+    "s": 18.0
+   },
+   "54": {
+    "v": 60359.0,
+    "l": "$60.4k",
+    "c": 0,
+    "s": 9.9
+   },
+   "55": {
+    "v": 66160.0,
+    "l": "$66.2k",
+    "c": 2,
+    "s": 16.2
+   },
+   "56": {
+    "v": 63535.0,
+    "l": "$63.5k",
+    "c": 1,
+    "s": 19.0
+   }
+  },
+  "missing": 0
+ },
+ "createdAt": "2026-12-10T04:11:27.251966+00:00",
+ "inEndlessPool": true,
+ "scheduledDate": "2026-12-23"
+}

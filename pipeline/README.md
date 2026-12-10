@@ -20,8 +20,10 @@ Run from `pipeline/` with the repo's virtualenv.
 python -m mapgen list                       # datasets and their status
 python -m mapgen fetch [ids] [--refresh]    # pull values from the publisher
 python -m mapgen build [ids]                # card JSON + preview PNG in build/
-python -m mapgen publish --start 2026-12-09 # schedule one per day (local store)
-python -m mapgen publish --start 2027-01-06 --store s3   # same, to the S3 bucket
+python -m mapgen publish --start 2026-12-09 # schedule one per day into backend/app/seed
+python -m mapgen publish --start 2027-01-06 --store db --public-base https://<api host>
+                                            # same, straight into DATABASE_URL
+python -m mapgen audit                      # build/audit.html: review every seeded puzzle
 python -m mapgen enrich <id>                # model-written synonyms (OPENAI_API_KEY)
 python -m mapgen basemaps                   # rebuild frontend/public/basemaps/*.json
 ```

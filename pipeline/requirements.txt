@@ -1,6 +1,6 @@
 # Map pipeline (authoring-time only; the running game needs none of this)
 httpx==0.28.1
 pycountry>=24.6       # ISO country codes when rebuilding the world basemap
-boto3==1.35.86        # only for `mapgen publish --store s3`
+sqlalchemy==2.0.36    # only for `mapgen publish --store db`
 rapidfuzz==3.10.0     # the build checks each lexicon with the game's matcher
 # PNG previews need the rsvg-convert binary:  brew install librsvg

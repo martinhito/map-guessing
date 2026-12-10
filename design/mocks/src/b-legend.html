@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option B · Legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* The six colours of today's map ARE the interface. Tomorrow's map repaints the whole site. */
+  :root { --s0:#ffe0ab; --s1:#f5b06f; --s2:#d98a50; --s3:#b46538; --s4:#8c452c; --s5:#5f2623; --bg:#fbfaf6; --ink:#111; --mid:#666 }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font-family:"Archivo", sans-serif; min-height:100vh }
+  .top { display:grid; grid-template-columns:auto 1fr auto; align-items:stretch; border-bottom:4px solid var(--ink) }
+  .no { background:var(--s5); color:#fff; padding:14px 22px; font:900 54px/0.85 "Archivo"; font-stretch:75%; letter-spacing:-.02em; display:flex; align-items:flex-end }
+  .no small { font:600 11px "IBM Plex Mono"; letter-spacing:.14em; margin-left:10px; padding-bottom:4px; opacity:.85 }
+  .name { padding:14px 22px; display:flex; flex-direction:column; justify-content:flex-end }
+  .name b { font-weight:900; font-stretch:125%; font-size:26px; letter-spacing:-.02em; text-transform:uppercase; line-height:1 }
+  .name span { font:500 11px "IBM Plex Mono"; letter-spacing:.14em; color:var(--mid); margin-top:5px }
+  .strip { display:flex } .strip i { width:34px; display:block }
+  main { display:grid; grid-template-columns:1.7fr 1fr; min-height:calc(100vh - 86px) }
+  .left { padding:26px 28px; border-right:4px solid var(--ink) }
+  .title { display:flex; align-items:baseline; gap:14px; margin-bottom:10px; flex-wrap:wrap }
+  .title h1 { font-weight:900; font-stretch:75%; font-size:clamp(44px,6.5vw,92px); line-height:.86; letter-spacing:-.03em; text-transform:uppercase }
+  .title h1 u { text-decoration:none; color:transparent; background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 20px); background-size:100% 9px; background-position:0 88%; background-repeat:no-repeat }
+  .title p { font:500 12px "IBM Plex Mono"; letter-spacing:.12em; color:var(--mid) }
+  .map { width:100%; height:auto; display:block }
+  .r { stroke:var(--bg); stroke-width:1.6 }
+  .c0{fill:var(--s0)}.c1{fill:var(--s1)}.c2{fill:var(--s2)}.c3{fill:var(--s3)}.c4{fill:var(--s4)}.c5{fill:var(--s5)}
+  .nodata { fill:#e9e6dd }
+  .lb { text-anchor:middle; font-family:"Archivo"; font-weight:800 }
+  .k0,.k1,.k2{fill:#111}.k3,.k4,.k5{fill:#fff}
+  .callout { font:800 12px "Archivo"; fill:#111 } .abbr { font:500 10px "IBM Plex Mono"; fill:var(--mid) } .leader { stroke:#999; stroke-width:.6 }
+  .key { display:grid; grid-template-columns:repeat(6,1fr); margin-top:14px; border:3px solid var(--ink) }
+  .key div { padding:10px 10px 8px; font:600 12px "IBM Plex Mono" } .key div + div { border-left:3px solid var(--ink) }
+  .key b { display:block; font:900 22px "Archivo"; font-stretch:75% }
+  .right { display:flex; flex-direction:column }
+  .ask { padding:26px 26px 20px; border-bottom:4px solid var(--ink) }
+  .ask label { font:600 11px "IBM Plex Mono"; letter-spacing:.16em; color:var(--mid) }
+  .field { display:flex; margin-top:10px; border:4px solid var(--ink) }
+  .field span { flex:1; padding:14px; font-size:20px; font-weight:600; color:#aaa }
+  .field b { background:var(--ink); color:#fff; padding:0 22px; display:grid; place-items:center; font-weight:900; font-stretch:125%; font-size:15px; letter-spacing:.04em }
+  .rows { flex:1 }
+  .row { display:grid; grid-template-columns:64px 1fr; border-bottom:2px solid var(--ink); min-height:86px }
+  .row .n { font:900 44px/1 "Archivo"; font-stretch:75%; display:grid; place-items:center; border-right:2px solid var(--ink) }
+  .row .body { padding:12px 16px; display:flex; flex-direction:column; justify-content:center; gap:8px }
+  .row .g { font-weight:800; font-size:19px; letter-spacing:-.01em }
+  /* closeness is read on the legend itself: the marker sits in a class of the ramp */
+  .ramp { display:grid; grid-template-columns:repeat(6,1fr) auto; align-items:center; gap:0; height:14px }
+  .ramp i { height:14px; opacity:.28 } .ramp i.on { opacity:1; outline:3px solid var(--ink); outline-offset:-1px; position:relative; z-index:1 }
+  .ramp em { font:600 11px "IBM Plex Mono"; font-style:normal; letter-spacing:.1em; padding-left:10px; white-space:nowrap }
+  .tip { font-size:14px; font-weight:500; color:#333; border-left:6px solid var(--s3); padding-left:10px }
+  .row.empty .n { color:#cfcbc0 } .row.empty { min-height:56px }
+  .bottom { display:grid; grid-template-columns:1fr 1fr; border-top:2px solid var(--ink) }
+  .bottom div { padding:16px 20px } .bottom div + div { border-left:4px solid var(--ink); background:var(--s0); font-weight:800; display:flex; align-items:center; justify-content:space-between }
+  .bottom b { font:900 40px/1 "Archivo"; font-stretch:75% } .bottom small { font:600 11px "IBM Plex Mono"; letter-spacing:.14em; display:block; color:var(--mid) }
+  @media (max-width:900px){ main{grid-template-columns:1fr} .left{border-right:0;border-bottom:4px solid var(--ink)} .strip{display:none} }
+</style>
+<div class="top">
+  <div class="no">002<small>THU 10 DEC</small></div>
+  <div class="name"><b>Can You Guess the Map?</b><span>ONE MAP · NO TITLE · SIX GUESSES</span></div>
+  <div class="strip"><i style="background:var(--s0)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i></div>
+</div>
+<main>
+  <section class="left">
+    <div class="title"><h1>Legend: <u>what is this</u></h1><p>UNITED STATES / BY STATE</p></div>
+    <!--MAP-->
+    <div class="key">
+      <div style="background:var(--s0)"><b>&lt;30%</b>lowest</div><div style="background:var(--s1)"><b>30</b>–32%</div><div style="background:var(--s2)"><b>32</b>–34%</div>
+      <div style="background:var(--s3);color:#fff"><b>34</b>–36%</div><div style="background:var(--s4);color:#fff"><b>36</b>–37%</div><div style="background:var(--s5);color:#fff"><b>37%+</b>highest</div>
+    </div>
+  </section>
+  <section class="right">
+    <div class="ask"><label>FILL IN THE LEGEND</label><div class="field"><span>Type what it measures</span><b>ENTER</b></div></div>
+    <div class="rows">
+      <div class="row"><div class="n">1</div><div class="body"><span class="g">volcano eruptions</span>
+        <div class="ramp"><i class="on" style="background:var(--s0)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i><em>1/6 · OFF THE MAP</em></div></div></div>
+      <div class="row"><div class="n">2</div><div class="body"><span class="g">overweight</span>
+        <div class="ramp"><i style="background:var(--s0)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i class="on" style="background:var(--s4)"></i><i style="background:var(--s5)"></i><em>5/6 · NEXT DOOR</em></div>
+        <p class="tip">Right scale. Think of the clinical category, not just extra weight.</p></div></div>
+      <div class="row"><div class="n">3</div><div class="body"><span class="g">diabetes rate</span>
+        <div class="ramp"><i style="background:var(--s0)"></i><i style="background:var(--s1)"></i><i class="on" style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i><em>3/6 · SAME REGION</em></div></div></div>
+      <div class="row empty"><div class="n">4</div><div class="body"></div></div>
+      <div class="row empty"><div class="n">5</div><div class="body"></div></div>
+      <div class="row empty"><div class="n">6</div><div class="body"></div></div>
+    </div>
+    <div class="bottom"><div><small>GUESSES LEFT</small><b>3</b></div><div>HINT <span>−1 GUESS →</span></div></div>
+  </section>
+</main>
+</html>

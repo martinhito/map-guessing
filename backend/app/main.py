@@ -1,35 +1,33 @@
 from contextlib import asynccontextmanager
 
-from pathlib import Path
-
-from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
+from botocore.exceptions import ClientError
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.config import get_settings
 from app.routes import puzzle, guess, hints, admin
+from app.services.s3 import get_s3_service
+from app.services.seed import seed_puzzles
 from app.db.database import engine
 from app.db.models import Base
 from app.limiter import limiter
 
 
 def run_migrations(engine):
-    """Run database migrations for new columns."""
-    from sqlalchemy import text
-    from sqlalchemy.exc import OperationalError
-    with engine.connect() as conn:
-        # Add is_hint column if it doesn't exist
-        try:
+    """Add columns introduced after a table was first created.
+
+    Checks the live schema rather than trying the ALTER and catching the
+    failure, because SQLite and Postgres report "already exists" differently.
+    """
+    from sqlalchemy import inspect, text
+
+    columns = {c["name"] for c in inspect(engine).get_columns("user_attempts")}
+    if "is_hint" not in columns:
+        with engine.begin() as conn:
             conn.execute(text("ALTER TABLE user_attempts ADD COLUMN is_hint BOOLEAN DEFAULT FALSE"))
-            conn.commit()
-            print("Migration: Added is_hint column to user_attempts")
-        except OperationalError as e:
-            if "duplicate column" in str(e).lower() or "already exists" in str(e).lower():
-                pass  # Column already exists — expected
-            else:
-                raise  # Unexpected migration error; surface it
+        print("Migration: Added is_hint column to user_attempts")
 
 
 @asynccontextmanager
@@ -38,6 +36,11 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     # Run migrations for new columns
     run_migrations(engine)
+    # Load any puzzles shipped with the code that the database lacks
+    if get_settings().use_db_store:
+        added = seed_puzzles(get_s3_service(), get_settings().seed_dir)
+        if added:
+            print(f"Seeded {len(added)} puzzles: {added[0]} .. {added[-1]}")
     yield
     # Shutdown: cleanup if needed
 
@@ -73,11 +76,21 @@ app.add_middleware(
     expose_headers=["X-Player-ID"],
 )
 
-# With no S3 bucket configured, serve puzzle images from the local store.
-_settings = get_settings()
-if _settings.use_local_store:
-    Path(_settings.puzzle_store_dir).mkdir(parents=True, exist_ok=True)
-    app.mount("/puzzle-assets", StaticFiles(directory=_settings.puzzle_store_dir), name="puzzle-assets")
+@app.get("/puzzle-assets/{key:path}")
+async def puzzle_asset(key: str):
+    """Serve a stored image. Puzzle documents hold the answers and are never served here."""
+    if not get_settings().use_db_store or "/images/" not in key or key.endswith(".json"):
+        raise HTTPException(status_code=404, detail="Not found")
+    try:
+        found = get_s3_service().s3_client.get_object(Bucket="", Key=key)
+    except ClientError:
+        raise HTTPException(status_code=404, detail="Not found")
+    return Response(
+        content=found["Body"].read(),
+        media_type=found.get("ContentType", "application/octet-stream"),
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
 
 # Include routers
 app.include_router(puzzle.router)

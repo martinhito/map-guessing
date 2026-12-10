@@ -1,0 +1,467 @@
+{
+ "id": "2026-12-24",
+ "datasetId": "us-population",
+ "imageUrl": "",
+ "answer": "Population",
+ "maxGuesses": 6,
+ "similarityThreshold": 0.85,
+ "similarityMode": "decision",
+ "answerVariants": [
+  {
+   "text": "population"
+  },
+  {
+   "text": "total population"
+  },
+  {
+   "text": "how many people live there"
+  },
+  {
+   "text": "number of people"
+  },
+  {
+   "text": "residents"
+  },
+  {
+   "text": "number of residents"
+  },
+  {
+   "text": "population size"
+  },
+  {
+   "text": "people"
+  },
+  {
+   "text": "inhabitants"
+  },
+  {
+   "text": "number of inhabitants"
+  },
+  {
+   "text": "populations"
+  },
+  {
+   "text": "how many people"
+  },
+  {
+   "text": "population count"
+  },
+  {
+   "text": "headcount"
+  },
+  {
+   "text": "population total"
+  }
+ ],
+ "relatedTerms": [
+  "population density",
+  "population growth",
+  "electoral votes",
+  "house seats",
+  "gdp",
+  "voters",
+  "cities",
+  "households",
+  "density",
+  "size",
+  "area",
+  "congressional districts"
+ ],
+ "hints": [
+  "Category: Population",
+  "The numbers are: people",
+  "California, Texas, Florida, New York. In that order."
+ ],
+ "guidedHints": [
+  {
+   "triggerWords": [
+    "density",
+    "growth",
+    "change",
+    "per square"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Simpler than that. No division, no change over time.",
+   "priority": 1
+  },
+  {
+   "triggerWords": [
+    "electoral",
+    "house",
+    "congress",
+    "voters",
+    "seats",
+    "gdp",
+    "econom"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "That follows from this. Go to the thing being counted.",
+   "priority": 2
+  }
+ ],
+ "sourceText": "U.S. Census Bureau, Population Estimates Program",
+ "sourceUrl": "https://www.census.gov/programs-surveys/popest.html",
+ "provenance": {
+  "apiUrl": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+  "period": "2025",
+  "publisher": "U.S. Census Bureau, Population Estimates Program",
+  "retrieved": "2026-12-09T16:16:20Z",
+  "seriesId": "NST-EST2025-ALLDATA: POPESTIMATE2025",
+  "boundary": "U.S. Census Bureau cartographic boundaries (via us-atlas)"
+ },
+ "map": {
+  "basemap": "us-states",
+  "labelMode": "all",
+  "palette": {
+   "name": "iris",
+   "light": [
+    "#cde8ff",
+    "#a7c0ff",
+    "#8998eb",
+    "#6f73c4",
+    "#575196",
+    "#3d3464"
+   ],
+   "dark": [
+    "#1e3262",
+    "#3b4d94",
+    "#5e6bc1",
+    "#878be6",
+    "#b1aeff",
+    "#dcd5ff"
+   ]
+  },
+  "breaks": [
+   1000000,
+   3000000,
+   4500000,
+   6500000,
+   11000000
+  ],
+  "breakLabels": [
+   "1M",
+   "3M",
+   "4.5M",
+   "6.5M",
+   "11M"
+  ],
+  "regions": {
+   "01": {
+    "v": 5193088.0,
+    "l": "5.19M",
+    "c": 3,
+    "s": 19.0
+   },
+   "02": {
+    "v": 737270.0,
+    "l": "737k",
+    "c": 0,
+    "s": 19.0
+   },
+   "04": {
+    "v": 7623818.0,
+    "l": "7.62M",
+    "c": 4,
+    "s": 19.0
+   },
+   "05": {
+    "v": 3114791.0,
+    "l": "3.11M",
+    "c": 2,
+    "s": 19.0
+   },
+   "06": {
+    "v": 39355309.0,
+    "l": "39.4M",
+    "c": 5,
+    "s": 19.0
+   },
+   "08": {
+    "v": 6012561.0,
+    "l": "6.01M",
+    "c": 3,
+    "s": 19.0
+   },
+   "09": {
+    "v": 3688496.0,
+    "l": "3.69M",
+    "c": 2,
+    "s": 0.0
+   },
+   "10": {
+    "v": 1059952.0,
+    "l": "1.06M",
+    "c": 1,
+    "s": 0.0
+   },
+   "11": {
+    "v": 693645.0,
+    "l": "694k",
+    "c": 0,
+    "s": 0.0
+   },
+   "12": {
+    "v": 23462518.0,
+    "l": "23.5M",
+    "c": 5,
+    "s": 12.3
+   },
+   "13": {
+    "v": 11302748.0,
+    "l": "11.3M",
+    "c": 5,
+    "s": 19.0
+   },
+   "15": {
+    "v": 1432820.0,
+    "l": "1.43M",
+    "c": 1,
+    "s": 0.0
+   },
+   "16": {
+    "v": 2029733.0,
+    "l": "2.03M",
+    "c": 1,
+    "s": 19.0
+   },
+   "17": {
+    "v": 12719141.0,
+    "l": "12.7M",
+    "c": 5,
+    "s": 19.0
+   },
+   "18": {
+    "v": 6973333.0,
+    "l": "6.97M",
+    "c": 4,
+    "s": 14.4
+   },
+   "19": {
+    "v": 3238387.0,
+    "l": "3.24M",
+    "c": 2,
+    "s": 19.0
+   },
+   "20": {
+    "v": 2977220.0,
+    "l": "2.98M",
+    "c": 1,
+    "s": 19.0
+   },
+   "21": {
+    "v": 4606864.0,
+    "l": "4.61M",
+    "c": 3,
+    "s": 15.7
+   },
+   "22": {
+    "v": 4618189.0,
+    "l": "4.62M",
+    "c": 3,
+    "s": 14.4
+   },
+   "23": {
+    "v": 1414874.0,
+    "l": "1.41M",
+    "c": 1,
+    "s": 13.2
+   },
+   "24": {
+    "v": 6265347.0,
+    "l": "6.27M",
+    "c": 3,
+    "s": 0.0
+   },
+   "25": {
+    "v": 7154084.0,
+    "l": "7.15M",
+    "c": 4,
+    "s": 0.0
+   },
+   "26": {
+    "v": 10127884.0,
+    "l": "10.1M",
+    "c": 4,
+    "s": 14.9
+   },
+   "27": {
+    "v": 5830405.0,
+    "l": "5.83M",
+    "c": 3,
+    "s": 19.0
+   },
+   "28": {
+    "v": 2954160.0,
+    "l": "2.95M",
+    "c": 1,
+    "s": 16.1
+   },
+   "29": {
+    "v": 6270541.0,
+    "l": "6.27M",
+    "c": 3,
+    "s": 19.0
+   },
+   "30": {
+    "v": 1144694.0,
+    "l": "1.14M",
+    "c": 1,
+    "s": 19.0
+   },
+   "31": {
+    "v": 2018006.0,
+    "l": "2.02M",
+    "c": 1,
+    "s": 19.0
+   },
+   "32": {
+    "v": 3282188.0,
+    "l": "3.28M",
+    "c": 2,
+    "s": 19.0
+   },
+   "33": {
+    "v": 1415342.0,
+    "l": "1.42M",
+    "c": 1,
+    "s": 0.0
+   },
+   "34": {
+    "v": 9548215.0,
+    "l": "9.55M",
+    "c": 4,
+    "s": 0.0
+   },
+   "35": {
+    "v": 2125498.0,
+    "l": "2.13M",
+    "c": 1,
+    "s": 19.0
+   },
+   "36": {
+    "v": 20002427.0,
+    "l": "20M",
+    "c": 5,
+    "s": 19.0
+   },
+   "37": {
+    "v": 11197968.0,
+    "l": "11.2M",
+    "c": 5,
+    "s": 16.1
+   },
+   "38": {
+    "v": 799358.0,
+    "l": "799k",
+    "c": 0,
+    "s": 19.0
+   },
+   "39": {
+    "v": 11900510.0,
+    "l": "11.9M",
+    "c": 5,
+    "s": 18.9
+   },
+   "40": {
+    "v": 4123288.0,
+    "l": "4.12M",
+    "c": 2,
+    "s": 19.0
+   },
+   "41": {
+    "v": 4273586.0,
+    "l": "4.27M",
+    "c": 2,
+    "s": 19.0
+   },
+   "42": {
+    "v": 13059432.0,
+    "l": "13.1M",
+    "c": 5,
+    "s": 16.2
+   },
+   "44": {
+    "v": 1114521.0,
+    "l": "1.11M",
+    "c": 1,
+    "s": 0.0
+   },
+   "45": {
+    "v": 5570274.0,
+    "l": "5.57M",
+    "c": 3,
+    "s": 15.3
+   },
+   "46": {
+    "v": 935094.0,
+    "l": "935k",
+    "c": 0,
+    "s": 19.0
+   },
+   "47": {
+    "v": 7315076.0,
+    "l": "7.32M",
+    "c": 4,
+    "s": 11.6
+   },
+   "48": {
+    "v": 31709821.0,
+    "l": "31.7M",
+    "c": 5,
+    "s": 19.0
+   },
+   "49": {
+    "v": 3538904.0,
+    "l": "3.54M",
+    "c": 2,
+    "s": 19.0
+   },
+   "50": {
+    "v": 644663.0,
+    "l": "645k",
+    "c": 0,
+    "s": 7.9
+   },
+   "51": {
+    "v": 8880107.0,
+    "l": "8.88M",
+    "c": 4,
+    "s": 15.4
+   },
+   "53": {
+    "v": 8001020.0,
+    "l": "8M",
+    "c": 4,
+    "s": 19.0
+   },
+   "54": {
+    "v": 1766147.0,
+    "l": "1.77M",
+    "c": 1,
+    "s": 11.8
+   },
+   "55": {
+    "v": 5972787.0,
+    "l": "5.97M",
+    "c": 3,
+    "s": 19.0
+   },
+   "56": {
+    "v": 588753.0,
+    "l": "589k",
+    "c": 0,
+    "s": 19.0
+   }
+  },
+  "missing": 0
+ },
+ "createdAt": "2026-12-10T04:11:27.388794+00:00",
+ "inEndlessPool": true,
+ "scheduledDate": "2026-12-24"
+}

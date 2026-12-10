@@ -8,3 +8,4 @@ boto3==1.35.86
 python-multipart==0.0.20
 rapidfuzz==3.10.0
 slowapi==0.1.9
+psycopg[binary]==3.2.3

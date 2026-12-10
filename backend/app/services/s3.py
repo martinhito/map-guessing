@@ -9,11 +9,11 @@ from botocore.exceptions import ClientError
 
 from app.config import get_settings
 from app.models.puzzle import PuzzleMetadata, PuzzleIndex, PuzzleIndexEntry
-from app.services.local_store import LocalObjectClient
+from app.services.db_store import DbObjectClient
 
 
 class S3PuzzleService:
-    """Puzzle storage: an S3 bucket, or a local directory with the same layout."""
+    """Puzzle storage: the application database, or (legacy) an S3 bucket with the same layout."""
 
     ACTIVE_PUZZLE_KEY = "puzzles/active.json"
     INDEX_KEY = "puzzles/index.json"
@@ -21,9 +21,9 @@ class S3PuzzleService:
 
     def __init__(self):
         self.settings = get_settings()
-        self.is_local = self.settings.use_local_store
-        if self.is_local:
-            self.s3_client = LocalObjectClient(self.settings.puzzle_store_dir)
+        self.uses_db = self.settings.use_db_store
+        if self.uses_db:
+            self.s3_client = DbObjectClient()
         else:
             self.s3_client = boto3.client(
                 "s3",
@@ -67,8 +67,8 @@ class S3PuzzleService:
 
     def object_url(self, key: str) -> str:
         """Public URL of a stored object (an image, usually)."""
-        if self.is_local:
-            return f"{self.settings.public_base_url.rstrip('/')}/puzzle-assets/{key}"
+        if self.uses_db:
+            return f"{self.settings.base_url}/puzzle-assets/{key}"
         return f"https://{self.settings.s3_bucket_name}.s3.{self.settings.aws_region}.amazonaws.com/{key}"
 
     def _resolve_puzzle_id(self, puzzle_id: Optional[str]) -> str:

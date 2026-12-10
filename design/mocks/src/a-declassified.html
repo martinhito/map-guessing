@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option A · Declassified</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;800&family=Caveat:wght@600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --folder:#d8c9a3; --paper:#f4efe1; --ink:#1c1b19; --faded:#6c665a; --red:#b3261e; --blue:#27408b; --line:#c9bfa6; }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--folder); color:var(--ink); font-family:"Courier Prime", monospace; min-height:100vh; padding:28px;
+    background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size:5px 5px; }
+  .tab { display:inline-block; background:var(--paper); padding:8px 22px 6px; border-radius:8px 8px 0 0; font-weight:700; letter-spacing:.12em; font-size:12px; margin-left:24px }
+  .sheet { background:var(--paper); max-width:1280px; margin:0 auto; padding:30px 36px 36px; box-shadow:0 2px 0 #b9aa83, 8px 14px 30px rgba(60,45,10,.28); position:relative;
+    display:grid; grid-template-columns:1.65fr 1fr; gap:34px }
+  .sheet::after { content:""; position:absolute; top:-14px; right:300px; width:22px; height:62px; border:3px solid #8f8f8f; border-radius:12px; border-bottom-color:transparent; transform:rotate(8deg) }
+  header { grid-column:1/-1; display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px double var(--ink); padding-bottom:12px }
+  h1 { font-family:"Big Shoulders Stencil", sans-serif; font-size:44px; line-height:.9; letter-spacing:.02em }
+  .ref { text-align:right; font-size:12px; line-height:1.5; color:var(--faded) }
+  .ref b { color:var(--ink) }
+  .subject { font-size:15px; margin:4px 0 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  .bar { display:inline-block; height:22px; background:var(--ink); transform:rotate(-.6deg) }
+  .exhibit { border:1px solid var(--line); padding:10px; background:#faf7ee; position:relative }
+  .exhibit::before { content:"EXHIBIT A"; position:absolute; top:-9px; left:14px; background:var(--paper); padding:0 8px; font-size:11px; letter-spacing:.2em }
+  .map { width:100%; height:auto; display:block }
+  .r { stroke:#faf7ee; stroke-width:1 }
+  .c0{fill:#e9e2cf}.c1{fill:#d3c6a6}.c2{fill:#b5a47d}.c3{fill:#8c7b58}.c4{fill:#5d5039}.c5{fill:#2e281e}
+  .nodata { fill:#faf7ee; stroke:#b5a47d; stroke-dasharray:3 3 }
+  .lb { text-anchor:middle; font-family:"Courier Prime"; font-weight:700 }
+  .k0,.k1,.k2{fill:#1c1b19}.k3,.k4,.k5{fill:#fff}
+  .callout { font:700 12px "Courier Prime"; fill:var(--ink) } .abbr { font-weight:400; fill:var(--faded); font-size:10px } .leader { stroke:var(--faded); stroke-width:.6 }
+  .scale { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--faded) }
+  .scale i { width:44px; height:10px; display:block }
+  .stamp { position:absolute; right:22px; top:-30px; background:rgba(250,247,238,.6); font-family:"Big Shoulders Stencil"; font-size:26px; color:var(--red); border:4px solid var(--red); padding:2px 14px; transform:rotate(-9deg); opacity:.82; letter-spacing:.06em; mix-blend-mode:multiply }
+  h2 { font-size:13px; letter-spacing:.22em; border-bottom:1px solid var(--ink); padding-bottom:6px; margin-bottom:12px }
+  .q { font-size:21px; font-weight:700; line-height:1.25; margin-bottom:14px }
+  .entry { display:flex; border:2px solid var(--ink); background:#fff }
+  .entry span { flex:1; padding:13px 14px; font-size:17px; color:var(--faded) } .entry span::after { content:"▍"; color:var(--ink); animation:blink 1s steps(1) infinite }
+  .entry b { background:var(--ink); color:var(--paper); padding:13px 18px; letter-spacing:.14em; font-size:13px; display:grid; place-items:center }
+  @keyframes blink { 50% { opacity:0 } }
+  .log { margin-top:18px; display:grid; gap:0 }
+  .row { display:grid; grid-template-columns:34px 1fr auto; gap:10px; align-items:center; padding:12px 0; border-bottom:1px dashed var(--line); position:relative }
+  .row .n { color:var(--faded); font-size:13px } .row .g { font-size:17px; font-weight:700 }
+  .verdict { font-family:"Big Shoulders Stencil"; font-size:17px; border:2.5px solid currentColor; padding:0 9px; transform:rotate(-3deg); letter-spacing:.05em }
+  .v-cold { color:#7d776a } .v-warm { color:#b0741a } .v-hot { color:var(--red) }
+  .note { grid-column:2/-1; font-family:"Caveat", cursive; font-size:23px; color:var(--blue); line-height:1.05; transform:rotate(-1.2deg); margin-top:2px }
+  .row.blank { color:var(--line) } .row.blank .g { font-weight:400; letter-spacing:.3em }
+  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:13px }
+  .req { border:1.5px dashed var(--ink); padding:8px 12px; background:transparent; font:inherit; font-weight:700 }
+  .legend { margin-top:22px; font-size:11px; color:var(--faded); line-height:1.7; border-top:1px solid var(--line); padding-top:10px }
+  .legend b { font-family:"Big Shoulders Stencil"; font-size:13px; letter-spacing:.05em; margin-right:4px }
+  @media (max-width:900px){ .sheet{grid-template-columns:1fr; padding:22px 18px} h1{font-size:32px} body{padding:12px} }
+</style>
+<div class="tab">CAN YOU GUESS THE MAP?</div>
+<main class="sheet">
+  <header>
+    <div><h1>FILE № 002</h1></div>
+    <div class="ref"><b>DAILY RELEASE</b><br>THU 10 DEC 2026<br>CLEARANCE: 6 REQUESTS</div>
+  </header>
+  <section>
+    <p class="subject">SUBJECT OF MAP: <span class="bar" style="width:70px"></span><span class="bar" style="width:112px"></span><span class="bar" style="width:52px"></span> &nbsp;— UNITED STATES, BY STATE</p>
+    <div class="exhibit">
+      <!--MAP-->
+      <div class="scale">LOW <i style="background:#e9e2cf"></i><i style="background:#d3c6a6"></i><i style="background:#b5a47d"></i><i style="background:#8c7b58"></i><i style="background:#5d5039"></i><i style="background:#2e281e"></i> HIGH &nbsp;·&nbsp; 30% | 32% | 34% | 36% | 37%</div>
+      <div class="stamp">TITLE WITHHELD</div>
+    </div>
+  </section>
+  <section>
+    <h2>REQUEST LOG</h2>
+    <p class="q">State what this map records.</p>
+    <div class="entry"><span></span><b>FILE REQUEST</b></div>
+    <div class="log">
+      <div class="row"><span class="n">01</span><span class="g">volcano eruptions</span><span class="verdict v-cold">NO RECORD</span></div>
+      <div class="row"><span class="n">02</span><span class="g">overweight</span><span class="verdict v-hot">HOT LEAD</span>
+        <span class="note">Right scale. Think of the clinical category, not just extra weight.</span></div>
+      <div class="row"><span class="n">03</span><span class="g">diabetes rate</span><span class="verdict v-warm">WARM LEAD</span></div>
+      <div class="row blank"><span class="n">04</span><span class="g">· · · · · · · · · ·</span></div>
+      <div class="row blank"><span class="n">05</span><span class="g">· · · · · · · · · ·</span></div>
+      <div class="row blank"><span class="n">06</span><span class="g">· · · · · · · · · ·</span></div>
+    </div>
+    <div class="foot"><span><b>3</b> requests remaining</span><button class="req">LIFT A REDACTION (−1)</button></div>
+    <p class="legend"><b>NO RECORD</b> cold · <b>THIN LEAD</b> cool · <b>WARM LEAD</b> warm · <b>HOT LEAD</b> hot · <b>ON FILE</b> correct. Solving stamps the file <b style="color:#b3261e">DECLASSIFIED</b> and the bars lift.</p>
+  </section>
+</main>
+</html>

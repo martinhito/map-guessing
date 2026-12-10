@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option D · Sticker Atlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff4dc; --ink:#231942; --card:#fffdf7; --pink:#ff5d8f; --sun:#ffc145; --mint:#3ddc97; --sky:#5ab1ff; --lilac:#b79cff }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font-family:"Bricolage Grotesque", sans-serif; min-height:100vh; padding:22px 26px;
+    background-image:radial-gradient(var(--ink) 1.1px, transparent 1.2px); background-size:22px 22px; background-position:11px 11px; background-blend-mode:multiply }
+  body::before { content:""; position:fixed; inset:0; background:var(--bg); opacity:.9; z-index:-1 }
+  header { display:flex; justify-content:space-between; align-items:center; max-width:1300px; margin:0 auto 18px }
+  .logo { font-weight:800; font-size:30px; letter-spacing:-.03em; display:flex; align-items:center; gap:10px }
+  .logo i { width:38px; height:38px; background:var(--pink); border:3px solid var(--ink); border-radius:50% 50% 50% 6px; transform:rotate(-45deg); box-shadow:3px 3px 0 var(--ink); display:block }
+  .pills { display:flex; gap:8px } .pill { border:3px solid var(--ink); border-radius:999px; padding:6px 14px; font-weight:700; background:var(--card); box-shadow:3px 3px 0 var(--ink); font-size:14px }
+  .pill.s { background:var(--sun) }
+  main { display:grid; grid-template-columns:1.6fr 1fr; gap:24px; max-width:1300px; margin:0 auto; align-items:start }
+  .board { background:var(--card); border:3px solid var(--ink); border-radius:26px; box-shadow:8px 8px 0 var(--ink); padding:18px; position:relative }
+  .mystery { display:flex; align-items:center; gap:12px; margin-bottom:8px; flex-wrap:wrap }
+  .mystery h1 { font-size:30px; font-weight:800; letter-spacing:-.03em }
+  .q { display:inline-grid; place-items:center; width:44px; height:44px; background:var(--lilac); border:3px solid var(--ink); border-radius:12px; font-weight:800; font-size:24px; box-shadow:3px 3px 0 var(--ink); transform:rotate(-6deg) }
+  .q:nth-child(3){ transform:rotate(5deg); background:var(--sky) } .q:nth-child(4){ transform:rotate(-3deg); background:var(--mint) }
+  .where { font:500 12px "DM Mono"; letter-spacing:.08em; margin-left:auto }
+  .map { width:100%; height:auto; display:block } .land { filter:drop-shadow(4px 5px 0 rgba(35,25,66,.9)) }
+  .r { stroke:var(--card); stroke-width:2.6; stroke-linejoin:round; paint-order:stroke }
+  .c0{fill:#ffe7a3}.c1{fill:#ffc145}.c2{fill:#ff9552}.c3{fill:#ff5d8f}.c4{fill:#c2409f}.c5{fill:#6a2c91}
+  .nodata { fill:#ece6d8 }
+  .lb { text-anchor:middle; font-family:"Bricolage Grotesque"; font-weight:800 }
+  .k0,.k1,.k2{fill:#231942}.k3,.k4,.k5{fill:#fff}
+  .callout { font:800 12px "Bricolage Grotesque"; fill:var(--ink) } .abbr { font:500 10px "DM Mono"; fill:#6b6385 } .leader { stroke:#6b6385; stroke-width:.7 }
+  .dots { display:flex; gap:8px; align-items:center; margin-top:10px; font:500 12px "DM Mono" }
+  .dots i { width:26px; height:26px; border-radius:50%; border:3px solid var(--ink); display:block }
+  .panel { display:grid; gap:14px }
+  .say { background:var(--sun); border:3px solid var(--ink); border-radius:22px 22px 22px 4px; padding:14px 18px; font-weight:800; font-size:24px; letter-spacing:-.02em; box-shadow:5px 5px 0 var(--ink) }
+  .in { display:flex; gap:10px }
+  .in span { flex:1; background:var(--card); border:3px solid var(--ink); border-radius:16px; padding:14px 16px; font-size:18px; color:#9a94ad; box-shadow:4px 4px 0 var(--ink) }
+  .in b { background:var(--pink); color:#fff; border:3px solid var(--ink); border-radius:16px; padding:0 20px; display:grid; place-items:center; font-weight:800; font-size:17px; box-shadow:4px 4px 0 var(--ink) }
+  .g { background:var(--card); border:3px solid var(--ink); border-radius:18px; padding:12px 14px; box-shadow:4px 4px 0 var(--ink); display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center }
+  .g:nth-child(odd){ transform:rotate(-.7deg) } .g:nth-child(even){ transform:rotate(.6deg) }
+  .g b { font-size:19px; font-weight:700 }
+  /* closeness = how full the thermometer is */
+  .thermo { display:flex; align-items:center; gap:8px; font-weight:800; font-size:13px }
+  .tube { width:92px; height:16px; border:3px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden } .tube i { display:block; height:100%; border-right:3px solid var(--ink) }
+  .hintb { grid-column:1/-1; background:#eef6ff; border:2px dashed var(--ink); border-radius:12px; padding:8px 10px; font-size:15px; font-weight:500 }
+  .slots { display:flex; gap:8px } .slots i { flex:1; height:44px; border:3px dashed #b8b0c9; border-radius:14px; display:block }
+  .foot { display:flex; justify-content:space-between; align-items:center; font-weight:700 }
+  .hearts { letter-spacing:4px; font-size:20px } .ghost { border:3px solid var(--ink); background:var(--mint); border-radius:999px; padding:8px 14px; font:700 14px "Bricolage Grotesque"; box-shadow:3px 3px 0 var(--ink) }
+  @media (max-width:900px){ main{grid-template-columns:1fr} body{padding:14px} .logo{font-size:22px} .pills .pill:first-child{display:none} }
+</style>
+<header>
+  <div class="logo"><i></i>Can You Guess the Map?</div>
+  <div class="pills"><span class="pill">Map #002 · Dec 10</span><span class="pill s">🔥 4 day streak</span></div>
+</header>
+<main>
+  <section class="board">
+    <div class="mystery"><h1>This is a map of</h1><span class="q">?</span><span class="q">?</span><span class="q">?</span><span class="where">USA · BY STATE</span></div>
+    <!--MAP-->
+    <div class="dots">less <i style="background:#ffe7a3"></i><i style="background:#ffc145"></i><i style="background:#ff9552"></i><i style="background:#ff5d8f"></i><i style="background:#c2409f"></i><i style="background:#6a2c91"></i> more &nbsp;·&nbsp; 30% · 32% · 34% · 36% · 37%</div>
+  </section>
+  <section class="panel">
+    <div class="say">What's it showing? You've got 6 tries.</div>
+    <div class="in"><span>Type a guess…</span><b>Guess!</b></div>
+    <div class="g"><b>volcano eruptions</b><div class="thermo">Brrr <span class="tube"><i style="width:8%;background:var(--sky)"></i></span></div></div>
+    <div class="g"><b>overweight</b><div class="thermo">So close! <span class="tube"><i style="width:84%;background:var(--pink)"></i></span></div>
+      <p class="hintb">👉 Right scale. Think of the clinical category, not just extra weight.</p></div>
+    <div class="g"><b>diabetes rate</b><div class="thermo">Warm <span class="tube"><i style="width:52%;background:var(--sun)"></i></span></div></div>
+    <div class="slots"><i></i><i></i><i></i></div>
+    <div class="foot"><span>Tries left <span class="hearts">●●●<span style="opacity:.25">●●●</span></span></span><button class="ghost">Hint (costs a try)</button></div>
+  </section>
+</main>
+</html>

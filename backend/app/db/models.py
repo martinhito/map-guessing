@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Column, Integer, String, Float, Boolean, DateTime, Index
+from sqlalchemy import Column, Integer, String, Float, Boolean, DateTime, Index, LargeBinary
 from sqlalchemy.ext.declarative import declarative_base
 
 Base = declarative_base()
@@ -40,3 +40,17 @@ class DailyGameState(Base):
     __table_args__ = (
         Index("ix_user_date_unique", "user_id", "puzzle_date", unique=True),
     )
+
+
+class StoredObject(Base):
+    """A puzzle document, the puzzle index, or a preview image, keyed by path.
+
+    Replaces the S3 bucket: the keys are the ones the bucket used.
+    """
+
+    __tablename__ = "stored_objects"
+
+    key = Column(String(255), primary_key=True)
+    content_type = Column(String(100), nullable=False, default="application/octet-stream")
+    body = Column(LargeBinary, nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))

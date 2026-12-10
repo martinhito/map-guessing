@@ -1,0 +1,472 @@
+{
+ "id": "2027-01-01",
+ "datasetId": "us-binge-drinking",
+ "imageUrl": "",
+ "answer": "Adults who binge drink",
+ "maxGuesses": 6,
+ "similarityThreshold": 0.85,
+ "similarityMode": "decision",
+ "answerVariants": [
+  {
+   "text": "adults who binge drink"
+  },
+  {
+   "text": "binge drinking"
+  },
+  {
+   "text": "binge drinking rate"
+  },
+  {
+   "text": "binge drinkers"
+  },
+  {
+   "text": "heavy drinking"
+  },
+  {
+   "text": "heavy drinkers"
+  },
+  {
+   "text": "excessive drinking"
+  },
+  {
+   "text": "excessive alcohol use"
+  },
+  {
+   "text": "percent of adults who binge drink"
+  },
+  {
+   "text": "people who binge drink"
+  },
+  {
+   "text": "heavy alcohol use"
+  },
+  {
+   "text": "heavy alcohol consumption"
+  },
+  {
+   "text": "binge alcohol use"
+  },
+  {
+   "text": "drinking too much"
+  },
+  {
+   "text": "excessive alcohol consumption"
+  },
+  {
+   "text": "problem drinking"
+  },
+  {
+   "text": "getting drunk"
+  },
+  {
+   "text": "people who get drunk"
+  },
+  {
+   "text": "drunkenness"
+  }
+ ],
+ "relatedTerms": [
+  "alcohol",
+  "drinking",
+  "alcohol consumption",
+  "beer",
+  "bars",
+  "breweries",
+  "wine",
+  "liquor",
+  "alcoholism",
+  "drunk driving",
+  "dui",
+  "smoking",
+  "drinkers",
+  "alcohol use"
+ ],
+ "hints": [
+  "Category: Health",
+  "The numbers are: percent of adults",
+  "Iowa, Montana and Nebraska rank high. Utah is last."
+ ],
+ "guidedHints": [
+  {
+   "triggerWords": [
+    "alcohol",
+    "drinking",
+    "drink",
+    "beer",
+    "liquor",
+    "wine",
+    "drinkers"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Right substance. It is about how much in one sitting.",
+   "priority": 1
+  },
+  {
+   "triggerWords": [
+    "bars",
+    "breweries",
+    "dui",
+    "drunk driving"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Count the people and their habit, not places or arrests.",
+   "priority": 2
+  }
+ ],
+ "sourceText": "CDC, Behavioral Risk Factor Surveillance System",
+ "sourceUrl": "https://data.cdc.gov/d/dttw-5yxu",
+ "provenance": {
+  "apiUrl": "https://data.cdc.gov/resource/dttw-5yxu.json",
+  "filter": "break_out='Overall' AND topic='Binge Drinking' AND response='Yes'",
+  "period": "2024",
+  "publisher": "Centers for Disease Control and Prevention",
+  "retrieved": "2026-12-09T16:16:08Z",
+  "seriesId": "dttw-5yxu",
+  "boundary": "U.S. Census Bureau cartographic boundaries (via us-atlas)"
+ },
+ "map": {
+  "basemap": "us-states",
+  "labelMode": "all",
+  "palette": {
+   "name": "plum",
+   "light": [
+    "#ffd3f9",
+    "#e39fdc",
+    "#af73bd",
+    "#785094",
+    "#443261"
+   ],
+   "dark": [
+    "#522043",
+    "#803e7c",
+    "#a867b7",
+    "#c89aea",
+    "#e7d1ff"
+   ]
+  },
+  "breaks": [
+   14.0,
+   15.0,
+   16.0,
+   18.0
+  ],
+  "breakLabels": [
+   "14%",
+   "15%",
+   "16%",
+   "18%"
+  ],
+  "regions": {
+   "01": {
+    "v": 15.11,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "02": {
+    "v": 18.55,
+    "l": "19%",
+    "c": 4,
+    "s": 19.0
+   },
+   "04": {
+    "v": 15.66,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "05": {
+    "v": 14.31,
+    "l": "14%",
+    "c": 1,
+    "s": 19.0
+   },
+   "06": {
+    "v": 15.36,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "08": {
+    "v": 17.61,
+    "l": "18%",
+    "c": 4,
+    "s": 19.0
+   },
+   "09": {
+    "v": 15.09,
+    "l": "15%",
+    "c": 2,
+    "s": 9.0
+   },
+   "10": {
+    "v": 13.09,
+    "l": "13%",
+    "c": 0,
+    "s": 0.0
+   },
+   "11": {
+    "v": 25.31,
+    "l": "25%",
+    "c": 4,
+    "s": 0.0
+   },
+   "12": {
+    "v": 14.32,
+    "l": "14%",
+    "c": 1,
+    "s": 19.0
+   },
+   "13": {
+    "v": 13.44,
+    "l": "13%",
+    "c": 0,
+    "s": 19.0
+   },
+   "15": {
+    "v": 16.02,
+    "l": "16%",
+    "c": 3,
+    "s": 9.8
+   },
+   "16": {
+    "v": 13.87,
+    "l": "14%",
+    "c": 1,
+    "s": 19.0
+   },
+   "17": {
+    "v": 18.41,
+    "l": "18%",
+    "c": 4,
+    "s": 19.0
+   },
+   "18": {
+    "v": 14.73,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "19": {
+    "v": 20.4,
+    "l": "20%",
+    "c": 4,
+    "s": 19.0
+   },
+   "20": {
+    "v": 16.38,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "21": {
+    "v": 13.63,
+    "l": "14%",
+    "c": 1,
+    "s": 19.0
+   },
+   "22": {
+    "v": 17.33,
+    "l": "17%",
+    "c": 3,
+    "s": 19.0
+   },
+   "23": {
+    "v": 14.57,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "24": {
+    "v": 12.97,
+    "l": "13%",
+    "c": 0,
+    "s": 8.4
+   },
+   "25": {
+    "v": 15.67,
+    "l": "16%",
+    "c": 3,
+    "s": 8.2
+   },
+   "26": {
+    "v": 15.33,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "27": {
+    "v": 18.07,
+    "l": "18%",
+    "c": 4,
+    "s": 19.0
+   },
+   "28": {
+    "v": 13.25,
+    "l": "13%",
+    "c": 0,
+    "s": 19.0
+   },
+   "29": {
+    "v": 16.25,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "30": {
+    "v": 20.39,
+    "l": "20%",
+    "c": 4,
+    "s": 19.0
+   },
+   "31": {
+    "v": 19.71,
+    "l": "20%",
+    "c": 4,
+    "s": 19.0
+   },
+   "32": {
+    "v": 15.51,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "33": {
+    "v": 15.56,
+    "l": "16%",
+    "c": 3,
+    "s": 12.4
+   },
+   "34": {
+    "v": 14.79,
+    "l": "15%",
+    "c": 2,
+    "s": 9.0
+   },
+   "35": {
+    "v": 15.23,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "36": {
+    "v": 15.17,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "37": {
+    "v": 13.29,
+    "l": "13%",
+    "c": 0,
+    "s": 19.0
+   },
+   "38": {
+    "v": 19.38,
+    "l": "19%",
+    "c": 4,
+    "s": 19.0
+   },
+   "39": {
+    "v": 16.15,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "40": {
+    "v": 12.78,
+    "l": "13%",
+    "c": 0,
+    "s": 19.0
+   },
+   "41": {
+    "v": 14.59,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "42": {
+    "v": 16.38,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "44": {
+    "v": 16.89,
+    "l": "17%",
+    "c": 3,
+    "s": 0.0
+   },
+   "45": {
+    "v": 15.63,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "46": {
+    "v": 18.0,
+    "l": "18%",
+    "c": 4,
+    "s": 19.0
+   },
+   "48": {
+    "v": 16.39,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   },
+   "49": {
+    "v": 11.26,
+    "l": "11%",
+    "c": 0,
+    "s": 19.0
+   },
+   "50": {
+    "v": 16.58,
+    "l": "17%",
+    "c": 3,
+    "s": 10.5
+   },
+   "51": {
+    "v": 13.91,
+    "l": "14%",
+    "c": 1,
+    "s": 19.0
+   },
+   "53": {
+    "v": 14.62,
+    "l": "15%",
+    "c": 2,
+    "s": 19.0
+   },
+   "54": {
+    "v": 13.32,
+    "l": "13%",
+    "c": 0,
+    "s": 19.0
+   },
+   "55": {
+    "v": 19.06,
+    "l": "19%",
+    "c": 4,
+    "s": 19.0
+   },
+   "56": {
+    "v": 16.49,
+    "l": "16%",
+    "c": 3,
+    "s": 19.0
+   }
+  },
+  "missing": 1
+ },
+ "createdAt": "2026-12-10T04:11:28.419543+00:00",
+ "inEndlessPool": true,
+ "scheduledDate": "2027-01-01"
+}

@@ -32,11 +32,18 @@ export default function GuessPanel({
   const [value, setValue] = useState("");
   const [shake, setShake] = useState(false);
   const [confirmHint, setConfirmHint] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const left = puzzle.maxGuesses - attempts.length;
   const hintsLeft = puzzle.hintsAvailable - hintsUsed;
   const guessed = attempts.filter((a) => !a.isHint).map((a) => a.guess.trim().toLowerCase());
+
+  // Typing straight away on a desktop; on a phone, focusing would pop the
+  // keyboard over the map before the player has looked at it.
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) inputRef.current?.focus();
+  }, []);
 
   // A miss shakes the field; the timer just clears the class.
   useEffect(() => {
@@ -51,8 +58,10 @@ export default function GuessPanel({
     if (!guess || busy || gameOver) return;
     if (guessed.includes(guess.toLowerCase())) {
       setShake(true);
+      setNotice("You already tried that one.");
       return;
     }
+    setNotice(null);
     const result = (await onGuess(guess)) as { correct?: boolean } | undefined;
     if (result) {
       setValue("");
@@ -89,7 +98,10 @@ export default function GuessPanel({
             id="guess"
             ref={inputRef}
             value={value}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => {
+              setValue(event.target.value);
+              setNotice(null);
+            }}
             placeholder="e.g. median home price"
             maxLength={120}
             autoComplete="off"
@@ -110,13 +122,14 @@ export default function GuessPanel({
         </form>
       )}
 
-      {error && (
+      {(error || notice) && (
         <p className="notes-error" role="alert">
-          {error}
+          {error ?? notice}
         </p>
       )}
 
-      <ol className="log">
+      {/* Announced to screen readers as each result arrives. */}
+      <ol className="log" aria-live="polite">
         {Array.from({ length: puzzle.maxGuesses }).map((_, i) => {
           const attempt = attempts[i];
           if (!attempt) {
@@ -130,7 +143,9 @@ export default function GuessPanel({
           const heat = heatOf(attempt, puzzle.similarityThreshold);
           return (
             <li key={i} className={`log-row heat-${heat.key}`}>
-              <span className="log-n">{i + 1}</span>
+              <span className="log-n" aria-hidden="true">
+                {i + 1}
+              </span>
               <div className="log-main">
                 <p className="log-guess">{attempt.isHint ? <em>{attempt.guess}</em> : attempt.guess}</p>
                 {attempt.nudge && <p className="log-nudge">{attempt.nudge}</p>}
@@ -172,7 +187,13 @@ export default function GuessPanel({
                   </button>
                 </span>
               ) : (
-                <button type="button" className="btn ghost" onClick={() => setConfirmHint(true)} disabled={busy || left <= 1}>
+                <button
+                  type="button"
+                  className="btn ghost"
+                  onClick={() => setConfirmHint(true)}
+                  disabled={busy || left <= 1}
+                  title={left <= 1 ? "A hint costs a guess, and this is your last one" : "A hint costs one guess"}
+                >
                   <span className="hint-dot" /> Hint · {hintsLeft} left
                 </button>
               ))}

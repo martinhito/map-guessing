@@ -9,8 +9,8 @@ in six guesses.
 - **Guesses are judged locally.** A model writes each puzzle's synonyms once,
   when the puzzle is made. At play time a small decision tree compares the guess
   with those synonyms. No embedding or LLM call per guess.
-- **Runs with no cloud accounts.** Without an S3 bucket the backend serves
-  puzzles from a local folder.
+- **One database, no bucket.** Puzzles, their preview images and player
+  attempts all live in the app's database: SQLite locally, Postgres on Railway.
 
 ## Layout
 
@@ -32,17 +32,15 @@ scripts/      older helpers for image-based puzzles
 python3 -m venv .venv
 .venv/bin/pip install -r backend/requirements.txt -r pipeline/requirements.txt
 
-# 1. Build puzzles into the local store (data snapshots are in the repo, so this is offline)
-cd pipeline && ../.venv/bin/python -m mapgen publish --start $(date +%F) && cd ..
-
-# 2. API on :8000
+# 1. API on :8000. An empty database is filled from backend/app/seed on startup.
 cd backend && ALLOW_GAME_RESET=true ../.venv/bin/uvicorn app.main:app --reload
 
-# 3. Site on :3000
+# 2. Site on :3000
 cd frontend && npm install && npm run dev
 ```
 
-`publish` needs `rsvg-convert` for the PNG previews (`brew install librsvg`).
+To review every seeded puzzle on one page (map, answer, source, hints,
+accepted phrasings): `cd pipeline && ../.venv/bin/python -m mapgen audit`.
 
 ## How a guess is judged
 
@@ -103,16 +101,28 @@ recent earlier puzzle.
 
 ## Puzzle storage
 
+Everything is in the database named by `DATABASE_URL`, in a `stored_objects`
+table keyed by path:
+
 ```
-puzzles/
-  index.json            all puzzles, the daily schedule, the endless pool
-  2026-12-09.json       one puzzle
-  images/2026-12-09.png static render (link previews, iOS, admin thumbnails)
+puzzles/index.json             all puzzles, the daily schedule, the endless pool
+puzzles/2026-12-09.json        one puzzle
+puzzles/images/2026-12-09.png  static render (link previews, iOS, admin thumbnails)
 ```
 
-The same layout is used in S3 and in `backend/puzzle_store/`. A generated
-puzzle carries a `map` block (values, labels and colour classes per region) and
-a `provenance` block (publisher, series, period, retrieval time).
+Images are served at `/puzzle-assets/puzzles/images/...`. Puzzle documents hold
+the answers and are never served.
+
+- **Seeding.** `backend/app/seed/` ships with the code. On startup, any seed
+  puzzle the database lacks is added; existing puzzles are never overwritten.
+- **Adding puzzles.** Rebuild the seed folder (`python -m mapgen publish --start
+  <date>`) and deploy, or write straight to a database with
+  `DATABASE_URL=... python -m mapgen publish --store db --public-base https://<api host> --start <date>`.
+- **Moving off S3.** `scripts/migrate_s3_to_db.py` copies the old bucket into
+  the database and rewrites image links. It only reads the bucket.
+
+A generated puzzle carries a `map` block (values, labels and colour classes per
+region) and a `provenance` block (publisher, series, period, retrieval time).
 
 ## Configuration
 
@@ -120,13 +130,11 @@ Backend (`backend/.env`, see `.env.example`):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `S3_BUCKET_NAME` | Bucket holding puzzles. Empty = local store | empty |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` | S3 credentials | |
-| `PUZZLE_STORE` | `auto`, `s3` or `local` | `auto` |
-| `PUBLIC_BASE_URL` | This API's URL, for local image links | `http://localhost:8000` |
+| `DATABASE_URL` | Puzzles, images and player attempts. Railway's `postgres://` URL works as is | `sqlite:///./map_guessing.db` |
+| `PUBLIC_BASE_URL` | This API's public URL, for image links. On Railway it is taken from `RAILWAY_PUBLIC_DOMAIN` | `http://localhost:8000` |
+| `PUZZLE_STORE` | `db`, or `s3` to keep reading the old bucket | `db` |
 | `MATCH_ENGINE` | `decision` or `legacy` | `decision` |
 | `OPENAI_API_KEY` | Authoring only (synonym generation), and `legacy` matching | empty |
-| `DATABASE_URL` | Player attempts | `sqlite:///./map_guessing.db` |
 | `ADMIN_PASSWORD` | Admin screens | change it |
 | `ALLOW_GAME_RESET` | Enables the reset endpoint (dev only) | `false` |
 

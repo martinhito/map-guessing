@@ -5,7 +5,8 @@
     python -m mapgen fetch [ids...] [--refresh]   pull data from the publisher
     python -m mapgen build [ids...]           build cards + preview images
     python -m mapgen enrich <id>              model-written synonyms (needs OPENAI_API_KEY)
-    python -m mapgen publish [ids...] --start YYYY-MM-DD [--store local|s3]
+    python -m mapgen audit                    one HTML page to review every seeded puzzle
+    python -m mapgen publish [ids...] --start YYYY-MM-DD [--store seed|db]
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ import random
 import sys
 from datetime import date
 
-from . import basemap, build, enrich, publish, render
+from . import audit, basemap, build, enrich, publish, render
 
 
 def _ids(args) -> list[str]:
@@ -77,12 +78,17 @@ def cmd_publish(args) -> int:
     ids = _ids(args)
     if args.shuffle is not None:
         random.Random(args.shuffle).shuffle(ids)
-    if args.store == "s3":
-        target = publish.S3Target()
+    if args.store == "db":
+        target = publish.DbTarget(args.public_base)
     else:
-        target = publish.LocalTarget(publish.LOCAL_STORE, args.public_base)
+        target = publish.SeedTarget()
     for puzzle_id, dataset_id in publish.publish(ids, date.fromisoformat(args.start), target, args.overwrite):
         print(f"{puzzle_id}  {dataset_id}")
+    return 0
+
+
+def cmd_audit(args) -> int:
+    print(audit.write())
     return 0
 
 
@@ -92,6 +98,7 @@ def main() -> int:
 
     sub.add_parser("basemaps").set_defaults(fn=cmd_basemaps)
     sub.add_parser("list").set_defaults(fn=cmd_list)
+    sub.add_parser("audit").set_defaults(fn=cmd_audit)
 
     p = sub.add_parser("fetch")
     p.add_argument("ids", nargs="*")
@@ -109,8 +116,8 @@ def main() -> int:
     p = sub.add_parser("publish")
     p.add_argument("ids", nargs="*")
     p.add_argument("--start", required=True, help="first puzzle date, YYYY-MM-DD")
-    p.add_argument("--store", choices=["local", "s3"], default="local")
-    p.add_argument("--public-base", default="http://localhost:8000", help="backend URL, for local image links")
+    p.add_argument("--store", choices=["seed", "db"], default="seed", help="seed: backend/app/seed (default); db: DATABASE_URL")
+    p.add_argument("--public-base", default="", help="the API's public URL, for image links (--store db only)")
     p.add_argument("--shuffle", type=int, metavar="SEED", help="shuffle the order with this seed")
     p.add_argument("--overwrite", action="store_true", help="replace puzzles already on those dates")
     p.set_defaults(fn=cmd_publish)

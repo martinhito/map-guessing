@@ -1,3 +1,5 @@
+import os
+
 from pydantic_settings import BaseSettings
 from functools import lru_cache
 
@@ -14,11 +16,15 @@ class Settings(BaseSettings):
     s3_bucket_name: str = ""
     s3_puzzle_prefix: str = "puzzles/"
 
-    # Puzzle storage: "s3", "local", or "auto" (S3 when a bucket is configured,
-    # otherwise the puzzle_store/ directory written by the map pipeline).
-    puzzle_store: str = "auto"
-    puzzle_store_dir: str = "puzzle_store"
-    public_base_url: str = "http://localhost:8000"  # used for local image URLs
+    # Puzzle storage: "db" keeps puzzles and their images in the application
+    # database (DATABASE_URL). "s3" reads the old bucket; it exists so the
+    # bucket can be copied across with scripts/migrate_s3_to_db.py.
+    puzzle_store: str = "db"
+    # Puzzles shipped with the code; loaded into an empty database on startup.
+    seed_dir: str = "app/seed"
+    # Public URL of this API, used to build image links. On Railway this is
+    # worked out from RAILWAY_PUBLIC_DOMAIN when not set explicitly.
+    public_base_url: str = ""
 
     # Guess matching: "decision" judges every guess with the local decision
     # model (no API calls). "legacy" keeps each puzzle's stored mode, calling
@@ -47,10 +53,15 @@ class Settings(BaseSettings):
         extra = "ignore"
 
     @property
-    def use_local_store(self) -> bool:
-        if self.puzzle_store == "auto":
-            return not self.s3_bucket_name
-        return self.puzzle_store == "local"
+    def use_db_store(self) -> bool:
+        return self.puzzle_store != "s3"
+
+    @property
+    def base_url(self) -> str:
+        if self.public_base_url:
+            return self.public_base_url.rstrip("/")
+        domain = os.environ.get("RAILWAY_PUBLIC_DOMAIN")
+        return f"https://{domain}" if domain else "http://localhost:8000"
 
 
 @lru_cache()

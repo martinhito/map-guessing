@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option C · Sounding</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --deep:#06131c; --panel:#0b1e2a; --line:#17384a; --glow:#5ef2c9; --dim:#5d8a99; --text:#d9f3ee; --amber:#ffc857; --hot:#ff6f61 }
+  * { box-sizing:border-box; margin:0 }
+  body { background:radial-gradient(1200px 700px at 30% 20%, #0d2a3a 0, var(--deep) 60%); color:var(--text); font-family:"Chakra Petch", sans-serif; min-height:100vh; padding:20px 26px }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px }
+  .logo { display:flex; align-items:center; gap:12px; font-weight:700; font-size:22px; letter-spacing:.02em }
+  .logo i { width:30px; height:30px; border-radius:50%; border:2px solid var(--glow); position:relative; box-shadow:0 0 14px rgba(94,242,201,.5) }
+  .logo i::after { content:""; position:absolute; inset:8px; border-radius:50%; background:var(--glow) }
+  .hud { font:12px "Space Mono"; color:var(--dim); letter-spacing:.1em; display:flex; gap:18px } .hud b { color:var(--glow) }
+  main { display:grid; grid-template-columns:1.6fr 1fr; gap:22px; max-width:1320px; margin:0 auto }
+  .scope { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; position:relative; overflow:hidden }
+  .scope::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(94,242,201,.035) 0 1px, transparent 1px 4px); pointer-events:none }
+  .tag { display:flex; justify-content:space-between; font:12px "Space Mono"; letter-spacing:.12em; color:var(--dim); margin-bottom:8px }
+  .tag b { color:var(--glow) } .unknown { color:var(--amber) }
+  .map { width:100%; height:auto; display:block; filter:drop-shadow(0 0 10px rgba(94,242,201,.18)) }
+  .r { stroke:var(--panel); stroke-width:1.2 }
+  .c0{fill:#123c48}.c1{fill:#17606a}.c2{fill:#1f8b8a}.c3{fill:#34b8a6}.c4{fill:#5ef2c9}.c5{fill:#d6fff2}
+  .nodata { fill:none; stroke:var(--line); stroke-dasharray:4 4 }
+  .lb { text-anchor:middle; font-family:"Space Mono"; font-weight:700 }
+  .k0,.k1,.k2{fill:#d9f3ee}.k3,.k4,.k5{fill:#06131c}
+  .callout { font:700 12px "Space Mono"; fill:var(--text) } .abbr { font-weight:400; fill:var(--dim); font-size:10px } .leader { stroke:var(--dim); stroke-width:.6 }
+  .depth { display:flex; align-items:center; gap:8px; margin-top:8px; font:11px "Space Mono"; color:var(--dim); letter-spacing:.1em }
+  .depth i { flex:1; height:6px; border-radius:3px; max-width:54px }
+  .side { display:grid; gap:16px; align-content:start }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px }
+  h2 { font-size:26px; font-weight:700; line-height:1.05; margin-bottom:12px } h2 span { color:var(--glow) }
+  .ping { display:flex; background:var(--deep); border:1.5px solid var(--glow); border-radius:12px; box-shadow:0 0 0 4px rgba(94,242,201,.12) }
+  .ping span { flex:1; padding:14px; color:var(--dim); font-size:17px } .ping b { background:var(--glow); color:var(--deep); padding:0 20px; display:grid; place-items:center; font-weight:700; letter-spacing:.08em; border-radius:0 10px 10px 0 }
+  /* closeness = distance from the centre of the scope */
+  .radar { display:grid; grid-template-columns:190px 1fr; gap:16px; align-items:center }
+  .radar svg { width:190px; height:190px }
+  .ring { fill:none; stroke:var(--line); stroke-width:1 } .sweep { fill:url(#sw); transform-origin:100px 100px; animation:spin 4s linear infinite }
+  @keyframes spin { to { transform:rotate(360deg) } }
+  .blip { stroke:var(--deep); stroke-width:2 } .rt { font:8px "Space Mono"; fill:var(--dim) }
+  .list { display:grid; gap:8px }
+  .p { display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:center; padding:9px 10px; border-radius:10px; background:var(--deep); border:1px solid var(--line) }
+  .p i { width:12px; height:12px; border-radius:50%; justify-self:center } .p b { font-size:16px; font-weight:600 } .p em { font:11px "Space Mono"; font-style:normal; letter-spacing:.08em }
+  .p small { grid-column:2/-1; color:var(--dim); font-size:13px; line-height:1.25 }
+  .far { background:var(--dim) } .near { background:var(--hot); box-shadow:0 0 10px var(--hot) } .mid { background:var(--amber); box-shadow:0 0 8px var(--amber) }
+  .foot { display:flex; justify-content:space-between; align-items:center; font:12px "Space Mono"; color:var(--dim); letter-spacing:.08em }
+  .air { display:flex; gap:5px } .air i { width:18px; height:8px; border-radius:4px; background:var(--glow) } .air i.used { background:var(--line) }
+  .btn { border:1px solid var(--amber); color:var(--amber); background:transparent; border-radius:999px; padding:8px 14px; font:600 13px "Chakra Petch" }
+  @media (max-width:900px){ main{grid-template-columns:1fr} .radar{grid-template-columns:1fr; justify-items:center} body{padding:14px} .hud{display:none} }
+</style>
+<header>
+  <div class="logo"><i></i>Can You Guess the Map?</div>
+  <div class="hud"><span>SOUNDING <b>002</b></span><span>10 DEC 2026</span><span>STREAK <b>4</b></span></div>
+</header>
+<main>
+  <section class="scope">
+    <div class="tag"><span>SIGNAL: <b class="unknown">UNIDENTIFIED</b></span><span>UNITED STATES · 50 CONTACTS</span></div>
+    <!--MAP-->
+    <div class="depth">WEAK <i style="background:#123c48"></i><i style="background:#17606a"></i><i style="background:#1f8b8a"></i><i style="background:#34b8a6"></i><i style="background:#5ef2c9"></i><i style="background:#d6fff2"></i> STRONG &nbsp; 30 · 32 · 34 · 36 · 37%</div>
+  </section>
+  <section class="side">
+    <div class="card">
+      <h2>Identify the <span>signal.</span></h2>
+      <div class="ping"><span>Send a guess…</span><b>PING</b></div>
+    </div>
+    <div class="card radar">
+      <svg viewBox="0 0 200 200" aria-label="How close each guess landed">
+        <defs><radialGradient id="sw" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ef2c9" stop-opacity=".0"/><stop offset="1" stop-color="#5ef2c9" stop-opacity=".0"/></radialGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2c9" stop-opacity=".35"/><stop offset="1" stop-color="#5ef2c9" stop-opacity="0"/></linearGradient></defs>
+        <circle class="ring" cx="100" cy="100" r="96"/><circle class="ring" cx="100" cy="100" r="74"/><circle class="ring" cx="100" cy="100" r="52"/><circle class="ring" cx="100" cy="100" r="30"/>
+        <path class="sweep" d="M100 100 L100 4 A96 96 0 0 1 168 32 Z" style="fill:url(#beam)"/>
+        <circle cx="100" cy="100" r="7" fill="none" stroke="#5ef2c9" stroke-width="2"/><circle cx="100" cy="100" r="2.5" fill="#5ef2c9"/>
+        <circle class="blip" cx="34" cy="42" r="7" fill="#5d8a99"/><text class="rt" x="31" y="45" fill="#06131c" style="fill:#06131c">1</text>
+        <circle class="blip" cx="120" cy="78" r="7" fill="#ff6f61"/><text x="117.500" y="81" style="font:8px Space Mono;fill:#06131c">2</text>
+        <circle class="blip" cx="62" cy="138" r="7" fill="#ffc857"/><text x="59.500" y="141" style="font:8px Space Mono;fill:#06131c">3</text>
+        <text class="rt" x="150" y="182">COLD</text><text class="rt" x="128" y="150">WARM</text><text class="rt" x="112" y="128">HOT</text>
+      </svg>
+      <div class="list">
+        <div class="p"><i class="far"></i><b>volcano eruptions</b><em style="color:var(--dim)">4 RINGS OUT</em></div>
+        <div class="p"><i class="near"></i><b>overweight</b><em style="color:var(--hot)">1 RING OUT</em><small>Right scale. Think of the clinical category, not just extra weight.</small></div>
+        <div class="p"><i class="mid"></i><b>diabetes rate</b><em style="color:var(--amber)">2 RINGS OUT</em></div>
+      </div>
+    </div>
+    <div class="foot"><span>PINGS LEFT</span><span class="air"><i class="used"></i><i class="used"></i><i class="used"></i><i></i><i></i><i></i></span><button class="btn">Boost signal · costs 1 ping</button></div>
+  </section>
+</main>
+</html>

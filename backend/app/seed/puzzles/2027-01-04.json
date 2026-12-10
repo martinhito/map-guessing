@@ -1,0 +1,480 @@
+{
+ "id": "2027-01-04",
+ "datasetId": "us-life-expectancy",
+ "imageUrl": "",
+ "answer": "Life expectancy at birth",
+ "maxGuesses": 6,
+ "similarityThreshold": 0.85,
+ "similarityMode": "decision",
+ "answerVariants": [
+  {
+   "text": "life expectancy at birth"
+  },
+  {
+   "text": "life expectancy"
+  },
+  {
+   "text": "average life expectancy"
+  },
+  {
+   "text": "how long people live"
+  },
+  {
+   "text": "average lifespan"
+  },
+  {
+   "text": "lifespan"
+  },
+  {
+   "text": "life span"
+  },
+  {
+   "text": "expected lifespan"
+  },
+  {
+   "text": "average age at death"
+  },
+  {
+   "text": "how long people are expected to live"
+  },
+  {
+   "text": "years people live"
+  },
+  {
+   "text": "average length of life"
+  },
+  {
+   "text": "longevity"
+  },
+  {
+   "text": "expected years of life"
+  },
+  {
+   "text": "life expectancy in years"
+  },
+  {
+   "text": "how long you live"
+  },
+  {
+   "text": "mean lifespan"
+  },
+  {
+   "text": "average age people die"
+  },
+  {
+   "text": "age of death"
+  }
+ ],
+ "relatedTerms": [
+  "age",
+  "median age",
+  "old",
+  "elderly",
+  "death",
+  "mortality",
+  "death rate",
+  "health",
+  "retirement age",
+  "seniors",
+  "oldest",
+  "aging",
+  "years"
+ ],
+ "hints": [
+  "Category: Health",
+  "The numbers are: years",
+  "Hawaii leads the country; the Deep South trails."
+ ],
+ "guidedHints": [
+  {
+   "triggerWords": [
+    "median age",
+    "average age",
+    "old",
+    "elderly",
+    "senior",
+    "retire"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Not how old people are now. How long they get.",
+   "priority": 1
+  },
+  {
+   "triggerWords": [
+    "death",
+    "mortality",
+    "die",
+    "dying"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Flip it around: measure the years, not the deaths.",
+   "priority": 2
+  }
+ ],
+ "sourceText": "CDC, National Center for Health Statistics",
+ "sourceUrl": "https://data.cdc.gov/d/it4f-frdc",
+ "provenance": {
+  "apiUrl": "https://data.cdc.gov/resource/it4f-frdc.json",
+  "filter": "sex='Total'",
+  "period": "2021",
+  "publisher": "Centers for Disease Control and Prevention",
+  "retrieved": "2026-12-09T16:16:20Z",
+  "seriesId": "it4f-frdc",
+  "boundary": "U.S. Census Bureau cartographic boundaries (via us-atlas)"
+ },
+ "map": {
+  "basemap": "us-states",
+  "labelMode": "all",
+  "palette": {
+   "name": "lagoon",
+   "light": [
+    "#b4fada",
+    "#6edabf",
+    "#06b7a9",
+    "#009293",
+    "#006c79",
+    "#004757"
+   ],
+   "dark": [
+    "#00432a",
+    "#006750",
+    "#008c7e",
+    "#00aeaf",
+    "#44cfdd",
+    "#97eeff"
+   ]
+  },
+  "breaks": [
+   73.2,
+   75.0,
+   76.2,
+   77.4,
+   78.4
+  ],
+  "breakLabels": [
+   "73.2",
+   "75.0",
+   "76.2",
+   "77.4",
+   "78.4"
+  ],
+  "regions": {
+   "01": {
+    "v": 72.0,
+    "l": "72.0",
+    "c": 0,
+    "s": 19.0
+   },
+   "02": {
+    "v": 74.5,
+    "l": "74.5",
+    "c": 1,
+    "s": 19.0
+   },
+   "04": {
+    "v": 75.0,
+    "l": "75.0",
+    "c": 2,
+    "s": 19.0
+   },
+   "05": {
+    "v": 72.5,
+    "l": "72.5",
+    "c": 0,
+    "s": 19.0
+   },
+   "06": {
+    "v": 78.3,
+    "l": "78.3",
+    "c": 4,
+    "s": 19.0
+   },
+   "08": {
+    "v": 77.7,
+    "l": "77.7",
+    "c": 4,
+    "s": 19.0
+   },
+   "09": {
+    "v": 79.2,
+    "l": "79.2",
+    "c": 5,
+    "s": 0.0
+   },
+   "10": {
+    "v": 76.3,
+    "l": "76.3",
+    "c": 3,
+    "s": 0.0
+   },
+   "11": {
+    "v": 75.3,
+    "l": "75.3",
+    "c": 2,
+    "s": 0.0
+   },
+   "12": {
+    "v": 76.1,
+    "l": "76.1",
+    "c": 2,
+    "s": 15.3
+   },
+   "13": {
+    "v": 74.3,
+    "l": "74.3",
+    "c": 1,
+    "s": 19.0
+   },
+   "15": {
+    "v": 79.9,
+    "l": "79.9",
+    "c": 5,
+    "s": 0.0
+   },
+   "16": {
+    "v": 77.2,
+    "l": "77.2",
+    "c": 3,
+    "s": 19.0
+   },
+   "17": {
+    "v": 77.1,
+    "l": "77.1",
+    "c": 3,
+    "s": 19.0
+   },
+   "18": {
+    "v": 74.6,
+    "l": "74.6",
+    "c": 1,
+    "s": 18.1
+   },
+   "19": {
+    "v": 77.7,
+    "l": "77.7",
+    "c": 4,
+    "s": 19.0
+   },
+   "20": {
+    "v": 76.0,
+    "l": "76.0",
+    "c": 2,
+    "s": 19.0
+   },
+   "21": {
+    "v": 72.3,
+    "l": "72.3",
+    "c": 0,
+    "s": 19.0
+   },
+   "22": {
+    "v": 72.2,
+    "l": "72.2",
+    "c": 0,
+    "s": 18.0
+   },
+   "23": {
+    "v": 76.7,
+    "l": "76.7",
+    "c": 3,
+    "s": 16.5
+   },
+   "24": {
+    "v": 77.2,
+    "l": "77.2",
+    "c": 3,
+    "s": 0.0
+   },
+   "25": {
+    "v": 79.6,
+    "l": "79.6",
+    "c": 5,
+    "s": 0.0
+   },
+   "26": {
+    "v": 75.7,
+    "l": "75.7",
+    "c": 2,
+    "s": 18.6
+   },
+   "27": {
+    "v": 78.8,
+    "l": "78.8",
+    "c": 5,
+    "s": 19.0
+   },
+   "28": {
+    "v": 70.9,
+    "l": "70.9",
+    "c": 0,
+    "s": 19.0
+   },
+   "29": {
+    "v": 74.6,
+    "l": "74.6",
+    "c": 1,
+    "s": 19.0
+   },
+   "30": {
+    "v": 75.8,
+    "l": "75.8",
+    "c": 2,
+    "s": 19.0
+   },
+   "31": {
+    "v": 77.8,
+    "l": "77.8",
+    "c": 4,
+    "s": 19.0
+   },
+   "32": {
+    "v": 75.1,
+    "l": "75.1",
+    "c": 2,
+    "s": 19.0
+   },
+   "33": {
+    "v": 78.5,
+    "l": "78.5",
+    "c": 5,
+    "s": 9.3
+   },
+   "34": {
+    "v": 79.0,
+    "l": "79.0",
+    "c": 5,
+    "s": 0.0
+   },
+   "35": {
+    "v": 73.0,
+    "l": "73.0",
+    "c": 0,
+    "s": 19.0
+   },
+   "36": {
+    "v": 79.0,
+    "l": "79.0",
+    "c": 5,
+    "s": 19.0
+   },
+   "37": {
+    "v": 74.9,
+    "l": "74.9",
+    "c": 1,
+    "s": 19.0
+   },
+   "38": {
+    "v": 77.6,
+    "l": "77.6",
+    "c": 4,
+    "s": 19.0
+   },
+   "39": {
+    "v": 74.5,
+    "l": "74.5",
+    "c": 1,
+    "s": 19.0
+   },
+   "40": {
+    "v": 72.7,
+    "l": "72.7",
+    "c": 0,
+    "s": 19.0
+   },
+   "41": {
+    "v": 77.4,
+    "l": "77.4",
+    "c": 4,
+    "s": 19.0
+   },
+   "42": {
+    "v": 76.4,
+    "l": "76.4",
+    "c": 3,
+    "s": 19.0
+   },
+   "44": {
+    "v": 78.5,
+    "l": "78.5",
+    "c": 5,
+    "s": 0.0
+   },
+   "45": {
+    "v": 73.5,
+    "l": "73.5",
+    "c": 1,
+    "s": 19.0
+   },
+   "46": {
+    "v": 76.6,
+    "l": "76.6",
+    "c": 3,
+    "s": 19.0
+   },
+   "47": {
+    "v": 72.4,
+    "l": "72.4",
+    "c": 0,
+    "s": 14.5
+   },
+   "48": {
+    "v": 75.4,
+    "l": "75.4",
+    "c": 2,
+    "s": 19.0
+   },
+   "49": {
+    "v": 78.2,
+    "l": "78.2",
+    "c": 4,
+    "s": 19.0
+   },
+   "50": {
+    "v": 78.4,
+    "l": "78.4",
+    "c": 5,
+    "s": 7.9
+   },
+   "51": {
+    "v": 76.8,
+    "l": "76.8",
+    "c": 3,
+    "s": 19.0
+   },
+   "53": {
+    "v": 78.2,
+    "l": "78.2",
+    "c": 4,
+    "s": 19.0
+   },
+   "54": {
+    "v": 71.0,
+    "l": "71.0",
+    "c": 0,
+    "s": 14.8
+   },
+   "55": {
+    "v": 77.8,
+    "l": "77.8",
+    "c": 4,
+    "s": 19.0
+   },
+   "56": {
+    "v": 75.0,
+    "l": "75.0",
+    "c": 2,
+    "s": 19.0
+   }
+  },
+  "missing": 0
+ },
+ "createdAt": "2026-12-10T04:11:28.781294+00:00",
+ "inEndlessPool": true,
+ "scheduledDate": "2027-01-04"
+}

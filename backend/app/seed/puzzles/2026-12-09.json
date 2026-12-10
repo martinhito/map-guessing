@@ -1,0 +1,460 @@
+{
+ "id": "2026-12-09",
+ "datasetId": "us-temperature",
+ "imageUrl": "",
+ "answer": "Average annual temperature",
+ "maxGuesses": 6,
+ "similarityThreshold": 0.85,
+ "similarityMode": "decision",
+ "answerVariants": [
+  {
+   "text": "average annual temperature"
+  },
+  {
+   "text": "temperature"
+  },
+  {
+   "text": "average temperature"
+  },
+  {
+   "text": "mean temperature"
+  },
+  {
+   "text": "annual temperature"
+  },
+  {
+   "text": "yearly average temperature"
+  },
+  {
+   "text": "average yearly temp"
+  },
+  {
+   "text": "how hot it is"
+  },
+  {
+   "text": "how warm it is"
+  },
+  {
+   "text": "avg temp"
+  },
+  {
+   "text": "mean annual temperature"
+  },
+  {
+   "text": "temperatures"
+  },
+  {
+   "text": "average temp in fahrenheit"
+  },
+  {
+   "text": "heat"
+  },
+  {
+   "text": "how hot"
+  },
+  {
+   "text": "warmth"
+  },
+  {
+   "text": "typical temperature"
+  },
+  {
+   "text": "average daily temperature"
+  },
+  {
+   "text": "temp"
+  }
+ ],
+ "relatedTerms": [
+  "weather",
+  "climate",
+  "sunshine",
+  "sunny days",
+  "summer",
+  "winter",
+  "humidity",
+  "latitude",
+  "snow",
+  "rainfall",
+  "high temperature",
+  "record high"
+ ],
+ "hints": [
+  "Category: Climate",
+  "The numbers are: degrees Fahrenheit, averaged over a year",
+  "Florida is at the top. North Dakota and Maine are at the bottom."
+ ],
+ "guidedHints": [
+  {
+   "triggerWords": [
+    "weather",
+    "climate",
+    "sun",
+    "humid",
+    "latitude"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "You are in the right sky. What would a thermometer say?",
+   "priority": 1
+  },
+  {
+   "triggerWords": [
+    "high",
+    "summer",
+    "record",
+    "hottest",
+    "july"
+   ],
+   "similarityRange": [
+    0.0,
+    0.84
+   ],
+   "hint": "Not the extremes. Think of the whole year.",
+   "priority": 2
+  }
+ ],
+ "sourceText": "NOAA National Centers for Environmental Information",
+ "sourceUrl": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/mapping",
+ "provenance": {
+  "apiUrl": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/mapping/110-tavg-202512-12.csv",
+  "period": "2025",
+  "publisher": "NOAA National Centers for Environmental Information, Climate at a Glance",
+  "retrieved": "2026-12-09T16:16:37Z",
+  "seriesId": "statewide tavg 2025 (12-month)",
+  "boundary": "U.S. Census Bureau cartographic boundaries (via us-atlas)"
+ },
+ "map": {
+  "basemap": "us-states",
+  "labelMode": "all",
+  "palette": {
+   "name": "ember",
+   "light": [
+    "#ffe1ab",
+    "#f3b475",
+    "#d9894d",
+    "#b76336",
+    "#8e432c",
+    "#612a24"
+   ],
+   "dark": [
+    "#4f2d00",
+    "#7e4300",
+    "#ad5b0a",
+    "#d77949",
+    "#fa9e82",
+    "#ffc8bd"
+   ]
+  },
+  "breaks": [
+   46.0,
+   50.0,
+   53.0,
+   56.0,
+   63.0
+  ],
+  "breakLabels": [
+   "46",
+   "50",
+   "53",
+   "56",
+   "63"
+  ],
+  "regions": {
+   "01": {
+    "v": 64.6,
+    "l": "65",
+    "c": 5,
+    "s": 19.0
+   },
+   "04": {
+    "v": 62.9,
+    "l": "63",
+    "c": 5,
+    "s": 19.0
+   },
+   "05": {
+    "v": 62.6,
+    "l": "63",
+    "c": 5,
+    "s": 19.0
+   },
+   "06": {
+    "v": 60.4,
+    "l": "60",
+    "c": 4,
+    "s": 19.0
+   },
+   "08": {
+    "v": 47.7,
+    "l": "48",
+    "c": 1,
+    "s": 19.0
+   },
+   "09": {
+    "v": 50.5,
+    "l": "50",
+    "c": 2,
+    "s": 10.0
+   },
+   "10": {
+    "v": 56.2,
+    "l": "56",
+    "c": 4,
+    "s": 0.0
+   },
+   "12": {
+    "v": 72.4,
+    "l": "72",
+    "c": 5,
+    "s": 19.0
+   },
+   "13": {
+    "v": 64.9,
+    "l": "65",
+    "c": 5,
+    "s": 19.0
+   },
+   "16": {
+    "v": 45.8,
+    "l": "46",
+    "c": 1,
+    "s": 19.0
+   },
+   "17": {
+    "v": 53.7,
+    "l": "54",
+    "c": 3,
+    "s": 19.0
+   },
+   "18": {
+    "v": 52.8,
+    "l": "53",
+    "c": 3,
+    "s": 19.0
+   },
+   "19": {
+    "v": 49.7,
+    "l": "50",
+    "c": 2,
+    "s": 19.0
+   },
+   "20": {
+    "v": 56.0,
+    "l": "56",
+    "c": 4,
+    "s": 19.0
+   },
+   "21": {
+    "v": 57.2,
+    "l": "57",
+    "c": 4,
+    "s": 19.0
+   },
+   "22": {
+    "v": 68.6,
+    "l": "69",
+    "c": 5,
+    "s": 19.0
+   },
+   "23": {
+    "v": 42.3,
+    "l": "42",
+    "c": 0,
+    "s": 19.0
+   },
+   "24": {
+    "v": 55.8,
+    "l": "56",
+    "c": 4,
+    "s": 9.3
+   },
+   "25": {
+    "v": 49.1,
+    "l": "49",
+    "c": 1,
+    "s": 9.1
+   },
+   "26": {
+    "v": 45.8,
+    "l": "46",
+    "c": 1,
+    "s": 19.0
+   },
+   "27": {
+    "v": 43.0,
+    "l": "43",
+    "c": 0,
+    "s": 19.0
+   },
+   "28": {
+    "v": 65.8,
+    "l": "66",
+    "c": 5,
+    "s": 19.0
+   },
+   "29": {
+    "v": 56.4,
+    "l": "56",
+    "c": 4,
+    "s": 19.0
+   },
+   "30": {
+    "v": 43.8,
+    "l": "44",
+    "c": 0,
+    "s": 19.0
+   },
+   "31": {
+    "v": 51.0,
+    "l": "51",
+    "c": 2,
+    "s": 19.0
+   },
+   "32": {
+    "v": 53.2,
+    "l": "53",
+    "c": 3,
+    "s": 19.0
+   },
+   "33": {
+    "v": 44.5,
+    "l": "44",
+    "c": 0,
+    "s": 13.8
+   },
+   "34": {
+    "v": 53.8,
+    "l": "54",
+    "c": 3,
+    "s": 10.0
+   },
+   "35": {
+    "v": 56.2,
+    "l": "56",
+    "c": 4,
+    "s": 19.0
+   },
+   "36": {
+    "v": 46.3,
+    "l": "46",
+    "c": 1,
+    "s": 19.0
+   },
+   "37": {
+    "v": 59.9,
+    "l": "60",
+    "c": 4,
+    "s": 19.0
+   },
+   "38": {
+    "v": 42.0,
+    "l": "42",
+    "c": 0,
+    "s": 19.0
+   },
+   "39": {
+    "v": 51.8,
+    "l": "52",
+    "c": 2,
+    "s": 19.0
+   },
+   "40": {
+    "v": 61.5,
+    "l": "62",
+    "c": 4,
+    "s": 19.0
+   },
+   "41": {
+    "v": 49.7,
+    "l": "50",
+    "c": 2,
+    "s": 19.0
+   },
+   "42": {
+    "v": 49.6,
+    "l": "50",
+    "c": 2,
+    "s": 19.0
+   },
+   "44": {
+    "v": 51.0,
+    "l": "51",
+    "c": 2,
+    "s": 0.0
+   },
+   "45": {
+    "v": 63.7,
+    "l": "64",
+    "c": 5,
+    "s": 19.0
+   },
+   "46": {
+    "v": 47.0,
+    "l": "47",
+    "c": 1,
+    "s": 19.0
+   },
+   "47": {
+    "v": 59.5,
+    "l": "60",
+    "c": 4,
+    "s": 19.0
+   },
+   "48": {
+    "v": 67.8,
+    "l": "68",
+    "c": 5,
+    "s": 19.0
+   },
+   "49": {
+    "v": 51.8,
+    "l": "52",
+    "c": 2,
+    "s": 19.0
+   },
+   "50": {
+    "v": 43.7,
+    "l": "44",
+    "c": 0,
+    "s": 11.7
+   },
+   "51": {
+    "v": 56.5,
+    "l": "56",
+    "c": 4,
+    "s": 19.0
+   },
+   "53": {
+    "v": 49.1,
+    "l": "49",
+    "c": 1,
+    "s": 19.0
+   },
+   "54": {
+    "v": 53.1,
+    "l": "53",
+    "c": 3,
+    "s": 19.0
+   },
+   "55": {
+    "v": 44.6,
+    "l": "45",
+    "c": 0,
+    "s": 19.0
+   },
+   "56": {
+    "v": 44.1,
+    "l": "44",
+    "c": 0,
+    "s": 19.0
+   }
+  },
+  "missing": 3
+ },
+ "createdAt": "2026-12-10T04:11:25.490919+00:00",
+ "inEndlessPool": true,
+ "scheduledDate": "2026-12-09"
+}

@@ -9,7 +9,7 @@
   --paper-sunk: #e9e2d2;
   --ink: #1b2530;
   --ink-soft: #46515e;
-  --muted: #77808b;
+  --muted: #5f6873; /* 4.9:1 on paper; the lighter grey it replaced was 3.4:1 */
   --rule: #d3cab7;
   --rule-strong: #b3a992;
   --accent: #cf4327;
@@ -63,7 +63,7 @@
   --paper-sunk: #0b1016;
   --ink: #ece7da;
   --ink-soft: #b9bcbd;
-  --muted: #7d8793;
+  --muted: #8a94a0;
   --rule: #26313d;
   --rule-strong: #3a4756;
   --accent: #ff6b4a;
@@ -540,7 +540,7 @@ input {
 }
 
 .seg button {
-  min-height: 32px;
+  min-height: 38px;
   padding: 0 0.85rem;
   border: 0;
   border-radius: 999px;
@@ -1493,6 +1493,12 @@ input {
 @media (max-width: 960px) {
   .board {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Six empty slots push the input and results far apart on a phone; the
+     "guesses left" count already says how many remain. */
+  .log-row.is-empty {
+    display: none;
   }
 
   .dateline {

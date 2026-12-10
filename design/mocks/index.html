@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design directions · Can You Guess the Map?</title>
+<style>
+ body{font:16px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;margin:0;padding:40px 32px 80px;background:#f4f1ea;color:#1b2530}
+ h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em} .lede{max-width:68ch;color:#4c5766;margin:0 0 30px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:26px}
+ a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #d5cfc0;border-radius:10px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(0,0,0,.4)}
+ iframe{width:1440px;height:900px;border:0;transform:scale(.36);transform-origin:0 0;pointer-events:none;display:block}
+ .frame{height:324px;overflow:hidden;border-bottom:1px solid #d5cfc0}
+ .txt{padding:16px 18px 18px} h2{margin:0 0 4px;font-size:19px} p{margin:0;color:#4c5766;font-size:14.5px}
+ .tag{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#b53a20}
+</style>
+<h1>Four directions for our own design language</h1>
+<p class="lede">Each one takes a single idea from the game itself and carries it through the naming, the feedback and the result, the way Krillion does with depth. Same puzzle, same three guesses in every mock, so the feedback styles can be compared directly. Click one to open it full size; they are responsive.</p>
+<div class="grid">
+ <a class="card" href="a-declassified.html"><div class="frame"><iframe src="a-declassified.html" loading="lazy"></iframe></div><div class="txt"><span class="tag">A · the missing title</span><h2>Declassified</h2><p>The map is a file with its subject blacked out. Guesses are requests, feedback is a rubber stamp (No record → Hot lead), nudges are pen notes in the margin, hints lift a redaction, solving stamps it Declassified.</p></div></a>
+ <a class="card" href="b-legend.html"><div class="frame"><iframe src="b-legend.html" loading="lazy"></iframe></div><div class="txt"><span class="tag">B · the colour scale</span><h2>Legend</h2><p>The six colours of the day's map become the whole interface, so the site wears a new palette every day. Closeness is read on the map's own scale: each guess lands in one of the six classes.</p></div></a>
+ <a class="card" href="c-sonar.html"><div class="frame"><iframe src="c-sonar.html" loading="lazy"></iframe></div><div class="txt"><span class="tag">C · the search</span><h2>Sounding</h2><p>An instrument panel hunting an unidentified signal. Guesses are pings plotted on a scope; closeness is how many rings out you landed. Dark only, the most game-like of the four.</p></div></a>
+ <a class="card" href="d-sticker.html"><div class="frame"><iframe src="d-sticker.html" loading="lazy"></iframe></div><div class="txt"><span class="tag">D · the object</span><h2>Sticker Atlas</h2><p>Chunky, friendly, tactile: states cut out like stickers, guesses as stacked cards, a thermometer that fills. The warmest and most casual voice.</p></div></a>
+</div>
+</html>
