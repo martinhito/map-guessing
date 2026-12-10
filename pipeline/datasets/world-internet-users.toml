@@ -1,0 +1,37 @@
+answer = "Share of people using the internet"
+basemap = "world"
+category = "Technology"
+unit_hint = "percent of population"
+clue = "Near-universal in the Gulf states. Rare in Burundi and Chad."
+palette = "tide"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+indicator = "IT.NET.USER.ZS"
+
+[lexicon]
+synonyms = [
+  "internet users", "internet usage", "internet access", "people using the internet", "internet penetration",
+  "percent of people online", "internet use", "people with internet access", "share of population online",
+  "people online", "internet adoption", "access to the internet", "internet", "internet connectivity",
+  "online population", "percent with internet", "web users", "people who use the internet", "internet coverage",
+  "population with internet", "internet availability",
+]
+related = [
+  "broadband", "internet speed", "wifi", "smartphones", "mobile phones", "cell phones", "computers",
+  "technology", "social media", "digital", "electricity", "development", "phone", "connectivity",
+]
+
+[[guided]]
+triggers = ["speed", "broadband", "wifi", "fast"]
+hint = "Not how fast. How many."
+
+[[guided]]
+triggers = ["phone", "smartphone", "mobile", "computer", "social media", "technology", "digital"]
+hint = "A device gets you there. Name the thing itself."

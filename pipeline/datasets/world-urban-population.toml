@@ -1,0 +1,37 @@
+answer = "Share of people living in cities"
+basemap = "world"
+category = "Population"
+unit_hint = "percent of population"
+clue = "Singapore is entirely this. Papua New Guinea and Malawi are very low."
+palette = "clay"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+indicator = "SP.URB.TOTL.IN.ZS"
+
+[lexicon]
+synonyms = [
+  "urban population", "urbanization", "urbanization rate", "people living in cities", "percent urban",
+  "share of population in urban areas", "city dwellers", "urban share of population", "people who live in cities",
+  "urbanisation", "percent of people living in urban areas", "how urban", 
+  "urban population share", "people living in urban areas", "percentage living in cities", 
+  "urban dwellers", "urban residents", "living in towns and cities",
+]
+related = [
+  "city population", "cities", "rural", "rural population", "population density", "city size", "megacities", "development",
+  "industrialization", "density", "housing", "farming", "countryside",
+]
+
+[[guided]]
+triggers = ["rural", "countryside", "farm", "village"]
+hint = "You have the mirror image. Flip it."
+
+[[guided]]
+triggers = ["density", "crowded", "megacit", "big cities", "largest"]
+hint = "Not how packed. Where people live, town or country."

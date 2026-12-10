@@ -1,0 +1,35 @@
+answer = "Population density"
+basemap = "world"
+category = "Population"
+unit_hint = "people per square kilometer"
+clue = "Bangladesh is crowded. Mongolia is not."
+palette = "iris"
+
+[format]
+compact = true
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/EN.POP.DNST"
+indicator = "EN.POP.DNST"
+
+[lexicon]
+synonyms = [
+  "population density", "people per square kilometer", "people per square mile", "density", "how crowded it is",
+  "people per km2", "density of population", "crowdedness",
+  "how densely populated", "population per square kilometer", "inhabitants per square kilometer",
+  "how densely people live", "population per square mile", "densely populated",
+]
+related = [
+  "population", "people", "area", "land area", "size", "urbanization", "cities", "overpopulation",
+  "total population", "urban population", "number of people",
+]
+
+[[guided]]
+triggers = ["population", "people", "inhabitants", "residents"]
+hint = "Right count. Now divide it by something."
+
+[[guided]]
+triggers = ["area", "size", "land", "urban", "cities", "city"]
+hint = "Half of the ratio. What sits on that land?"

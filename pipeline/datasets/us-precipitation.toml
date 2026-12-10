@@ -1,0 +1,36 @@
+answer = "Annual precipitation"
+basemap = "us-states"
+category = "Climate"
+unit_hint = "inches over a year"
+clue = "Nevada got the least. Kentucky and Tennessee got the most."
+palette = "tide"
+
+[format]
+decimals = 0
+
+[source]
+type = "noaa"
+name = "NOAA National Centers for Environmental Information"
+url = "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/mapping"
+parameter = "pcp"
+year = 2025
+
+[lexicon]
+synonyms = [
+  "precipitation", "rainfall", "annual rainfall", "yearly rainfall", "average rainfall", "inches of rain",
+  "rain", "how much it rains", "total precipitation", "yearly precipitation", "rain per year",
+  "inches of precipitation", "amount of rain", "average precipitation", "rain and snow", "how rainy it is",
+  "rainfall in inches", "annual rain",
+]
+related = [
+  "weather", "climate", "snow", "snowfall", "humidity", "rainy days", "storms", "drought", "water", "flooding",
+  "wet", "cloudy days", "dry",
+]
+
+[[guided]]
+triggers = ["snow", "snowfall"]
+hint = "Part of it. Add the liquid kind too."
+
+[[guided]]
+triggers = ["weather", "climate", "humid", "storm", "cloud", "water", "drought", "flood"]
+hint = "Right sky. What would a gauge in the yard collect?"

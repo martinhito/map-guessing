@@ -1,0 +1,35 @@
+answer = "Life expectancy at birth"
+basemap = "world"
+category = "Health"
+unit_hint = "years"
+clue = "Hong Kong is near the top. Nigeria and Chad are at the bottom."
+palette = "lagoon"
+
+[format]
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+indicator = "SP.DYN.LE00.IN"
+
+[lexicon]
+synonyms = [
+  "life expectancy", "average life expectancy", "how long people live", "average lifespan", "lifespan",
+  "life span", "expected lifespan", "average age at death", "how long people are expected to live",
+  "years people live", "average length of life", "longevity", "expected years of life", "life expectancy in years",
+  "how long you live", "mean lifespan", "average age people die", "age of death",
+]
+related = [
+  "age", "median age", "old", "elderly", "death", "mortality", "death rate", "health", "healthcare", "seniors",
+  "aging", "years", "infant mortality", "development",
+]
+
+[[guided]]
+triggers = ["median age", "average age", "old", "elderly", "senior", "aging"]
+hint = "Not how old people are now. How long they get."
+
+[[guided]]
+triggers = ["death", "mortality", "die", "dying", "health"]
+hint = "Flip it around: measure the years, not the deaths."

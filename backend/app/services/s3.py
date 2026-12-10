@@ -9,10 +9,11 @@ from botocore.exceptions import ClientError
 
 from app.config import get_settings
 from app.models.puzzle import PuzzleMetadata, PuzzleIndex, PuzzleIndexEntry
+from app.services.local_store import LocalObjectClient
 
 
 class S3PuzzleService:
-    """S3 client for fetching puzzle data."""
+    """Puzzle storage: an S3 bucket, or a local directory with the same layout."""
 
     ACTIVE_PUZZLE_KEY = "puzzles/active.json"
     INDEX_KEY = "puzzles/index.json"
@@ -20,12 +21,17 @@ class S3PuzzleService:
 
     def __init__(self):
         self.settings = get_settings()
-        self.s3_client = boto3.client(
-            "s3",
-            region_name=self.settings.aws_region,
-            aws_access_key_id=self.settings.aws_access_key_id,
-            aws_secret_access_key=self.settings.aws_secret_access_key,
-        )
+        self.is_local = self.settings.use_local_store
+        if self.is_local:
+            self.s3_client = LocalObjectClient(self.settings.puzzle_store_dir)
+        else:
+            self.s3_client = boto3.client(
+                "s3",
+                region_name=self.settings.aws_region,
+                aws_access_key_id=self.settings.aws_access_key_id,
+                aws_secret_access_key=self.settings.aws_secret_access_key,
+            )
+        self._index_cache: tuple[PuzzleIndex, float] | None = None
         self._puzzle_cache: Dict[str, tuple[PuzzleMetadata, float]] = {}
         self._active_puzzle_cache: tuple[Optional[str], float] | None = None
 
@@ -59,17 +65,53 @@ class S3PuzzleService:
                 raise ValueError(f"Puzzle not found: {resolved_id}")
             raise
 
+    def object_url(self, key: str) -> str:
+        """Public URL of a stored object (an image, usually)."""
+        if self.is_local:
+            return f"{self.settings.public_base_url.rstrip('/')}/puzzle-assets/{key}"
+        return f"https://{self.settings.s3_bucket_name}.s3.{self.settings.aws_region}.amazonaws.com/{key}"
+
     def _resolve_puzzle_id(self, puzzle_id: Optional[str]) -> str:
-        """Resolve puzzle ID - 'latest' or None checks active puzzle, then today's date."""
+        """Which puzzle is "today's"?
+
+        1. the admin's active-puzzle override
+        2. whatever the calendar has scheduled for today
+        3. a puzzle whose id is today's date
+        4. otherwise the most recent earlier puzzle, so the site is never empty
+        """
         if puzzle_id and puzzle_id.lower() not in ("latest", ""):
             return puzzle_id
 
-        # Check for active puzzle override
         active_id = self.get_active_puzzle_id()
         if active_id:
             return active_id
 
-        return self.get_today_puzzle_id()
+        today = self.get_today_puzzle_id()
+        index = self._cached_index()
+        scheduled = index.dailySchedule.get(today)
+        if scheduled:
+            return scheduled
+        ids = {p.id for p in index.puzzles}
+        if today in ids or not ids:
+            return today
+        earlier = sorted(d for d in index.dailySchedule if d <= today)
+        if earlier:
+            return index.dailySchedule[earlier[-1]]
+        dated = sorted(i for i in ids if i <= today)
+        return dated[-1] if dated else today
+
+    def _cached_index(self) -> PuzzleIndex:
+        now = time.time()
+        if self._index_cache and now - self._index_cache[1] < self.CACHE_TTL:
+            return self._index_cache[0]
+        index = self.get_puzzle_index()
+        self._index_cache = (index, now)
+        return index
+
+    def puzzle_number(self, puzzle_id: str) -> Optional[int]:
+        """1-based position of a puzzle among all puzzles, oldest first."""
+        ids = sorted(p.id for p in self._cached_index().puzzles)
+        return ids.index(puzzle_id) + 1 if puzzle_id in ids else None
 
     def get_today_puzzle_id(self) -> str:
         """Get today's puzzle ID based on EST (New York) date."""
@@ -137,6 +179,7 @@ class S3PuzzleService:
 
     def save_puzzle_index(self, index: PuzzleIndex) -> None:
         """Save the puzzle index to S3."""
+        self._index_cache = None
         content = json.dumps(index.model_dump(), indent=2)
         self.s3_client.put_object(
             Bucket=self.settings.s3_bucket_name,
@@ -265,7 +308,7 @@ class S3PuzzleService:
     def _save_puzzle(self, puzzle: PuzzleMetadata) -> None:
         """Save a puzzle's metadata back to S3."""
         key = f"{self.settings.s3_puzzle_prefix}{puzzle.id}.json"
-        content = json.dumps(puzzle.model_dump(), indent=2)
+        content = json.dumps(puzzle.model_dump(exclude_none=True), indent=2)
         self.s3_client.put_object(
             Bucket=self.settings.s3_bucket_name,
             Key=key,

@@ -1,0 +1,37 @@
+answer = "Share of population aged 65 and over"
+basemap = "world"
+category = "Population"
+unit_hint = "percent of population"
+clue = "Japan and Italy are near the top. Qatar and the UAE are at the bottom."
+palette = "iris"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
+indicator = "SP.POP.65UP.TO.ZS"
+
+[lexicon]
+synonyms = [
+  "population over 65", "elderly population", "people aged 65 and over", "share of elderly", "senior citizens",
+  "old people", "percent over 65", "seniors", "percentage of elderly people",
+  "population aged 65 and older", "older people", "share of old people", "elderly", "retirees",
+  "people over 65", "percent elderly", "population above 65", "pensioners",
+  "share of seniors", 
+]
+related = [
+  "median age", "average age", "age", "life expectancy", "aging", "youth", "young population",
+  "pensions", "retirement", "demographics", "birth rate", "dependency ratio",
+]
+
+[[guided]]
+triggers = ["median age", "average age", "age"]
+hint = "Close. It is one slice of the age pyramid. Which end?"
+
+[[guided]]
+triggers = ["life expectancy", "lifespan", "pension", "retire"]
+hint = "Connected. Count the people who are already there."

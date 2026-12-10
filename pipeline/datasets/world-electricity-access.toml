@@ -1,0 +1,37 @@
+answer = "Access to electricity"
+basemap = "world"
+category = "Energy"
+unit_hint = "percent of population"
+clue = "Universal in most places. South Sudan and Chad are the exceptions."
+palette = "tide"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+indicator = "EG.ELC.ACCS.ZS"
+
+[lexicon]
+synonyms = [
+  "access to electricity", "electricity access", "people with electricity", "share of population with electricity",
+  "electrification", "electrification rate", "percent with electricity", "households with electricity",
+  "people who have electricity", "access to power", "electricity", "population with access to electricity",
+  "homes with electricity", "electricity coverage", "electric power access", "electricity availability",
+  "people connected to the grid", "has electricity",
+]
+related = [
+  "energy", "power", "power grid", "electricity consumption", "electricity use", "internet access", "development",
+  "infrastructure", "clean water", "lights", "power outages", "energy use", "poverty",
+]
+
+[[guided]]
+triggers = ["consumption", "usage", "use", "production", "generation", "outage"]
+hint = "Not how much. Whether people have it at all."
+
+[[guided]]
+triggers = ["energy", "power", "infrastructure", "development", "water", "internet", "light"]
+hint = "A basic service, yes. The one that comes through a wire."

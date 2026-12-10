@@ -3,6 +3,8 @@ import {
   GuessResponse,
   HintResponse,
   AttemptsResponse,
+  Basemap,
+  PlayerStats,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -113,4 +115,38 @@ export async function fetchAttempts(puzzleId: string): Promise<AttemptsResponse>
     throw new Error("Failed to fetch attempts");
   }
   return response.json();
+}
+
+export async function fetchStats(): Promise<PlayerStats | null> {
+  if (!getPlayerId()) return null;
+  const response = await fetch(`${API_BASE}/api/player/stats`, {
+    credentials: "include",
+    headers: getHeaders(),
+  });
+  return response.ok ? response.json() : null;
+}
+
+export async function resetPuzzle(puzzleId: string): Promise<boolean> {
+  const response = await fetch(`${API_BASE}/api/puzzle/${puzzleId}/reset`, {
+    method: "POST",
+    credentials: "include",
+    headers: getHeaders(),
+  });
+  return response.ok;
+}
+
+// Base geometry is a static file shipped with the site; load each one once.
+const basemaps = new Map<string, Promise<Basemap>>();
+
+export function fetchBasemap(id: string): Promise<Basemap> {
+  let pending = basemaps.get(id);
+  if (!pending) {
+    pending = fetch(`/basemaps/${id}.json`).then((response) => {
+      if (!response.ok) throw new Error("Failed to load map geometry");
+      return response.json();
+    });
+    pending.catch(() => basemaps.delete(id));
+    basemaps.set(id, pending);
+  }
+  return pending;
 }

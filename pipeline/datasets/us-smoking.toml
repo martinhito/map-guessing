@@ -1,0 +1,40 @@
+answer = "Adults who smoke cigarettes"
+basemap = "us-states"
+category = "Health"
+unit_hint = "percent of adults"
+clue = "Utah is lowest by a wide margin."
+palette = "clay"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "cdc"
+name = "CDC, Behavioral Risk Factor Surveillance System"
+url = "https://data.cdc.gov/d/dttw-5yxu"
+dataset = "dttw-5yxu"
+where = "break_out='Overall' AND topic='Current Smoker Status' AND response='Yes'"
+state_field = "locationabbr"
+value_field = "data_value"
+year_field = "year"
+
+[lexicon]
+synonyms = [
+  "smoking", "smoking rate", "smokers", "cigarette smoking", "percent of adults who smoke", "people who smoke",
+  "adult smokers", "cigarette smokers", "share of smokers", "tobacco smoking", "cigarette use", "current smokers",
+  "smoking prevalence", "how many people smoke", "percent smokers", "cigarettes", 
+  "people who smoke cigarettes", "rate of smoking", 
+]
+related = [
+  "tobacco use", "tobacco", "nicotine", "vaping", "e-cigarettes", "lung cancer", "cancer", "chewing tobacco", "drinking",
+  "alcohol", "drug use", "marijuana", "health", "addiction",
+]
+
+[[guided]]
+triggers = ["vape", "vaping", "e-cig", "nicotine", "juul"]
+hint = "Close. Think of the older, combustible habit."
+
+[[guided]]
+triggers = ["cancer", "lung", "drinking", "alcohol", "drug"]
+hint = "It is a habit, and a legal one you can buy by the pack."

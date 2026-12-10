@@ -1,0 +1,38 @@
+answer = "Share of parliament seats held by women"
+basemap = "world"
+category = "Politics"
+unit_hint = "percent of seats"
+clue = "Rwanda has led the world for years."
+palette = "plum"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/SG.GEN.PARL.ZS"
+indicator = "SG.GEN.PARL.ZS"
+
+[lexicon]
+synonyms = [
+  "women in parliament", "share of women in parliament", "female members of parliament",
+  "women in national legislature", "percent of lawmakers who are women", "women in government",
+  "female politicians", "women legislators", "women in congress", "seats held by women in parliament",
+  "female representation in parliament", "women in politics", "women lawmakers", "female lawmakers",
+  "women in the legislature", "percentage of female legislators", "women holding political office",
+  "female representation in government", "women politicians", "women elected to parliament",
+]
+related = [
+  "gender equality", "women", "female", "women's rights", "gender gap", "female leaders", "democracy",
+  "parliament", "government", "politics", "women in the workforce", "female ceos", "elections", "voting",
+]
+
+[[guided]]
+triggers = ["gender", "women", "female", "equality", "rights"]
+hint = "Right half of the population. In which building?"
+
+[[guided]]
+triggers = ["parliament", "government", "politic", "democracy", "election", "legislat"]
+hint = "Right institution. Who is being counted inside it?"

@@ -1,0 +1,40 @@
+answer = "Adults who binge drink"
+basemap = "us-states"
+category = "Health"
+unit_hint = "percent of adults"
+clue = "Iowa, Montana and Nebraska rank high. Utah is last."
+palette = "plum"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "cdc"
+name = "CDC, Behavioral Risk Factor Surveillance System"
+url = "https://data.cdc.gov/d/dttw-5yxu"
+dataset = "dttw-5yxu"
+where = "break_out='Overall' AND topic='Binge Drinking' AND response='Yes'"
+state_field = "locationabbr"
+value_field = "data_value"
+year_field = "year"
+
+[lexicon]
+synonyms = [
+  "binge drinking", "binge drinking rate", "binge drinkers", "heavy drinking", "heavy drinkers",
+  "excessive drinking", "excessive alcohol use", "percent of adults who binge drink", "people who binge drink",
+  "heavy alcohol use", "heavy alcohol consumption", "binge alcohol use", "drinking too much",
+  "excessive alcohol consumption", "problem drinking", "getting drunk", "people who get drunk", "drunkenness",
+]
+related = [
+  "alcohol", "drinking", "alcohol consumption", "beer", "bars", "breweries", "wine", "liquor", "alcoholism",
+  "drunk driving", "dui", "smoking", "drinkers", "alcohol use",
+]
+
+[[guided]]
+triggers = ["alcohol", "drinking", "drink", "beer", "liquor", "wine", "drinkers"]
+hint = "Right substance. It is about how much in one sitting."
+
+[[guided]]
+triggers = ["bars", "breweries", "dui", "drunk driving"]
+hint = "Count the people and their habit, not places or arrests."

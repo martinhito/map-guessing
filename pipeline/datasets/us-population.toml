@@ -1,0 +1,35 @@
+answer = "Population"
+basemap = "us-states"
+category = "Population"
+unit_hint = "people"
+clue = "California, Texas, Florida, New York. In that order."
+palette = "iris"
+
+[format]
+compact = true
+
+[source]
+type = "census_popest"
+name = "U.S. Census Bureau, Population Estimates Program"
+url = "https://www.census.gov/programs-surveys/popest.html"
+vintage = 2025
+expr = "POPESTIMATE2025"
+
+[lexicon]
+synonyms = [
+  "population", "total population", "how many people live there", "number of people", "residents",
+  "number of residents", "population size", "people", "inhabitants", "number of inhabitants", "populations",
+  "how many people", "population count", "headcount", "population total",
+]
+related = [
+  "population density", "population growth", "electoral votes", "house seats", "gdp", "voters", "cities",
+  "households", "density", "size", "area", "congressional districts",
+]
+
+[[guided]]
+triggers = ["density", "growth", "change", "per square"]
+hint = "Simpler than that. No division, no change over time."
+
+[[guided]]
+triggers = ["electoral", "house", "congress", "voters", "seats", "gdp", "econom"]
+hint = "That follows from this. Go to the thing being counted."

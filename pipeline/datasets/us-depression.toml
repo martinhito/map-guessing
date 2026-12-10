@@ -1,0 +1,41 @@
+answer = "Adults diagnosed with depression"
+basemap = "us-states"
+category = "Health"
+unit_hint = "percent of adults"
+clue = "A doctor has to have told them so."
+palette = "tide"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "cdc"
+name = "CDC, Behavioral Risk Factor Surveillance System"
+url = "https://data.cdc.gov/d/dttw-5yxu"
+dataset = "dttw-5yxu"
+where = "break_out='Overall' AND topic='Depression' AND response='Yes'"
+state_field = "locationabbr"
+value_field = "data_value"
+year_field = "year"
+
+[lexicon]
+synonyms = [
+  "depression", "depression rate", "depressed adults", "people with depression", "depression diagnosis",
+  "diagnosed depression", "percent of adults with depression", "clinical depression", "depressed people",
+  "rates of depression", "depressive disorder", "people who have been told they have depression",
+  "adults who are depressed", "depression prevalence", "major depression", "ever had depression",
+  "people diagnosed with depression", "depressed",
+]
+related = [
+  "mental health", "mental illness", "anxiety", "sadness", "unhappy", "happiness", "suicide", "therapy",
+  "antidepressants", "loneliness", "stress", "mood",
+]
+
+[[guided]]
+triggers = ["mental", "anxiety", "stress", "mood", "therapy", "antidepressant"]
+hint = "Right field. Name the specific condition."
+
+[[guided]]
+triggers = ["sad", "unhappy", "happiness", "happy", "lonel", "suicide"]
+hint = "Close in spirit. This one is a diagnosis."

@@ -1,4 +1,5 @@
 import re
+from datetime import date
 from typing import Optional
 from uuid import uuid4
 
@@ -10,6 +11,7 @@ from app.db.models import DailyGameState
 from app.models.puzzle import PuzzleResponse, AttemptsResponse, AttemptInfo, PlayerStatsResponse
 from app.services.s3 import get_s3_service, S3PuzzleService
 from app.services.attempts import AttemptService
+from app.routes.guess import replay_guided_hints
 
 router = APIRouter(prefix="/api", tags=["puzzle"])
 
@@ -19,6 +21,21 @@ _SAFE_PUZZLE_ID = re.compile(r"^[\w-]{1,64}$")
 def _validate_puzzle_id(puzzle_id: str) -> None:
     if not _SAFE_PUZZLE_ID.match(puzzle_id):
         raise HTTPException(status_code=400, detail="Invalid puzzle ID format")
+
+
+def _public_view(puzzle, s3_service: S3PuzzleService) -> PuzzleResponse:
+    """What a player may see before solving: the map, never the answer."""
+    return PuzzleResponse(
+        id=puzzle.id,
+        imageUrl=puzzle.imageUrl,
+        maxGuesses=puzzle.maxGuesses,
+        similarityThreshold=puzzle.similarityThreshold,
+        prompt="Guess what this map represents",
+        hintsAvailable=len(puzzle.hints) if puzzle.hints else 0,
+        sourceText=puzzle.sourceText,
+        map=puzzle.map,
+        number=s3_service.puzzle_number(puzzle.id),
+    )
 
 
 def get_or_set_player_id(
@@ -67,17 +84,7 @@ async def get_daily_puzzle(
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
-    hints_count = len(puzzle.hints) if puzzle.hints else 0
-
-    return PuzzleResponse(
-        id=puzzle.id,
-        imageUrl=puzzle.imageUrl,
-        maxGuesses=puzzle.maxGuesses,
-        similarityThreshold=puzzle.similarityThreshold,
-        prompt="Guess what this map represents",
-        hintsAvailable=hints_count,
-        sourceText=puzzle.sourceText,
-    )
+    return _public_view(puzzle, s3_service)
 
 
 @router.get("/puzzle/{puzzle_id}", response_model=PuzzleResponse)
@@ -97,17 +104,7 @@ async def get_puzzle_by_id(
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
-    hints_count = len(puzzle.hints) if puzzle.hints else 0
-
-    return PuzzleResponse(
-        id=puzzle.id,
-        imageUrl=puzzle.imageUrl,
-        maxGuesses=puzzle.maxGuesses,
-        similarityThreshold=puzzle.similarityThreshold,
-        prompt="Guess what this map represents",
-        hintsAvailable=hints_count,
-        sourceText=puzzle.sourceText,
-    )
+    return _public_view(puzzle, s3_service)
 
 
 @router.get("/player/stats", response_model=PlayerStatsResponse)
@@ -150,10 +147,16 @@ async def get_player_stats(
     current_streak = 0
     max_streak = 0
     streak = 0
-    sorted_dates = sorted(set(g.puzzle_date for g in games))
+    def _is_date(value: str) -> bool:
+        try:
+            date.fromisoformat(value)
+            return True
+        except ValueError:
+            return False
+
+    sorted_dates = sorted(set(g.puzzle_date for g in games if _is_date(g.puzzle_date)))
     solved_dates = set(g.puzzle_date for g in solved_games)
 
-    from datetime import date, timedelta
     for i, d in enumerate(sorted_dates):
         if d in solved_dates:
             if i == 0:
@@ -201,15 +204,19 @@ async def get_user_attempts(
     game_state = attempt_service.get_game_state(effective_player_id, puzzle_id)
 
     # Check if game is over to reveal answer
+    nudges: list[Optional[str]] = [None] * len(attempts)
     answer = None
     source_url = None
+    period = None
     if game_state:
         try:
             puzzle = s3_service.get_puzzle(puzzle_id)
+            nudges = replay_guided_hints(puzzle, attempts)
             is_game_over = game_state.solved or game_state.total_guesses >= puzzle.maxGuesses
             if is_game_over:
                 answer = puzzle.answer
                 source_url = puzzle.sourceUrl
+                period = (puzzle.provenance or {}).get("period")
         except ValueError:
             pass  # Puzzle not found, just don't include answer
 
@@ -221,8 +228,9 @@ async def get_user_attempts(
                 correct=a.is_correct,
                 timestamp=a.created_at.isoformat(),
                 isHint=a.is_hint,
+                nudge=nudge,
             )
-            for a in attempts
+            for a, nudge in zip(attempts, nudges)
         ],
         gameState={
             "solved": game_state.solved,
@@ -233,4 +241,5 @@ async def get_user_attempts(
         else None,
         answer=answer,
         sourceUrl=source_url,
+        period=period,
     )

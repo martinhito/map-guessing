@@ -1,480 +1,167 @@
 "use client";
 
-import { useState } from "react";
-import { useGame } from "@/hooks/useGame";
-import MapDisplay from "@/components/MapDisplay";
-import GuessInput from "@/components/GuessInput";
-import ResultModal from "@/components/ResultModal";
+import { useEffect, useState } from "react";
+import GuessPanel from "@/components/GuessPanel";
 import HelpModal from "@/components/HelpModal";
+import MapPlate from "@/components/MapPlate";
+import ResultModal from "@/components/ResultModal";
+import { useGame } from "@/hooks/useGame";
+import { resetPuzzle } from "@/lib/api";
 
-export default function GameClient() {
-  const {
-    puzzle,
-    attempts,
-    hints,
-    solved,
-    gameOver,
-    loading,
-    error,
-    answer,
-    sourceUrl,
-    remainingGuesses,
-    makeGuess,
-    revealHint,
-  } = useGame();
+interface Props {
+  /** Play a specific puzzle instead of today's (admin preview). */
+  puzzleId?: string;
+}
 
-  const [inputValue, setInputValue] = useState("");
+const HELP_SEEN_KEY = "map_guess_help_seen";
+
+function formatDate(id: string): string {
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(id) ? new Date(`${id}T12:00:00`) : null;
+  return parsed
+    ? parsed.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })
+    : id;
+}
+
+export default function GameClient({ puzzleId }: Props) {
+  const game = useGame(puzzleId);
+  const { puzzle, attempts, solved, gameOver, loading, error, answer } = game;
   const [showResult, setShowResult] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
-  const [shakeInput, setShakeInput] = useState(false);
-  const [sourceRevealed, setSourceRevealed] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const [canReset, setCanReset] = useState(false);
 
-  const handleSubmit = async () => {
-    if (!inputValue.trim() || gameOver) return;
-
-    const result = await makeGuess(inputValue.trim());
-    if (result) {
-      setInputValue("");
-      if (result.correct || remainingGuesses <= 1) {
-        setTimeout(() => setShowResult(true), 500);
-      }
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    setCanReset(["localhost", "127.0.0.1"].includes(window.location.hostname));
+    if (!localStorage.getItem(HELP_SEEN_KEY)) {
+      setShowHelp(true);
+      localStorage.setItem(HELP_SEEN_KEY, "1");
     }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    setTheme(next);
   };
 
-  const headerContent = (
-    <header style={styles.header}>
-      <div style={styles.headerContent}>
-        <div style={styles.headerSpacer} />
-        <div style={styles.headerCenter}>
-          <h1 style={styles.title}>Can You Guess the Map?</h1>
-          <p style={styles.tagline}>A daily map guessing game</p>
-        </div>
-        <div style={styles.headerRight}>
-          <button
-            style={styles.helpBtn}
-            onClick={() => setShowHelp(true)}
-            aria-label="How to play"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-              <circle cx="12" cy="17" r="0.5" fill="currentColor" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-  );
-
-  if (loading && !puzzle) {
-    return (
-      <div style={styles.page}>
-        {headerContent}
-        <main style={styles.main}>
-          <div style={styles.loading}>
-            <div style={styles.spinner} />
-          </div>
-        </main>
-        {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
-      </div>
-    );
-  }
-
-  if (error && !puzzle) {
-    return (
-      <div style={styles.page}>
-        {headerContent}
-        <main style={styles.main}>
-          <div style={styles.errorBox}>{error}</div>
-        </main>
-        {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
-      </div>
-    );
-  }
-
-  if (!puzzle) {
-    return (
-      <div style={styles.page}>
-        {headerContent}
-        <main style={styles.main}>
-          <div style={styles.errorBox}>No puzzle available today</div>
-        </main>
-        {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
-      </div>
-    );
-  }
-
-  const maxGuesses = puzzle.maxGuesses || 5;
+  const guess = async (text: string) => {
+    const result = await game.makeGuess(text);
+    if (result?.gameOver) setTimeout(() => setShowResult(true), 900);
+    return result;
+  };
 
   return (
-    <div style={styles.page}>
-      {headerContent}
+    <div className="page">
+      <header className="masthead">
+        <div className="masthead-inner">
+          <a className="brand" href="/">
+            <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" />
+              <path className="needle-n" d="M20 5l5 15h-10z" />
+              <path className="needle-s" d="M20 35l-5-15h10z" />
+              <circle className="pin" cx="20" cy="20" r="2.2" />
+            </svg>
+            <span>
+              <strong>Can You Guess the Map?</strong>
+              <em>One untitled map a day</em>
+            </span>
+          </a>
+          <div className="masthead-meta">
+            {puzzle && <span className="dateline">{formatDate(puzzle.id)}</span>}
+            <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Switch between light and dark">
+              {theme === "dark" ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" />
+                </svg>
+              )}
+            </button>
+            <button type="button" className="icon-btn" onClick={() => setShowHelp(true)} aria-label="How to play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M9.4 9.3a2.7 2.7 0 015.2 1c0 1.8-2.6 2.2-2.6 3.9" />
+                <circle cx="12" cy="17.2" r="0.6" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
 
-      {/* Main game area */}
-      <main style={styles.main}>
-        {/* Map */}
-        <MapDisplay imageUrl={puzzle.imageUrl} puzzleId={puzzle.id} />
-
-        {/* Source attribution - revealable */}
-        {puzzle.sourceText && (
-          <div style={styles.sourceAttribution}>
-            {sourceRevealed ? (
-              <>
-                Source: {puzzle.sourceText}
-                {gameOver && sourceUrl && (
-                  <> — <a href={sourceUrl} target="_blank" rel="noopener noreferrer" style={styles.sourceLink}>View data</a></>
-                )}
-              </>
-            ) : (
-              <button
-                onClick={() => setSourceRevealed(true)}
-                style={styles.sourceRevealBtn}
-              >
-                Tap to reveal source
-              </button>
-            )}
+      <main className="stage">
+        {loading && !puzzle ? (
+          <div className="state">
+            <span className="spinner" />
+            <p>Unrolling today&rsquo;s map…</p>
+          </div>
+        ) : !puzzle ? (
+          <div className="state">
+            <h2>No map on the table.</h2>
+            <p>{error ?? "There is no puzzle scheduled right now."}</p>
+            <button type="button" className="btn" onClick={game.reload}>
+              Try again
+            </button>
+          </div>
+        ) : (
+          <div className="board">
+            <MapPlate
+              puzzle={puzzle}
+              answer={gameOver ? answer : null}
+              solved={solved}
+              sourceUrl={game.sourceUrl}
+              period={game.period}
+            />
+            <GuessPanel
+              puzzle={puzzle}
+              attempts={attempts}
+              hintsUsed={game.hintsUsed}
+              gameOver={gameOver}
+              solved={solved}
+              busy={game.busy}
+              error={error}
+              onGuess={guess}
+              onHint={game.revealHint}
+              onShowResult={() => setShowResult(true)}
+            />
           </div>
         )}
-
-        {/* Wordle-style guess board */}
-        <div style={styles.guessBoard}>
-          {Array.from({ length: maxGuesses }).map((_, i) => {
-            // Attempts are stored newest-first, we display oldest-first (top to bottom)
-            const attemptIndex = attempts.length - 1 - i;
-            const attempt = attemptIndex >= 0 ? attempts[attemptIndex] : null;
-            const isCurrentRow = i === attempts.length && !gameOver;
-
-            if (attempt) {
-              // Check if this is a hint
-              if (attempt.isHint) {
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      ...styles.guessRow,
-                      ...styles.guessRowFilled,
-                      backgroundColor: "var(--hint)",
-                      borderColor: "var(--hint)",
-                    }}
-                  >
-                    <span style={styles.guessRowText}>
-                      <span style={{ opacity: 0.8, marginRight: "8px" }}>💡</span>
-                      {attempt.guess}
-                    </span>
-                    <span style={styles.guessRowLabel}>HINT</span>
-                  </div>
-                );
-              }
-
-              // Filled row - show the guess with color
-              const ratio = attempt.similarity / puzzle.similarityThreshold;
-              return (
-                <div
-                  key={i}
-                  style={{
-                    ...styles.guessRow,
-                    ...styles.guessRowFilled,
-                    backgroundColor: getSlotColor(attempt.similarity, puzzle.similarityThreshold),
-                    borderColor: getSlotColor(attempt.similarity, puzzle.similarityThreshold),
-                  }}
-                >
-                  <span style={styles.guessRowText}>{attempt.guess}</span>
-                  <span style={styles.guessRowRight}>
-                    <span style={styles.guessRowLabel}>
-                      {getLabel(attempt.similarity, puzzle.similarityThreshold)}
-                    </span>
-                    <span style={styles.guessRowPercent}>
-                      {Math.min(Math.round(ratio * 100), 100)}%
-                    </span>
-                  </span>
-                </div>
-              );
-            }
-
-            if (isCurrentRow) {
-              // Current input row
-              return (
-                <div key={i} style={{ width: "100%" }} className={shakeInput ? "animate-shake" : ""}>
-                  <GuessInput
-                    value={inputValue}
-                    onChange={setInputValue}
-                    onSubmit={handleSubmit}
-                    disabled={gameOver || loading}
-                    loading={loading}
-                    placeholder="What does this map show?"
-                    hintsAvailable={puzzle.hintsAvailable}
-                    hintsUsed={hints.length}
-                    onRevealHint={revealHint}
-                  />
-                </div>
-              );
-            }
-
-            // Empty row
-            return (
-              <div key={i} style={styles.guessRow}>
-                <span style={styles.guessRowEmpty}>&nbsp;</span>
-              </div>
-            );
-          })}
-        </div>
-
       </main>
 
-      {/* Result modal */}
-      {showResult && (
+      <footer className="colophon">
+        <p>
+          Maps are drawn from figures published by the agencies that collect them. Boundaries: U.S. Census Bureau and
+          Natural Earth.
+        </p>
+        {canReset && puzzle && (
+          <button
+            type="button"
+            className="link-btn"
+            onClick={async () => {
+              if (await resetPuzzle(puzzle.id)) window.location.reload();
+            }}
+          >
+            Reset this puzzle (local only)
+          </button>
+        )}
+      </footer>
+
+      {showResult && puzzle && answer && (
         <ResultModal
+          puzzle={puzzle}
           solved={solved}
-          answer={answer || ""}
+          answer={answer}
           attempts={attempts}
-          maxGuesses={maxGuesses}
-          threshold={puzzle.similarityThreshold}
-          puzzleId={puzzle.id}
-          imageUrl={puzzle.imageUrl}
-          sourceText={puzzle.sourceText}
-          sourceUrl={sourceUrl}
+          sourceUrl={game.sourceUrl}
+          period={game.period}
           onClose={() => setShowResult(false)}
         />
       )}
-
-      {/* Show result button if game is over but modal was closed */}
-      {gameOver && !showResult && (
-        <button
-          onClick={() => setShowResult(true)}
-          style={styles.showResultBtn}
-        >
-          Share Results
-        </button>
-      )}
-
-      {/* Help modal */}
       {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
-
-      {/* Debug button - only on localhost */}
-      {typeof window !== "undefined" && window.location.hostname === "localhost" && (
-        <button
-          onClick={async () => {
-            if (puzzle) {
-              await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/api/puzzle/${puzzle.id}/reset`, {
-                method: "POST",
-                credentials: "include",
-              });
-              window.location.reload();
-            }
-          }}
-          style={styles.debugBtn}
-        >
-          Reset Game (Debug)
-        </button>
-      )}
     </div>
   );
 }
-
-function getSlotColor(similarity: number, threshold: number): string {
-  const ratio = similarity / threshold;
-  if (ratio >= 1) return "var(--correct)";   // Green
-  if (ratio >= 0.70) return "var(--close)";  // Yellow
-  if (ratio >= 0.45) return "var(--warm)";   // Orange
-  return "var(--cold)";                       // Red
-}
-
-function getLabel(similarity: number, threshold: number): string {
-  const ratio = similarity / threshold;
-  if (ratio >= 1) return "Correct!";
-  if (ratio >= 0.85) return "Very Close";
-  if (ratio >= 0.70) return "Close";
-  if (ratio >= 0.55) return "On Track";
-  if (ratio >= 0.40) return "Getting There";
-  return "Way Off";
-}
-
-const styles: Record<string, React.CSSProperties> = {
-  page: {
-    minHeight: "100vh",
-    display: "flex",
-    flexDirection: "column",
-  },
-  header: {
-    padding: "12px 16px",
-    borderBottom: "1px solid var(--header-border)",
-    backgroundColor: "var(--header-bg)",
-  },
-  headerContent: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    maxWidth: "600px",
-    margin: "0 auto",
-  },
-  headerSpacer: {
-    width: "40px",
-  },
-  headerCenter: {
-    textAlign: "center",
-    flex: 1,
-  },
-  headerRight: {
-    width: "40px",
-    display: "flex",
-    justifyContent: "flex-end",
-  },
-  helpBtn: {
-    background: "none",
-    border: "none",
-    color: "var(--muted)",
-    padding: "4px",
-    borderRadius: "4px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  title: {
-    fontSize: "1.5rem",
-    fontWeight: 700,
-    letterSpacing: "0.02em",
-    margin: 0,
-  },
-  tagline: {
-    fontSize: "0.75rem",
-    color: "var(--muted)",
-    textTransform: "uppercase",
-    letterSpacing: "0.15em",
-    marginTop: "2px",
-  },
-  main: {
-    flex: 1,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    padding: "16px",
-    gap: "16px",
-    maxWidth: "600px",
-    width: "100%",
-    margin: "0 auto",
-  },
-  loading: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flex: 1,
-  },
-  spinner: {
-    width: "40px",
-    height: "40px",
-    border: "3px solid var(--border)",
-    borderTopColor: "var(--correct)",
-    borderRadius: "50%",
-    animation: "spin 1s linear infinite",
-  },
-  errorBox: {
-    padding: "20px",
-    backgroundColor: "rgba(220, 38, 38, 0.1)",
-    border: "1px solid var(--error)",
-    borderRadius: "8px",
-    color: "var(--error)",
-    textAlign: "center",
-  },
-  guessBoard: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-    width: "100%",
-  },
-  guessRow: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: "12px 16px",
-    borderRadius: "8px",
-    border: "2px solid var(--border)",
-    backgroundColor: "var(--card-bg)",
-    minHeight: "52px",
-  },
-  guessRowFilled: {
-    color: "white",
-  },
-  guessRowText: {
-    fontSize: "0.9375rem",
-    fontWeight: 500,
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-    flex: 1,
-  },
-  guessRowRight: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    flexShrink: 0,
-  },
-  guessRowLabel: {
-    fontSize: "0.6875rem",
-    fontWeight: 700,
-    textTransform: "uppercase",
-    letterSpacing: "0.03em",
-    opacity: 0.9,
-  },
-  guessRowPercent: {
-    fontSize: "0.8125rem",
-    fontWeight: 700,
-    minWidth: "40px",
-    textAlign: "right",
-  },
-  guessRowEmpty: {
-    color: "transparent",
-  },
-  showResultBtn: {
-    position: "fixed",
-    bottom: "20px",
-    left: "50%",
-    transform: "translateX(-50%)",
-    padding: "12px 24px",
-    backgroundColor: "var(--correct)",
-    color: "white",
-    border: "none",
-    borderRadius: "24px",
-    fontSize: "0.875rem",
-    fontWeight: 600,
-    textTransform: "uppercase",
-    letterSpacing: "0.05em",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
-  },
-  debugBtn: {
-    position: "fixed",
-    bottom: "20px",
-    right: "20px",
-    padding: "8px 12px",
-    backgroundColor: "#ef4444",
-    color: "white",
-    border: "none",
-    borderRadius: "6px",
-    fontSize: "0.75rem",
-    fontWeight: 600,
-    opacity: 0.8,
-  },
-  sourceAttribution: {
-    fontSize: "0.75rem",
-    color: "var(--muted)",
-    textAlign: "center",
-    marginTop: "-8px",
-    minHeight: "32px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  sourceLink: {
-    color: "var(--primary)",
-    textDecoration: "none",
-  },
-  sourceRevealBtn: {
-    background: "var(--background)",
-    border: "1px dashed var(--border-dark)",
-    color: "var(--muted)",
-    fontSize: "0.75rem",
-    cursor: "pointer",
-    padding: "6px 12px",
-    borderRadius: "12px",
-    transition: "all 0.2s",
-  },
-};

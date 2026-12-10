@@ -1,0 +1,39 @@
+answer = "Life expectancy at birth"
+basemap = "us-states"
+category = "Health"
+unit_hint = "years"
+clue = "Hawaii leads the country; the Deep South trails."
+palette = "lagoon"
+
+[format]
+decimals = 1
+
+[source]
+type = "cdc"
+name = "CDC, National Center for Health Statistics"
+url = "https://data.cdc.gov/d/it4f-frdc"
+dataset = "it4f-frdc"
+where = "sex='Total'"
+state_field = "area"
+value_field = "leb"
+period = "2021"
+
+[lexicon]
+synonyms = [
+  "life expectancy", "average life expectancy", "how long people live", "average lifespan", "lifespan",
+  "life span", "expected lifespan", "average age at death", "how long people are expected to live",
+  "years people live", "average length of life", "longevity", "expected years of life", "life expectancy in years",
+  "how long you live", "mean lifespan", "average age people die", "age of death",
+]
+related = [
+  "age", "median age", "old", "elderly", "death", "mortality", "death rate", "health", "retirement age",
+  "seniors", "oldest", "aging", "years",
+]
+
+[[guided]]
+triggers = ["median age", "average age", "old", "elderly", "senior", "retire"]
+hint = "Not how old people are now. How long they get."
+
+[[guided]]
+triggers = ["death", "mortality", "die", "dying"]
+hint = "Flip it around: measure the years, not the deaths."

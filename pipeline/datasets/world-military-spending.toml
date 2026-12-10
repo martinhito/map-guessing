@@ -1,0 +1,37 @@
+answer = "Military spending as a share of GDP"
+basemap = "world"
+category = "Politics"
+unit_hint = "percent of GDP"
+clue = "Ukraine tops the list. Costa Rica has none to speak of."
+palette = "clay"
+
+[format]
+suffix = "%"
+decimals = 1
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
+indicator = "MS.MIL.XPND.GD.ZS"
+
+[lexicon]
+synonyms = [
+  "military spending", "defense spending", "military expenditure", "military budget", "defense budget",
+  "military spending as a percent of gdp", "defence spending", "spending on the military", "army spending",
+  "defense expenditure", "military spending share of gdp", "how much is spent on the military",
+  "military expenditure percent of gdp", "armed forces spending", "defence budget", "spending on defense",
+  "military funding", "money spent on military", "military expenses",
+]
+related = [
+  "military", "army", "armed forces", "soldiers", "troops", "war", "weapons", "conflict", "military size",
+  "defense", "nato", "government spending", "budget", "arms",
+]
+
+[[guided]]
+triggers = ["military", "army", "soldiers", "troops", "armed", "war", "weapons", "defense", "defence", "nato"]
+hint = "Right sector. Count the money, not the people or hardware."
+
+[[guided]]
+triggers = ["spending", "budget", "government", "expenditure"]
+hint = "Right ledger. Which line of the budget?"

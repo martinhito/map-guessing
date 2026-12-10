@@ -24,7 +24,7 @@ interface PuzzleDetails {
   answer: string;
   maxGuesses: number;
   similarityThreshold: number;
-  similarityMode: "embedding" | "llm";
+  similarityMode: "decision" | "embedding" | "llm";
   hints: string[];
   sourceText: string | null;
   sourceUrl: string | null;
@@ -353,7 +353,7 @@ export default function CalendarView({ password }: Props) {
     synonyms: "",
     maxGuesses: 5,
     similarityThreshold: 0.85,
-    similarityMode: "embedding" as "embedding" | "llm",
+    similarityMode: "decision" as "decision" | "embedding" | "llm",
     sourceText: "",
     sourceUrl: "",
     inEndlessPool: false,
@@ -423,7 +423,7 @@ export default function CalendarView({ password }: Props) {
         synonyms: JSON.stringify(data.answerVariants.filter(v => v.toLowerCase() !== data.answer.toLowerCase())),
         maxGuesses: data.maxGuesses,
         similarityThreshold: data.similarityThreshold,
-        similarityMode: data.similarityMode || "embedding",
+        similarityMode: data.similarityMode || "decision",
         sourceText: data.sourceText || "",
         sourceUrl: data.sourceUrl || "",
         inEndlessPool: data.inEndlessPool,
@@ -972,6 +972,16 @@ export default function CalendarView({ password }: Props) {
                 <div>
                   <label style={styles.label}>Answer Checking Mode</label>
                   <div style={styles.modeToggle}>
+                    <button
+                      type="button"
+                      onClick={() => setEditForm({ ...editForm, similarityMode: "decision" })}
+                      style={{
+                        ...styles.modeToggleBtn,
+                        ...(editForm.similarityMode === "decision" ? styles.modeToggleBtnActive : {}),
+                      }}
+                    >
+                      Decision model
+                    </button>
                     <button
                       type="button"
                       onClick={() => setEditForm({ ...editForm, similarityMode: "embedding" })}

@@ -1,0 +1,53 @@
+{
+ "features": [
+  "f1",
+  "coverage",
+  "precision",
+  "missing",
+  "extra",
+  "char",
+  "vocab",
+  "neg_clash",
+  "n_guess",
+  "n_variant"
+ ],
+ "trainedOn": 582,
+ "maxDepth": 4,
+ "minLeaf": 6,
+ "tree": {
+  "feature": "f1",
+  "threshold": 0.7333,
+  "le": {
+   "feature": "char",
+   "threshold": 0.7802,
+   "le": {
+    "p": 0.0,
+    "n": 313
+   },
+   "gt": {
+    "feature": "vocab",
+    "threshold": 0.5833,
+    "le": {
+     "p": 0.0,
+     "n": 9
+    },
+    "gt": {
+     "p": 0.3333,
+     "n": 6
+    }
+   }
+  },
+  "gt": {
+   "feature": "coverage",
+   "threshold": 0.775,
+   "le": {
+    "p": 0.0,
+    "n": 8
+   },
+   "gt": {
+    "p": 1.0,
+    "n": 246
+   }
+  }
+ }
+}

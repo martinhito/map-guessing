@@ -35,3 +35,12 @@ npm-debug.log*
 # Python virtual environments
 venv/
 .venv/
+
+# Map pipeline: rebuilt from pipeline/datasets + pipeline/snapshots
+pipeline/build/
+
+# Local puzzle store written by `mapgen publish` (production uses S3)
+backend/puzzle_store/
+
+# TypeScript incremental build cache
+*.tsbuildinfo

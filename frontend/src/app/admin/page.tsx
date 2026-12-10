@@ -311,7 +311,7 @@ export default function AdminPage() {
   const [hints, setHints] = useState<string[]>([]);
   const [maxGuesses, setMaxGuesses] = useState(5);
   const [threshold, setThreshold] = useState(0.85);
-  const [similarityMode, setSimilarityMode] = useState<"embedding" | "llm">("embedding");
+  const [similarityMode, setSimilarityMode] = useState<"decision" | "embedding" | "llm">("decision");
 
   // Mode options
   const [addToEndlessPool, setAddToEndlessPool] = useState(false);
@@ -525,7 +525,7 @@ export default function AdminPage() {
       setSynonyms([]);
       setSourceText("");
       setSourceUrl("");
-      setSimilarityMode("embedding");
+      setSimilarityMode("decision");
       setAddToEndlessPool(false);
       setScheduleForDaily(false);
       setScheduledDate("");
@@ -932,6 +932,16 @@ export default function AdminPage() {
                   <div style={styles.modeToggle}>
                     <button
                       type="button"
+                      onClick={() => setSimilarityMode("decision")}
+                      style={{
+                        ...styles.modeToggleBtn,
+                        ...(similarityMode === "decision" ? styles.modeToggleBtnActive : {}),
+                      }}
+                    >
+                      Decision model
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => setSimilarityMode("embedding")}
                       style={{
                         ...styles.modeToggleBtn,
@@ -952,9 +962,11 @@ export default function AdminPage() {
                     </button>
                   </div>
                   <p style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: "4px" }}>
-                    {similarityMode === "embedding"
-                      ? "Uses vector similarity to compare guesses (faster, cheaper)"
-                      : "Uses GPT-4o-mini to judge if guess is correct (smarter, costs ~$0.001/guess)"}
+                    {similarityMode === "decision"
+                      ? "Judges guesses locally against the synonyms above. No API calls, no per-guess cost."
+                      : similarityMode === "embedding"
+                      ? "Legacy: OpenAI embeddings per guess. Only used when the server runs MATCH_ENGINE=legacy."
+                      : "Legacy: GPT-4o-mini per guess (~$0.001). Only used when the server runs MATCH_ENGINE=legacy."}
                   </p>
                 </div>
                 <div style={{ display: "flex", gap: "12px" }}>

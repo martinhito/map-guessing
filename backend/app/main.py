@@ -1,10 +1,14 @@
 from contextlib import asynccontextmanager
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
+from app.config import get_settings
 from app.routes import puzzle, guess, hints, admin
 from app.db.database import engine
 from app.db.models import Base
@@ -57,6 +61,8 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "http://localhost:3050",
         "http://127.0.0.1:3050",
+        "http://localhost:3100",
+        "http://127.0.0.1:3100",
         "https://map-guessing.vercel.app",
         "https://canyouguessthemap.com",  # Production
         "https://www.canyouguessthemap.com",
@@ -66,6 +72,12 @@ app.add_middleware(
     allow_headers=["Content-Type", "X-Player-ID", "X-Admin-Password"],
     expose_headers=["X-Player-ID"],
 )
+
+# With no S3 bucket configured, serve puzzle images from the local store.
+_settings = get_settings()
+if _settings.use_local_store:
+    Path(_settings.puzzle_store_dir).mkdir(parents=True, exist_ok=True)
+    app.mount("/puzzle-assets", StaticFiles(directory=_settings.puzzle_store_dir), name="puzzle-assets")
 
 # Include routers
 app.include_router(puzzle.router)

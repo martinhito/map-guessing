@@ -1,0 +1,36 @@
+answer = "Birth rate"
+basemap = "us-states"
+category = "Population"
+unit_hint = "per 1,000 residents, in one year"
+clue = "Utah leads. Northern New England trails."
+palette = "plum"
+
+[format]
+decimals = 1
+
+[source]
+type = "census_popest"
+name = "U.S. Census Bureau, Population Estimates Program"
+url = "https://www.census.gov/programs-surveys/popest.html"
+vintage = 2025
+expr = "RBIRTH2025"
+
+[lexicon]
+synonyms = [
+  "birth rate", "births", "births per 1000 people", "births per capita", "babies born", "number of births per person",
+  "birthrate", "how many babies are born", "crude birth rate", "newborns per capita", "births per thousand",
+  "babies per capita", "rate of births", "babies born per 1000", "live births", "natality",
+  "fertility rate", "fertility",
+]
+related = [
+  "babies", "children", "kids", "family size", "pregnancy", "population growth", "young people", "median age",
+  "marriage", "household size", "death rate", "teen pregnancy", "youth",
+]
+
+[[guided]]
+triggers = ["children", "kids", "family", "household", "young", "youth", "age"]
+hint = "Younger than that. Start at day zero."
+
+[[guided]]
+triggers = ["growth", "population", "death", "marriage"]
+hint = "One piece of how population changes. The happy piece."

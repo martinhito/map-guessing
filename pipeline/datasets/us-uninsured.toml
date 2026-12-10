@@ -1,0 +1,41 @@
+answer = "Adults without health insurance"
+basemap = "us-states"
+category = "Health"
+unit_hint = "percent of adults"
+clue = "Texas is the highest. Massachusetts is near the bottom."
+palette = "iris"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "cdc"
+name = "CDC, Behavioral Risk Factor Surveillance System"
+url = "https://data.cdc.gov/d/dttw-5yxu"
+dataset = "dttw-5yxu"
+where = "break_out='Overall' AND topic='Health Care Coverage' AND response='Do not have some form of health insurance'"
+state_field = "locationabbr"
+value_field = "data_value"
+year_field = "year"
+
+[lexicon]
+synonyms = [
+  "uninsured", "uninsured rate", "people without health insurance", "no health insurance", "uninsured adults",
+  "lack of health insurance", "percent uninsured", "without health coverage", "no health coverage",
+  "people with no medical insurance", "not covered by health insurance", "uninsured population",
+  "lacking health insurance", "adults with no health insurance", "no healthcare coverage", "uninsured people",
+  "without medical insurance", "people who lack health coverage", "no insurance",
+]
+related = [
+  "health insurance", "insurance", "medicaid", "medicare", "obamacare", "healthcare", "health care",
+  "health coverage", "doctors", "hospital", "medical debt", "poverty", "insured",
+]
+
+[[guided]]
+triggers = ["insurance", "insured", "coverage", "covered", "medicaid", "obamacare"]
+hint = "Right topic. Are these the people who have it, or who do not?"
+
+[[guided]]
+triggers = ["healthcare", "health care", "doctor", "hospital", "medical"]
+hint = "Think about how the bill gets paid."

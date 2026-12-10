@@ -1,0 +1,36 @@
+answer = "Infant mortality rate"
+basemap = "world"
+category = "Health"
+unit_hint = "deaths per 1,000 live births"
+clue = "Highest in South Sudan and Nigeria. Japan is among the lowest."
+palette = "ember"
+
+[format]
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
+indicator = "SP.DYN.IMRT.IN"
+
+[lexicon]
+synonyms = [
+  "infant mortality", "infant mortality rate", "infant deaths", "baby deaths", "babies dying before age one",
+  "infant death rate", "deaths of infants per 1000 births", "child mortality", "child mortality rate",
+  "deaths of babies", "newborn deaths", "babies who die in their first year", "infant deaths per 1000 live births",
+  "mortality of infants", "child deaths", "under five mortality", "children dying young", "neonatal mortality",
+  "baby death rate",
+]
+related = [
+  "mortality", "death rate", "deaths", "life expectancy", "health", "healthcare", "poverty", "disease",
+  "malaria", "births", "birth rate", "maternal mortality", "malnutrition", "hunger",
+]
+
+[[guided]]
+triggers = ["mortality", "death", "deaths", "dying", "life expectancy"]
+hint = "Right measure. Narrow it to the youngest."
+
+[[guided]]
+triggers = ["birth", "maternal", "health", "disease", "malaria", "poverty", "hunger", "malnutrition"]
+hint = "Related. This counts lives lost, very early."

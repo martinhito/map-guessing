@@ -30,6 +30,27 @@ def verify_admin(x_admin_password: Optional[str] = Header(None)):
     return True
 
 
+async def _answer_variants(
+    answer: str,
+    synonyms: list[str],
+    mode: str,
+    embedding_service: EmbeddingService,
+) -> tuple[Optional[list[float]], list[dict]]:
+    """Build the accepted-phrasings list for a puzzle.
+
+    "decision" puzzles are matched on the text alone. The older "embedding" and
+    "llm" modes still need vectors, so those call the embeddings API.
+    """
+    texts = [answer.lower()] + [s for s in synonyms if s != answer.lower()]
+    if mode == "decision":
+        return None, [{"text": text} for text in texts]
+    try:
+        vectors = await embedding_service.embed_batch(texts)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to embed answer: {exc}")
+    return vectors[0], [{"text": text, "embedding": vector} for text, vector in zip(texts, vectors)]
+
+
 def _validate_source_url(url: Optional[str]) -> Optional[str]:
     """Validate that a URL uses http or https scheme. Returns cleaned URL or None."""
     if not url or not url.strip():
@@ -122,7 +143,7 @@ async def upload_image(
         ContentType=file.content_type,
     )
 
-    image_url = f"https://{settings.s3_bucket_name}.s3.{settings.aws_region}.amazonaws.com/{image_key}"
+    image_url = s3_service.object_url(image_key)
 
     return {
         "success": True,
@@ -140,7 +161,7 @@ async def create_puzzle(
     date: str = Form(None),
     maxGuesses: int = Form(5),
     similarityThreshold: float = Form(0.85),
-    similarityMode: str = Form("embedding"),  # "embedding" or "llm"
+    similarityMode: str = Form("decision"),  # "embedding" or "llm"
     inEndlessPool: bool = Form(False),  # Add to endless mode pool
     scheduledDate: str = Form(None),  # Schedule for daily mode (YYYY-MM-DD)
     sourceText: str = Form(None),  # Source attribution text
@@ -180,33 +201,9 @@ async def create_puzzle(
         except json.JSONDecodeError:
             pass
 
-    # Build list of all texts to embed (answer + synonyms) - lowercase for consistency
-    all_texts = [answer.lower()]
     clean_synonyms = [s.strip().lower() for s in synonyms_list if s and s.strip()]
-    all_texts.extend(clean_synonyms)
-
-    # Batch embed all texts in a single API call
-    try:
-        all_embeddings = await embedding_service.embed_batch(all_texts)
-
-        # First embedding is for the answer
-        answer_embedding = all_embeddings[0]
-
-        # Build answer variants from results (store original text but use lowercased embedding)
-        answer_variants = [{"text": answer.lower(), "embedding": answer_embedding}]
-        for i, synonym in enumerate(clean_synonyms):
-            answer_variants.append({
-                "text": synonym,
-                "embedding": all_embeddings[i + 1]
-            })
-    except Exception as e:
-        # If batch fails, try just the answer
-        print(f"Batch embedding failed: {e}, trying answer only")
-        try:
-            answer_embedding = await embedding_service.embed(answer.lower())
-            answer_variants = [{"text": answer.lower(), "embedding": answer_embedding}]
-        except Exception as e2:
-            raise HTTPException(status_code=500, detail=f"Failed to embed answer: {e2}")
+    sim_mode = similarityMode if similarityMode in ("decision", "embedding", "llm") else "decision"
+    answer_embedding, answer_variants = await _answer_variants(answer, clean_synonyms, sim_mode, embedding_service)
 
     # Parse mode options
     scheduled = scheduledDate if scheduledDate and scheduledDate.strip() else None
@@ -215,9 +212,6 @@ async def create_puzzle(
     # Parse and validate source fields
     source_text = sourceText.strip() if sourceText and sourceText.strip() else None
     source_url = _validate_source_url(sourceUrl)
-
-    # Validate similarity mode
-    sim_mode = similarityMode if similarityMode in ("embedding", "llm") else "embedding"
 
     # Create puzzle metadata
     puzzle_data = {
@@ -374,7 +368,7 @@ async def update_puzzle(
     synonyms: str = Form(""),
     maxGuesses: int = Form(5),
     similarityThreshold: float = Form(0.85),
-    similarityMode: str = Form("embedding"),
+    similarityMode: str = Form("decision"),
     sourceText: str = Form(None),
     sourceUrl: str = Form(None),
     inEndlessPool: bool = Form(False),
@@ -408,39 +402,21 @@ async def update_puzzle(
         except json.JSONDecodeError:
             pass
 
-    # Check if answer changed - need to re-embed
-    answer_changed = answer.lower() != existing.answer.lower()
-    synonyms_changed = set([s.strip().lower() for s in synonyms_list]) != set(
-        [v.text.lower() for v in existing.answerVariants] if existing.answerVariants else []
-    )
-
-    if answer_changed or synonyms_changed:
-        # Re-embed answer and synonyms
-        all_texts = [answer.lower()]
-        clean_synonyms = [s.strip().lower() for s in synonyms_list if s and s.strip()]
-        all_texts.extend(clean_synonyms)
-
-        try:
-            all_embeddings = await embedding_service.embed_batch(all_texts)
-            answer_embedding = all_embeddings[0]
-            answer_variants = [{"text": answer.lower(), "embedding": answer_embedding}]
-            for i, synonym in enumerate(clean_synonyms):
-                answer_variants.append({
-                    "text": synonym,
-                    "embedding": all_embeddings[i + 1]
-                })
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Failed to embed: {e}")
-    else:
-        # Keep existing embeddings
+    clean_synonyms = [s.strip().lower() for s in synonyms_list if s and s.strip()]
+    sim_mode = similarityMode if similarityMode in ("decision", "embedding", "llm") else "decision"
+    existing_texts = [v.text.lower() for v in existing.answerVariants or []]
+    unchanged = existing_texts == [answer.lower()] + [s for s in clean_synonyms if s != answer.lower()]
+    has_vectors = all(v.embedding for v in existing.answerVariants or [])
+    if unchanged and (sim_mode == "decision" or has_vectors):
         answer_embedding = existing.answerEmbedding
-        answer_variants = [v.model_dump() for v in existing.answerVariants] if existing.answerVariants else []
+        answer_variants = [v.model_dump(exclude_none=True) for v in existing.answerVariants or []]
+    else:
+        answer_embedding, answer_variants = await _answer_variants(answer, clean_synonyms, sim_mode, embedding_service)
 
     # Parse and validate optional fields
     source_text = sourceText.strip() if sourceText and sourceText.strip() else None
     source_url = _validate_source_url(sourceUrl)
     scheduled = scheduledDate if scheduledDate and scheduledDate.strip() else None
-    sim_mode = similarityMode if similarityMode in ("embedding", "llm") else "embedding"
 
     # Build updated puzzle data
     puzzle_data = {
@@ -458,6 +434,12 @@ async def update_puzzle(
         "createdAt": existing.createdAt,
         "inEndlessPool": inEndlessPool,
         "scheduledDate": scheduled,
+        # carried over untouched: these come from the map pipeline, not the form
+        "relatedTerms": existing.relatedTerms,
+        "guidedHints": [g.model_dump() for g in existing.guidedHints] if existing.guidedHints else None,
+        "map": existing.map,
+        "provenance": existing.provenance,
+        "datasetId": existing.datasetId,
     }
 
     # Upload to S3 using the service's shared client

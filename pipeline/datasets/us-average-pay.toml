@@ -1,0 +1,37 @@
+answer = "Average annual pay"
+basemap = "us-states"
+category = "Economy"
+unit_hint = "US dollars per worker, per year"
+clue = "It comes from employers' payroll records, not from households."
+palette = "moss"
+
+[format]
+prefix = "$"
+compact = true
+
+[source]
+type = "bls_qcew"
+name = "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages"
+url = "https://www.bls.gov/cew/"
+year = 2025
+field = "avg_annual_pay"
+
+[lexicon]
+synonyms = [
+  "average salary", "average pay", "average wage", "average wages", "annual pay", "salary", "salaries", "wages",
+  "average annual salary", "average income per worker", "mean salary", "average earnings", "yearly pay",
+  "how much workers earn", "worker pay", "average annual wage", "earnings", "average yearly salary", "pay",
+  "average income", "income", "median income", "median salary", "average worker income",
+]
+related = [
+  "household income", "gdp per capita", "gdp", "minimum wage", "cost of living", "wealth", "money", "rent",
+  "home prices", "economy", "rich", "poverty", "taxes",
+]
+
+[[guided]]
+triggers = ["household", "family"]
+hint = "Close. This counts each job, not each home."
+
+[[guided]]
+triggers = ["gdp", "cost of living", "wealth", "rich", "money", "minimum"]
+hint = "Follow the money to the paycheck."

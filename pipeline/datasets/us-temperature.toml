@@ -1,0 +1,36 @@
+answer = "Average annual temperature"
+basemap = "us-states"
+category = "Climate"
+unit_hint = "degrees Fahrenheit, averaged over a year"
+clue = "Florida is at the top. North Dakota and Maine are at the bottom."
+palette = "ember"
+
+[format]
+decimals = 0
+
+[source]
+type = "noaa"
+name = "NOAA National Centers for Environmental Information"
+url = "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/mapping"
+parameter = "tavg"
+year = 2025
+
+[lexicon]
+synonyms = [
+  "temperature", "average temperature", "mean temperature", "annual temperature", "yearly average temperature",
+  "average yearly temp", "how hot it is", "how warm it is", "avg temp", "mean annual temperature",
+  "temperatures", "average temp in fahrenheit", "heat", "how hot", "warmth", "typical temperature",
+  "average daily temperature", "temp",
+]
+related = [
+  "weather", "climate", "sunshine", "sunny days", "summer", "winter", "humidity", "latitude",
+  "snow", "rainfall", "high temperature", "record high",
+]
+
+[[guided]]
+triggers = ["weather", "climate", "sun", "humid", "latitude"]
+hint = "You are in the right sky. What would a thermometer say?"
+
+[[guided]]
+triggers = ["high", "summer", "record", "hottest", "july"]
+hint = "Not the extremes. Think of the whole year."

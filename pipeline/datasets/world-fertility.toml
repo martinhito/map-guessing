@@ -1,0 +1,36 @@
+answer = "Fertility rate"
+basemap = "world"
+category = "Population"
+unit_hint = "births per woman"
+clue = "Chad and Somalia lead. South Korea is near the bottom."
+palette = "plum"
+
+[format]
+decimals = 1
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN"
+indicator = "SP.DYN.TFRT.IN"
+
+[lexicon]
+synonyms = [
+  "fertility rate", "fertility", "births per woman", "children per woman", "babies per woman", "kids per woman",
+  "total fertility rate", "average number of children per woman", "number of children per woman",
+  "how many children women have", "how many kids women have", "average children per mother", "birth rate",
+  "birthrate", "children per mother", "average number of kids per woman", "births per mother",
+  "number of babies per woman", "how many babies women have", "children born per woman",
+]
+related = [
+  "babies", "children", "kids", "family size", "population growth", "pregnancy", "young population",
+  "median age", "household size", "contraception", "youth", "children per family",
+]
+
+[[guided]]
+triggers = ["family", "household", "children", "kids", "babies", "births"]
+hint = "Nearly. Per whom, exactly?"
+
+[[guided]]
+triggers = ["growth", "young", "youth", "age", "population"]
+hint = "This is what drives that. Think maternity ward."

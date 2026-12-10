@@ -1,0 +1,36 @@
+answer = "Unemployment rate"
+basemap = "us-states"
+category = "Economy"
+unit_hint = "percent of the labor force"
+clue = "It is published every month and moves markets."
+palette = "plum"
+
+[format]
+suffix = "%"
+decimals = 1
+
+[source]
+type = "bls_laus"
+name = "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics"
+url = "https://www.bls.gov/lau/"
+measure = "03"
+
+[lexicon]
+synonyms = [
+  "unemployment", "unemployment rate", "jobless rate", "joblessness", "percent unemployed", "unemployed people",
+  "people without jobs", "people out of work", "share of workers without a job", "jobless", "unemployed",
+  "rate of unemployment", "out of work", "people looking for work", "percent of people without a job",
+  "unemployed workers", "no job",
+]
+related = [
+  "jobs", "employment", "labor force", "workers", "economy", "poverty", "wages", "layoffs", "job growth",
+  "labor force participation", "income", "welfare", "employed",
+]
+
+[[guided]]
+triggers = ["jobs", "employment", "employed", "labor", "work", "workers"]
+hint = "Right market. Count the people who want a job and lack one."
+
+[[guided]]
+triggers = ["poverty", "welfare", "income", "wage", "economy"]
+hint = "Economic, yes. It is about having work at all."

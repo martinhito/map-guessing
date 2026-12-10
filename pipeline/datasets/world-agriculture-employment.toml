@@ -1,0 +1,38 @@
+answer = "Share of workers employed in agriculture"
+basemap = "world"
+category = "Economy"
+unit_hint = "percent of all employment"
+clue = "Above 70% in Burundi and Niger. Near zero in Singapore."
+palette = "ember"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS"
+indicator = "SL.AGR.EMPL.ZS"
+
+[lexicon]
+synonyms = [
+  "employment in agriculture", "share of workers in agriculture", "people working in agriculture",
+  "agricultural employment", "percent of workforce in farming", "farm workers", "farmers",
+  "people who work in farming", "agricultural workers", "share of jobs in agriculture", "farming jobs",
+  "percent of people who are farmers", "workforce in agriculture", "agricultural labor force",
+  "people employed in farming", "share of population working in agriculture", "farm employment",
+  "jobs in agriculture", "percentage of farmers", "agricultural workforce",
+]
+related = [
+  "agriculture", "farming", "farms", "farmland", "crops", "rural", "rural population", "arable land",
+  "food production", "employment", "jobs", "poverty", "subsistence", "agricultural land",
+]
+
+[[guided]]
+triggers = ["agricultur", "farming", "farms", "farmland", "crops", "arable", "food"]
+hint = "Right field. Count the hands in it, not the land or the harvest."
+
+[[guided]]
+triggers = ["rural", "employment", "jobs", "workers", "labor", "poverty"]
+hint = "Right population. What are they doing for a living?"

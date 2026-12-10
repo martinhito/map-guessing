@@ -1,0 +1,37 @@
+answer = "Arable land"
+basemap = "world"
+category = "Environment"
+unit_hint = "percent of land area"
+clue = "Bangladesh, Denmark and Ukraine are very high. Deserts are not."
+palette = "clay"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/AG.LND.ARBL.ZS"
+indicator = "AG.LND.ARBL.ZS"
+
+[lexicon]
+synonyms = [
+  "arable land", "share of land that is arable", "farmland", "cropland", "land used for crops",
+  "percent of land that is farmable", "land suitable for farming", "cultivated land", "agricultural land",
+  "land under cultivation", "crop land", "percent farmland", "land used for farming", "farm land",
+  "share of land used for agriculture", "land that can be farmed", "tillable land", "cultivable land",
+  "fertile land", "land used for growing crops",
+]
+related = [
+  "agriculture", "farming", "farms", "crops", "food production", "soil", "fertile", "farmers", "wheat",
+  "forest", "desert", "land use", "rainfall", "pasture",
+]
+
+[[guided]]
+triggers = ["agricultur", "farming", "farms", "crops", "food", "farmers", "wheat"]
+hint = "Right activity. Measure the ground it happens on."
+
+[[guided]]
+triggers = ["soil", "fertile", "land use", "rain", "desert", "forest"]
+hint = "Close. What is the land good for?"

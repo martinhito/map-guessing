@@ -1,0 +1,37 @@
+answer = "GDP per capita"
+basemap = "world"
+category = "Economy"
+unit_hint = "US dollars per person, per year"
+clue = "Monaco, Liechtenstein and Luxembourg lead."
+palette = "moss"
+
+[format]
+prefix = "$"
+compact = true
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+indicator = "NY.GDP.PCAP.CD"
+
+[lexicon]
+synonyms = [
+  "gdp per capita", "gdp per person", "gross domestic product per capita", "income per capita",
+  "per capita income", "average income", "economic output per person", "gdp per head", "income per person",
+  "per capita gdp", "wealth per person", "average income per person", "national income per capita",
+  "gni per capita", "wealth per capita", "average wealth", "income", "average salary",
+  "median income", "wealth", "gdp per capita in dollars",
+]
+related = [
+  "gdp", "economy", "economic output", "money", "rich", "poverty", "development", "cost of living", "wages",
+  "standard of living", "hdi", "total gdp", "economy size", "prosperity",
+]
+
+[[guided]]
+triggers = ["gdp", "economy", "output", "economic"]
+hint = "Right figure. Now share it out among the people."
+
+[[guided]]
+triggers = ["rich", "poverty", "poor", "development", "living", "hdi", "money", "prosper"]
+hint = "You have the idea. What is the standard headline number for it?"

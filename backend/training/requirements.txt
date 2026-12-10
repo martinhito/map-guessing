@@ -1,0 +1,2 @@
+# Only needed to retrain the guess-matching tree; inference is plain Python.
+scikit-learn>=1.5

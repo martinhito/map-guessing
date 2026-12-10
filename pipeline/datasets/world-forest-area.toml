@@ -1,0 +1,36 @@
+answer = "Forest cover"
+basemap = "world"
+category = "Environment"
+unit_hint = "percent of land area"
+clue = "Suriname and Gabon are almost entirely this."
+palette = "moss"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/AG.LND.FRST.ZS"
+indicator = "AG.LND.FRST.ZS"
+
+[lexicon]
+synonyms = [
+  "forest cover", "forest area", "forest coverage", "percent of land covered by forest", "forests",
+  "share of land that is forest", "forested land", "tree cover", "percent forest", "forest land",
+  "how much of the country is forest", "land covered by trees", "forest", "woodland cover", "forested area",
+  "tree coverage", "percentage of forest", "trees", "wooded area", "amount of forest",
+]
+related = [
+  "deforestation", "rainforest", "jungle", "vegetation", "green space", "nature", "wilderness", "timber",
+  "biodiversity", "protected land", "national parks", "rainfall", "agriculture", "greenery",
+]
+
+[[guided]]
+triggers = ["deforestation", "logging", "timber", "lost"]
+hint = "Not what was lost. What is still standing."
+
+[[guided]]
+triggers = ["vegetation", "green", "nature", "wilderness", "jungle", "rainforest", "park", "protected"]
+hint = "Close. Name the kind of land, in one word."

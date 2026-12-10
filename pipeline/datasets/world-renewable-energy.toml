@@ -1,0 +1,37 @@
+answer = "Renewable share of energy use"
+basemap = "world"
+category = "Energy"
+unit_hint = "percent of all energy consumed"
+clue = "High where people burn wood or dam rivers. Near zero in the Gulf."
+palette = "moss"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "worldbank"
+name = "World Bank, World Development Indicators"
+url = "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+indicator = "EG.FEC.RNEW.ZS"
+
+[lexicon]
+synonyms = [
+  "renewable energy", "renewable energy share", "share of energy from renewables", "renewable energy use",
+  "percent renewable energy", "renewable energy consumption", "renewables", "green energy", "clean energy",
+  "energy from renewable sources", "percentage of energy that is renewable", "renewable power",
+  "share of renewables", "renewable energy usage", "clean energy share", "green energy use",
+  "sustainable energy", "renewable share of energy",
+]
+related = [
+  "energy", "electricity", "solar", "wind power", "hydropower", "fossil fuels", "oil", "coal", "emissions",
+  "carbon", "nuclear", "power", "climate", "energy use",
+]
+
+[[guided]]
+triggers = ["solar", "wind", "hydro", "dam", "nuclear"]
+hint = "One member of the family. Name the whole family."
+
+[[guided]]
+triggers = ["energy", "electricity", "power", "fossil", "oil", "coal", "emission", "carbon"]
+hint = "Right sector. Which kind of source is being counted?"

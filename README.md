@@ -1,179 +1,135 @@
-# Map Guessing Game
+# Can You Guess the Map?
 
-A Wordle-style web app where users guess what a map represents. Uses OpenAI embeddings to calculate semantic similarity between guesses and the correct answer.
+A daily game: one choropleth map with its title removed. Work out what it shows
+in six guesses.
 
-## Features
+- **Maps are generated, not found.** A pipeline pulls figures straight from the
+  publishing agency (CDC, Census Bureau, NOAA, BLS, World Bank) and the browser
+  draws the map from that data. See [`pipeline/README.md`](pipeline/README.md).
+- **Guesses are judged locally.** A model writes each puzzle's synonyms once,
+  when the puzzle is made. At play time a small decision tree compares the guess
+  with those synonyms. No embedding or LLM call per guess.
+- **Runs with no cloud accounts.** Without an S3 bucket the backend serves
+  puzzles from a local folder.
 
-- Daily map puzzle (same for all users based on UTC date)
-- Semantic similarity scoring using OpenAI embeddings
-- Configurable similarity threshold per puzzle (default 95%)
-- Progressive hints system
-- Persistent user attempts via cookies + SQLite
-
-## Tech Stack
-
-- **Backend**: Python (FastAPI)
-- **Frontend**: TypeScript (Next.js)
-- **Storage**: AWS S3 (images + puzzle metadata)
-- **Database**: SQLite (user attempts)
-
-## Project Structure
+## Layout
 
 ```
-claude_map_guessing/
-├── backend/           # FastAPI Python backend
-│   ├── app/
-│   │   ├── main.py    # App entry point
-│   │   ├── config.py  # Settings
-│   │   ├── models/    # Pydantic models
-│   │   ├── services/  # Business logic
-│   │   ├── routes/    # API endpoints
-│   │   └── db/        # SQLAlchemy models
-│   └── requirements.txt
-├── frontend/          # Next.js TypeScript frontend
-│   ├── src/
-│   │   ├── app/       # Next.js app router
-│   │   ├── components/# React components
-│   │   ├── hooks/     # Custom hooks
-│   │   └── lib/       # API client, types
-│   └── package.json
-└── scripts/           # Utility scripts
-    └── upload_puzzle.py
+pipeline/     mapgen: fetch data, build maps, publish puzzles
+backend/      FastAPI: puzzles, guesses, hints, stats, admin
+  app/matching/   the guess-matching decision model
+  training/       its labelled guesses and training script
+  tests/
+frontend/     Next.js: the game and the admin screens
+  public/basemaps/  pre-projected geometry the maps are drawn on
+ios/          SwiftUI client (uses the same API; shows the PNG render)
+scripts/      older helpers for image-based puzzles
 ```
 
-## Setup
-
-### Prerequisites
-
-- Python 3.11+
-- Node.js 18+
-- AWS S3 bucket
-- OpenAI API key
-
-### Backend Setup
+## Run it locally
 
 ```bash
-cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt -r pipeline/requirements.txt
 
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+# 1. Build puzzles into the local store (data snapshots are in the repo, so this is offline)
+cd pipeline && ../.venv/bin/python -m mapgen publish --start $(date +%F) && cd ..
 
-# Install dependencies
-pip install -r requirements.txt
+# 2. API on :8000
+cd backend && ALLOW_GAME_RESET=true ../.venv/bin/uvicorn app.main:app --reload
 
-# Create .env file
-cp .env.example .env
-# Edit .env with your credentials
-
-# Run the server
-uvicorn app.main:app --reload
+# 3. Site on :3000
+cd frontend && npm install && npm run dev
 ```
 
-### Frontend Setup
+`publish` needs `rsvg-convert` for the PNG previews (`brew install librsvg`).
+
+## How a guess is judged
+
+1. **Authoring time, once per puzzle.** A model (or a person) writes the
+   accepted phrasings of the answer, a list of related-but-wrong terms, and a
+   few nudges. These are stored with the puzzle.
+2. **Play time, every guess.** `backend/app/matching`:
+   - strips filler ("map of", "by state", "rate", "percent of people"), stems
+     lightly and tolerates typos;
+   - measures the guess against each accepted phrasing (word overlap, coverage,
+     character similarity, negation);
+   - a depth-4 decision tree turns those numbers into right or wrong;
+   - a guess that disagrees with the answer about a negation ("with" versus
+     "without health insurance") is always wrong.
+3. A miss is graded cold to burning from its word overlap and whether it lands
+   on a related term, and may trigger a nudge.
+
+Retrain or check the tree:
 
 ```bash
-cd frontend
-
-# Install dependencies
-npm install
-
-# Create .env.local
-cp .env.local.example .env.local
-# Edit if needed (default API URL is http://localhost:8000)
-
-# Run the dev server
-npm run dev
+.venv/bin/pip install -r backend/training/requirements.txt
+.venv/bin/python backend/training/train_matcher.py --check   # held-out accuracy, no write
+.venv/bin/python backend/training/train_matcher.py           # also writes decision_tree.json
+.venv/bin/python backend/training/train_matcher.py --extra real_guesses.jsonl
 ```
 
-The frontend will be available at http://localhost:3000
+Accuracy is measured by holding whole puzzles out. The labelled guesses in
+`backend/training/labels.json` were written by hand alongside the synonyms, so
+treat the score as an upper bound until real player guesses are added with
+`--extra`.
 
-### Uploading Puzzles
+Puzzles made before this change keep working: their stored synonyms feed the
+same decision model. Set `MATCH_ENGINE=legacy` to send puzzles marked
+`embedding` or `llm` back through OpenAI as before.
 
-Use the upload script to add puzzles to S3:
+## Tests
 
 ```bash
-cd scripts
-
-# Set environment variables
-export OPENAI_API_KEY=sk-...
-export AWS_ACCESS_KEY_ID=...
-export AWS_SECRET_ACCESS_KEY=...
-export S3_BUCKET_NAME=your-bucket
-export AWS_REGION=us-east-1
-
-# Upload a puzzle
-python upload_puzzle.py \
-  --image ./maps/income-map.png \
-  --answer "Median household income by US county" \
-  --hints "This map shows economic data" "The data is measured in dollars" \
-  --date 2024-12-26
+cd backend && ../.venv/bin/python -m pytest tests -q
+cd frontend && npx tsc --noEmit && npm run build
 ```
 
-## API Endpoints
+## API
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/puzzle` | GET | Get today's puzzle |
+| `/api/puzzle` | GET | Today's puzzle: map data, never the answer |
+| `/api/puzzle/{id}` | GET | A specific puzzle |
 | `/api/puzzle/{id}/guess` | POST | Submit a guess |
-| `/api/puzzle/{id}/attempts` | GET | Get user's attempts |
-| `/api/puzzle/{id}/hint` | GET | Reveal next hint |
+| `/api/puzzle/{id}/attempts` | GET | A player's guesses so far |
+| `/api/puzzle/{id}/hint` | GET | Next hint (costs a guess) |
+| `/api/player/stats` | GET | Streaks and guess distribution |
 | `/health` | GET | Health check |
 
-## S3 Data Structure
+"Today" is the admin's active puzzle if set, else whatever the calendar has for
+the date (US Eastern), else the puzzle whose id is the date, else the most
+recent earlier puzzle.
+
+## Puzzle storage
 
 ```
-s3://your-bucket/
-└── puzzles/
-    ├── 2024-12-26.json    # Puzzle metadata
-    └── images/
-        └── 2024-12-26.png  # Map image
+puzzles/
+  index.json            all puzzles, the daily schedule, the endless pool
+  2026-12-09.json       one puzzle
+  images/2026-12-09.png static render (link previews, iOS, admin thumbnails)
 ```
 
-### Puzzle JSON Schema
-
-```json
-{
-  "id": "2024-12-26",
-  "imageUrl": "https://bucket.s3.region.amazonaws.com/puzzles/images/2024-12-26.png",
-  "answer": "Median household income by US county",
-  "maxGuesses": 6,
-  "similarityThreshold": 0.95,
-  "answerEmbedding": [0.0123, -0.0456, ...],
-  "hints": ["Hint 1", "Hint 2"]
-}
-```
+The same layout is used in S3 and in `backend/puzzle_store/`. A generated
+puzzle carries a `map` block (values, labels and colour classes per region) and
+a `provenance` block (publisher, series, period, retrieval time).
 
 ## Configuration
 
-### Backend Environment Variables
+Backend (`backend/.env`, see `.env.example`):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `OPENAI_API_KEY` | OpenAI API key | Required |
-| `AWS_ACCESS_KEY_ID` | AWS access key | Required |
-| `AWS_SECRET_ACCESS_KEY` | AWS secret key | Required |
-| `S3_BUCKET_NAME` | S3 bucket name | Required |
-| `AWS_REGION` | AWS region | us-east-1 |
-| `DATABASE_URL` | SQLite database path | sqlite:///./map_guessing.db |
-| `DEFAULT_SIMILARITY_THRESHOLD` | Default win threshold | 0.95 |
-| `MAX_GUESSES` | Default max guesses | 6 |
+| `S3_BUCKET_NAME` | Bucket holding puzzles. Empty = local store | empty |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` | S3 credentials | |
+| `PUZZLE_STORE` | `auto`, `s3` or `local` | `auto` |
+| `PUBLIC_BASE_URL` | This API's URL, for local image links | `http://localhost:8000` |
+| `MATCH_ENGINE` | `decision` or `legacy` | `decision` |
+| `OPENAI_API_KEY` | Authoring only (synonym generation), and `legacy` matching | empty |
+| `DATABASE_URL` | Player attempts | `sqlite:///./map_guessing.db` |
+| `ADMIN_PASSWORD` | Admin screens | change it |
+| `ALLOW_GAME_RESET` | Enables the reset endpoint (dev only) | `false` |
 
-### Frontend Environment Variables
+Frontend: `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`).
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `NEXT_PUBLIC_API_URL` | Backend API URL | http://localhost:8000 |
-
-## How It Works
-
-1. **Daily Puzzle**: The puzzle ID is the UTC date (YYYY-MM-DD). All users see the same puzzle.
-
-2. **Guessing**: When a user submits a guess:
-   - The guess is embedded using OpenAI's `text-embedding-3-small` model
-   - Cosine similarity is calculated between the guess embedding and the pre-stored answer embedding
-   - If similarity >= threshold (default 95%), the user wins
-
-3. **Hints**: Puzzles can have optional hints that users can reveal progressively.
-
-4. **Persistence**: User attempts are stored in SQLite, identified by a cookie-based player ID.
+Deployment notes are in [`DEPLOYMENT.md`](DEPLOYMENT.md).

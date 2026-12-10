@@ -1,0 +1,40 @@
+answer = "Adult obesity rate"
+basemap = "us-states"
+category = "Health"
+unit_hint = "percent of adults"
+clue = "It is worked out from height and weight."
+palette = "ember"
+
+[format]
+suffix = "%"
+decimals = 0
+
+[source]
+type = "cdc"
+name = "CDC, Behavioral Risk Factor Surveillance System"
+url = "https://data.cdc.gov/d/hn4x-zwk7"
+dataset = "hn4x-zwk7"
+where = "questionid='Q036' AND stratificationcategoryid1='OVR'"
+state_field = "locationabbr"
+value_field = "data_value"
+year_field = "yearend"
+
+[lexicon]
+synonyms = [
+  "obesity", "obesity rate", "obese adults", "percent of adults who are obese", "share of people who are obese",
+  "obesity prevalence", "adults with obesity", "obese population", "how many people are obese", "percentage obese",
+  "people with a bmi over 30", "bmi over 30", "obese people", "rate of obesity", "adult obesity", "obesity levels",
+  "fat people", "percent fat", "severely overweight adults",
+]
+related = [
+  "overweight", "weight", "bmi", "body mass index", "diabetes", "diet", "fast food", "exercise", "health",
+  "heart disease", "calories", "fitness", "unhealthy", "inactive",
+]
+
+[[guided]]
+triggers = ["overweight", "weight", "bmi", "heavy"]
+hint = "Right scale. Think of the clinical category, not just extra weight."
+
+[[guided]]
+triggers = ["diabetes", "heart", "exercise", "fast food", "diet"]
+hint = "Related, but this is about the body itself, not a cause or a consequence."
