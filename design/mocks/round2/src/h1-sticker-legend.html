@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="{{THEME}} {{STATE}}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Sticker Legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* D's parts, B's idea: everything outlined, shadowed and a little crooked; every colour comes from the map. */
+  html { --bg:#fbf8f1; --card:#fffdf8; --sunk:#f1ece0; --ink:#1f1b2e; --mid:#5d596d; --edge:#1f1b2e; --dash:#b9b3c6 }
+  html.dark { --bg:#12141c; --card:#1d2130; --sunk:#161926; --ink:#f4f0e6; --mid:#a7a4b8; --edge:#05060a; --dash:#454a60 }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font-family:"Bricolage Grotesque",sans-serif; min-height:100vh;
+    background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.2px); background-size:22px 22px }
+  .s0{background:var(--s0);color:var(--sk0)}.s1{background:var(--s1);color:var(--sk1)}.s2{background:var(--s2);color:var(--sk2)}.s3{background:var(--s3);color:var(--sk3)}.s4{background:var(--s4);color:var(--sk4)}.s5{background:var(--s5);color:var(--sk5)}
+  .top { display:flex; align-items:stretch; background:var(--card); border-bottom:3px solid var(--edge) }
+  .issue { background:var(--s5); color:var(--sk5); font-weight:800; font-size:40px; letter-spacing:-.04em; padding:8px 20px; border-right:3px solid var(--edge); display:grid; place-items:center }
+  .name { padding:10px 16px; display:flex; flex-direction:column; justify-content:center } .name b { font-size:25px; font-weight:800; letter-spacing:-.03em; line-height:1 }
+  .name span,.date,.geo { font:500 11px "DM Mono"; letter-spacing:.12em; text-transform:uppercase; color:var(--mid) } .name span { margin-top:4px }
+  .meta { margin-left:auto; display:flex; align-items:center; gap:10px; padding-right:24px }
+  .strip { display:flex; height:30px; border:3px solid var(--edge); border-radius:8px; overflow:hidden; box-shadow:3px 3px 0 var(--edge); transform:rotate(-2deg) } .strip i { width:16px }
+  .ib { width:42px; height:42px; border:3px solid var(--edge); border-radius:50%; background:var(--card); box-shadow:3px 3px 0 var(--edge); display:grid; place-items:center; font-weight:800 }
+  main { display:grid; grid-template-columns:1.7fr 1fr; gap:28px; max-width:1340px; margin:0 auto; padding:24px 28px 40px; align-items:start }
+  .mapcard { background:var(--card); border:3px solid var(--edge); border-radius:26px; box-shadow:8px 8px 0 var(--edge); padding:16px 18px 18px }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:4px }
+  h1 { font-size:30px; font-weight:800; letter-spacing:-.03em; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px }
+  .unknown { display:inline-flex; gap:8px } .unknown i { width:44px; height:44px; display:grid; place-items:center; border:3px solid var(--edge); border-radius:11px; box-shadow:3px 3px 0 var(--edge); font-style:normal; transform:rotate(-6deg) }
+  .unknown i:nth-child(2){transform:rotate(5deg)} .unknown i:nth-child(3){transform:rotate(-3deg)}
+  .answer { background:var(--s4); color:var(--sk4); border:3px solid var(--edge); border-radius:14px; padding:2px 14px 4px; box-shadow:3px 3px 0 var(--edge); transform:rotate(-1.2deg) }
+  .geo { margin-top:6px }
+  .seg { display:inline-flex; border:3px solid var(--edge); border-radius:999px; padding:3px; background:var(--sunk); font-weight:700; font-size:14px } .seg b,.seg span { padding:6px 14px; border-radius:999px } .seg b { background:var(--s2); color:var(--sk2) } .seg span { color:var(--mid) }
+  .map { width:100%; height:auto; display:block; overflow:visible } .land { filter:drop-shadow(3px 4px 0 var(--edge)) } .world .land { filter:drop-shadow(1.5px 2px 0 var(--edge)) }
+  .r { stroke:var(--card); stroke-width:2.2; stroke-linejoin:round } .world .r { stroke-width:.6 }
+  .c0{fill:var(--c0)}.c1{fill:var(--c1)}.c2{fill:var(--c2)}.c3{fill:var(--c3)}.c4{fill:var(--c4)}.c5{fill:var(--c5)} .nodata{fill:var(--sunk)}
+  .sphere { fill:var(--sunk); stroke:var(--edge); stroke-width:2.5 } .grat { fill:none; stroke:var(--dash); stroke-width:.5; opacity:.6 }
+  .lb { text-anchor:middle; font-weight:800 } .k0{fill:var(--k0)}.k1{fill:var(--k1)}.k2{fill:var(--k2)}.k3{fill:var(--k3)}.k4{fill:var(--k4)}.k5{fill:var(--k5)}
+  .callout { font:800 12.5px "Bricolage Grotesque"; fill:var(--ink) } .abbr { font:500 10px "DM Mono"; fill:var(--mid) } .leader { stroke:var(--mid); stroke-width:.7 }
+  .key { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; border:3px solid var(--edge); border-radius:14px; overflow:hidden; box-shadow:3px 3px 0 var(--edge); margin-top:12px }
+  .kb { padding:7px 10px 8px; background:var(--kc) } .kb + .kb { border-left:3px solid var(--edge) } .kb b { display:block; font-weight:800; font-size:17px; letter-spacing:-.02em } .kb em { font:500 10px "DM Mono"; font-style:normal }
+  .kb.c0{background:var(--c0);color:var(--k0)}.kb.c1{background:var(--c1);color:var(--k1)}.kb.c2{background:var(--c2);color:var(--k2)}.kb.c3{background:var(--c3);color:var(--k3)}.kb.c4{background:var(--c4);color:var(--k4)}.kb.c5{background:var(--c5);color:var(--k5)}
+  .src { font-size:13px; color:var(--mid); margin-top:10px } .src:empty { display:none } .src::before { content:"Data: " }
+  .panel { display:grid; gap:14px }
+  .prompt { background:var(--s0); color:var(--sk0); border:3px solid var(--edge); border-radius:22px 22px 22px 5px; box-shadow:5px 5px 0 var(--edge); padding:13px 18px; font-size:24px; font-weight:800; letter-spacing:-.025em; line-height:1.15 }
+  .entry { display:flex; gap:10px } .entry span { flex:1; background:var(--card); border:3px solid var(--edge); border-radius:16px; box-shadow:3px 3px 0 var(--edge); padding:15px 16px; font-size:17px; font-weight:500; color:var(--mid) }
+  .entry b { background:var(--s4); color:var(--sk4); border:3px solid var(--edge); border-radius:16px; box-shadow:3px 3px 0 var(--edge); padding:0 22px; display:grid; place-items:center; font-weight:800; font-size:17px }
+  .rows { list-style:none; padding:0; display:grid; gap:10px }
+  .row { display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:center; background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:3px 3px 0 var(--edge); padding:11px 15px; min-height:58px }
+  .row:nth-child(odd){rotate:-.6deg} .row:nth-child(even){rotate:.5deg} .row .n { display:none }
+  .row.empty { background:transparent; border:3px dashed var(--dash); box-shadow:none; min-height:44px; rotate:0deg }
+  .g { font-size:17px; font-weight:700 } .nudge { margin-top:7px; background:var(--sunk); border:2px dashed var(--edge); border-radius:12px; padding:7px 10px; font-size:15px; font-weight:500; line-height:1.3 }
+  .heat { display:grid; justify-items:end; gap:6px } .lab { font-size:13px; font-weight:800 } .lab small { font:500 11px "DM Mono"; color:var(--mid); margin-left:4px }
+  .ramp { display:inline-flex; align-items:center; border:2px solid var(--edge); border-radius:7px; background:var(--card); overflow:visible } .ramp i { width:17px; height:13px; opacity:.5 }
+  .ramp i:first-child{border-radius:4px 0 0 4px}.ramp i:last-child{border-radius:0 4px 4px 0}
+  .ramp i.on { opacity:1; width:21px; height:21px; margin:-6px -2px; border:3px solid var(--edge); border-radius:6px; box-shadow:2px 2px 0 var(--edge); position:relative }
+  .row.st6 { background:var(--s5); color:var(--sk5) } .row.st6 small { color:inherit; opacity:.8 }
+  .foot,.done { display:flex; justify-content:space-between; align-items:center; font-weight:700 }
+  .pips { display:inline-flex; gap:5px; margin-left:8px; vertical-align:-2px } .pips i { width:14px; height:14px; border:2.5px solid var(--edge); border-radius:50%; opacity:.3 } .pips i.on { background:var(--s3); opacity:1 }
+  .hint,.share { border:3px solid var(--edge); border-radius:999px; box-shadow:3px 3px 0 var(--edge); padding:9px 16px; font-size:15px; background:var(--s0); color:var(--sk0) } .share { background:var(--s3); color:var(--sk3) }
+  .done { display:none } .solved .done { display:flex } .solved .entry,.solved .foot { display:none } .next b { font-variant-numeric:tabular-nums }
+  @media (max-width:900px){ main{grid-template-columns:1fr; padding:14px 12px 30px; gap:18px} .date,.strip,.name span{display:none} .issue{font-size:28px;padding:6px 12px} .name b{font-size:19px} .meta{padding-right:10px}
+    h1{font-size:22px} .unknown i{width:34px;height:34px} .row.empty{display:none} .kb{padding:5px 4px} .kb b{font-size:12px} .kb em{display:none} .mapcard{padding:12px;border-radius:20px;box-shadow:5px 5px 0 var(--edge)} .head{flex-wrap:wrap} }
+</style>
+<!--BODY-->
+</html>

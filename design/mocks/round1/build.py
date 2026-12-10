@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]
 PUZZLE = "2026-12-10"  # adult obesity rate, US states
 
 

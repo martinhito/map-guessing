@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="{{THEME}} {{STATE}}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Soft Legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* The same idea with the volume down: no outlines, no hard shadows. Rounded shapes and big fields of the day's colours. */
+  body { --bg:color-mix(in srgb,var(--s0) 30%,#fffdf9); --card:#fffefb; --sunk:color-mix(in srgb,var(--s0) 38%,#fffdf9); --ink:#221d30; --mid:#6a657a; --dash:color-mix(in srgb,var(--s2) 45%,transparent) }
+  html.dark body { --bg:#12131a; --card:#1c1e2a; --sunk:#171923; --ink:#f4f0e6; --mid:#a7a4b8; --dash:#3a3d4f }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font-family:"Bricolage Grotesque",sans-serif; min-height:100vh }
+  .s0{background:var(--s0);color:var(--sk0)}.s1{background:var(--s1);color:var(--sk1)}.s2{background:var(--s2);color:var(--sk2)}.s3{background:var(--s3);color:var(--sk3)}.s4{background:var(--s4);color:var(--sk4)}.s5{background:var(--s5);color:var(--sk5)}
+  .top { display:flex; align-items:center; gap:14px; max-width:1340px; margin:0 auto; padding:18px 28px 4px }
+  .issue { background:var(--s5); color:var(--sk5); font-weight:800; font-size:22px; letter-spacing:-.03em; width:64px; height:64px; border-radius:22px 22px 22px 6px; display:grid; place-items:center }
+  .name b { display:block; font-size:25px; font-weight:800; letter-spacing:-.03em; line-height:1.05 }
+  .name span,.date,.geo { font:500 11px "DM Mono"; letter-spacing:.12em; text-transform:uppercase; color:var(--mid) }
+  .meta { margin-left:auto; display:flex; align-items:center; gap:10px }
+  .strip { display:flex; gap:4px } .strip i { width:16px; height:16px; border-radius:50% }
+  .ib { width:42px; height:42px; border-radius:50%; background:var(--card); display:grid; place-items:center; font-weight:800; box-shadow:0 6px 16px -8px rgba(40,25,10,.3) }
+  main { display:grid; grid-template-columns:1.7fr 1fr; gap:26px; max-width:1340px; margin:0 auto; padding:16px 28px 40px; align-items:start }
+  .mapcard { background:var(--card); border-radius:32px; box-shadow:0 30px 60px -36px rgba(40,25,10,.45); padding:20px 22px 22px }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:6px }
+  h1 { font-size:30px; font-weight:800; letter-spacing:-.03em; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px }
+  .unknown { display:inline-flex; gap:7px } .unknown i { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font-style:normal }
+  .answer { background:var(--s4); color:var(--sk4); border-radius:999px; padding:2px 18px 4px }
+  .geo { margin-top:6px }
+  .seg { display:inline-flex; border-radius:999px; padding:4px; background:var(--sunk); font-weight:700; font-size:14px } .seg b,.seg span { padding:6px 14px; border-radius:999px } .seg b { background:var(--card); box-shadow:0 2px 6px -2px rgba(0,0,0,.2) } .seg span { color:var(--mid) }
+  .map { width:100%; height:auto; display:block }
+  .r { stroke:var(--card); stroke-width:2; stroke-linejoin:round } .world .r { stroke-width:.6 }
+  .c0{fill:var(--c0)}.c1{fill:var(--c1)}.c2{fill:var(--c2)}.c3{fill:var(--c3)}.c4{fill:var(--c4)}.c5{fill:var(--c5)} .nodata{fill:var(--sunk)}
+  .sphere { fill:var(--sunk) } .grat { fill:none; stroke:var(--card); stroke-width:.8 }
+  .lb { text-anchor:middle; font-weight:800 } .k0{fill:var(--k0)}.k1{fill:var(--k1)}.k2{fill:var(--k2)}.k3{fill:var(--k3)}.k4{fill:var(--k4)}.k5{fill:var(--k5)}
+  .callout { font:800 12.5px "Bricolage Grotesque"; fill:var(--ink) } .abbr { font:500 10px "DM Mono"; fill:var(--mid) } .leader { stroke:var(--mid); stroke-width:.6 }
+  .key { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; margin-top:12px }
+  .kb { padding:8px 12px 9px; border-radius:16px } .kb b { display:block; font-weight:800; font-size:16px; letter-spacing:-.02em } .kb em { font:500 10px "DM Mono"; font-style:normal; opacity:.85 }
+  .kb.c0{background:var(--c0);color:var(--k0)}.kb.c1{background:var(--c1);color:var(--k1)}.kb.c2{background:var(--c2);color:var(--k2)}.kb.c3{background:var(--c3);color:var(--k3)}.kb.c4{background:var(--c4);color:var(--k4)}.kb.c5{background:var(--c5);color:var(--k5)}
+  .src { font-size:13px; color:var(--mid); margin-top:10px } .src:empty { display:none } .src::before { content:"Data: " }
+  .panel { display:grid; gap:12px }
+  .prompt { font-size:30px; font-weight:800; letter-spacing:-.035em; line-height:1.05; padding:6px 4px 2px }
+  .entry { display:flex; background:var(--card); border-radius:999px; padding:6px; box-shadow:0 14px 30px -18px rgba(40,25,10,.5) } .entry span { flex:1; padding:12px 18px; font-size:17px; font-weight:500; color:var(--mid) }
+  .entry b { background:var(--s4); color:var(--sk4); border-radius:999px; padding:0 24px; display:grid; place-items:center; font-weight:800 }
+  .rows { list-style:none; padding:0; display:grid; gap:8px }
+  .row { display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:center; background:var(--card); border-radius:22px; padding:13px 16px 13px 18px; min-height:60px }
+  .row .n { display:none } .row.empty { background:transparent; border:2px dashed var(--dash); min-height:44px }
+  .g { font-size:17px; font-weight:700 } .nudge { margin-top:6px; font-size:15px; font-weight:500; line-height:1.3; color:var(--mid) }
+  .heat { display:grid; justify-items:end; gap:6px } .lab { font-size:13px; font-weight:800 } .lab small { font:500 11px "DM Mono"; color:var(--mid); margin-left:4px }
+  .ramp { display:inline-flex; align-items:center; gap:4px } .ramp i { width:12px; height:12px; border-radius:50%; opacity:.45 } .ramp i.on { opacity:1; width:22px; height:22px; box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--ink) ; margin:0 3px }
+  .row.st6 { background:var(--s5); color:var(--sk5) } .row.st6 small { color:inherit; opacity:.8 } .row.st6 .ramp i.on { box-shadow:0 0 0 3px var(--s5), 0 0 0 5px currentColor }
+  .foot,.done { display:flex; justify-content:space-between; align-items:center; font-weight:700; padding:4px }
+  .pips { display:inline-flex; gap:5px; margin-left:8px; vertical-align:-1px } .pips i { width:12px; height:12px; border-radius:50%; background:var(--dash) } .pips i.on { background:var(--s4) }
+  .hint,.share { border-radius:999px; padding:10px 18px; font-size:15px; background:var(--s1); color:var(--sk1) } .share { background:var(--s4); color:var(--sk4) }
+  .done { display:none } .solved .done { display:flex } .solved .entry,.solved .foot { display:none }
+  @media (max-width:900px){ main{grid-template-columns:1fr; padding:10px 12px 30px; gap:16px} .top{padding:12px 12px 2px} .date,.strip,.name span{display:none} .issue{width:48px;height:48px;font-size:17px;border-radius:16px 16px 16px 5px} .name b{font-size:19px}
+    h1{font-size:22px} .unknown i{width:32px;height:32px} .row.empty{display:none} .key{gap:3px} .kb{padding:5px 3px;border-radius:10px;text-align:center} .kb b{font-size:11.5px} .kb em{display:none} .mapcard{padding:14px 12px;border-radius:24px} .head{flex-wrap:wrap} }
+</style>
+<!--BODY-->
+</html>
