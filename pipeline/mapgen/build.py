@@ -156,19 +156,19 @@ def build(dataset_id: str, refresh: bool = False) -> dict:
 
 
 def _check_lexicon(card: dict) -> None:
-    """An accepted phrasing must not boil down to the same words as a term we
-    list as wrong-but-related, or the matcher would accept the wrong answer."""
+    """A term listed as wrong-but-related must not be accepted as an answer.
+    Ask the game's own matcher, so this check can never drift from it."""
     import sys
 
     sys.path.insert(0, str(ROOT / "backend"))
-    from app.matching.text import canonical
+    from app.matching import judge
 
-    related = {canonical(term): term for term in card["related"]}
-    for phrase in [card["answer"], *card["synonyms"]]:
-        clash = related.get(canonical(phrase))
-        if clash:
+    accepted = [card["answer"], *card["synonyms"]]
+    for term in card["related"]:
+        if judge(term, accepted).correct:
             raise BuildError(
-                f"{card['datasetId']}: synonym {phrase!r} reduces to the same words as related term {clash!r}"
+                f"{card['datasetId']}: related term {term!r} would be accepted as correct. "
+                "Remove the synonym that lets it through, or drop it from related."
             )
 
 

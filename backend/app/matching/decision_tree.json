@@ -9,9 +9,10 @@
   "vocab",
   "neg_clash",
   "n_guess",
-  "n_variant"
+  "n_variant",
+  "lone_unlisted"
  ],
- "trainedOn": 582,
+ "trainedOn": 593,
  "maxDepth": 4,
  "minLeaf": 6,
  "tree": {
@@ -21,32 +22,48 @@
    "feature": "char",
    "threshold": 0.7802,
    "le": {
-    "p": 0.0,
-    "n": 313
-   },
-   "gt": {
-    "feature": "vocab",
-    "threshold": 0.5833,
+    "feature": "coverage",
+    "threshold": 0.8333,
     "le": {
      "p": 0.0,
-     "n": 9
+     "n": 303
     },
     "gt": {
-     "p": 0.3333,
-     "n": 6
+     "feature": "char",
+     "threshold": 0.6491,
+     "le": {
+      "p": 0.0,
+      "n": 9
+     },
+     "gt": {
+      "p": 0.1,
+      "n": 10
+     }
+    }
+   },
+   "gt": {
+    "feature": "char",
+    "threshold": 0.836,
+    "le": {
+     "p": 0.2857,
+     "n": 7
+    },
+    "gt": {
+     "p": 0.0,
+     "n": 9
     }
    }
   },
   "gt": {
-   "feature": "coverage",
-   "threshold": 0.775,
+   "feature": "missing",
+   "threshold": 0.5,
    "le": {
-    "p": 0.0,
-    "n": 8
+    "p": 1.0,
+    "n": 243
    },
    "gt": {
-    "p": 1.0,
-    "n": 246
+    "p": 0.1667,
+    "n": 6
    }
   }
  }

@@ -19,6 +19,7 @@ FEATURES = [
     "neg_clash",   # guess and phrasing disagree about a negation
     "n_guess",     # words in the guess
     "n_variant",   # words in the best phrasing
+    "lone_unlisted",  # a one-word guess that is not itself listed as a one-word answer
 ]
 
 
@@ -29,11 +30,16 @@ class Lexicon:
     variants: list[list[Token]]
     canon: list[str]
     vocab: list[Token]
+    lone: list[Token]  # answers that are a single word as written ("obesity", "smokers")
 
     @classmethod
     def build(cls, phrases: list[str]) -> "Lexicon":
         variants, canon, seen = [], [], set()
+        lone: list[Token] = []
         for phrase in phrases:
+            written = tokenize(phrase, keep_weak=True)
+            if len(written) == 1:
+                lone.append(written[0])
             tokens = tokenize(phrase)
             # De-duplicate on the spelled-out words, not the stems: "urban" and
             # "urbanization" share a stem, but a typo of one is not near the other.
@@ -46,7 +52,7 @@ class Lexicon:
         for tokens in variants:
             for token in tokens:
                 vocab.setdefault(token.raw, token)
-        return cls(variants, canon, list(vocab.values()))
+        return cls(variants, canon, list(vocab.values()), lone)
 
 
 def _overlap(guess: list[Token], variant: list[Token]) -> tuple[int, int]:
@@ -62,6 +68,11 @@ def extract(guess: str, lexicon: Lexicon) -> dict[str, float]:
     if not tokens or not lexicon.variants:
         return zero
     canon = canonical(guess)
+    # "fat people" may be an accepted phrasing, and "people" is filler, but that
+    # must not make the bare word "fat" an answer. One-word guesses only count
+    # when that word is listed on its own.
+    written = tokenize(guess, keep_weak=True)
+    lone_unlisted = len(written) == 1 and not any(written[0].matches(word) for word in lexicon.lone)
     guess_neg = any(t.stem == "NEG" for t in tokens)
 
     best = None
@@ -89,4 +100,5 @@ def extract(guess: str, lexicon: Lexicon) -> dict[str, float]:
         "neg_clash": float(guess_neg != any(t.stem == "NEG" for t in variant)),
         "n_guess": float(min(len(tokens), 6)),
         "n_variant": float(min(len(variant), 6)),
+        "lone_unlisted": float(lone_unlisted),
     }

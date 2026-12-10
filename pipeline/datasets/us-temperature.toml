@@ -19,11 +19,13 @@ year = 2025
 [lexicon]
 synonyms = [
   "temperature", "average temperature", "mean temperature", "annual temperature", "yearly average temperature",
-  "average yearly temp", "how hot it is", "how warm it is", "avg temp", "mean annual temperature",
-  "temperatures", "average temp in fahrenheit", "heat", "how hot", "warmth", "typical temperature",
+  "average yearly temp", "avg temp", "mean annual temperature",
+  "temperatures", "average temp in fahrenheit", "typical temperature",
   "average daily temperature", "temp",
 ]
 related = [
+  "heat",
+  "hot",
   "weather", "climate", "sunshine", "sunny days", "summer", "winter", "humidity", "latitude",
   "snow", "rainfall", "high temperature", "record high",
 ]

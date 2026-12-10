@@ -14,7 +14,7 @@ PHRASES = [
     (r"\bgross domestic product\b", " gdp "),
     (r"\bcarbon dioxide\b", " co2 "),
     (r"\bunited states( of america)?\b|\bu\.s\.a?\.?", " "),
-    (r"\bkm2\b|\bsq\.? ?(km|mi)\b|\bsquare (kilometers?|kilometres?|miles?|km|mi)\b", " sqarea "),
+    (r"\bkm2\b|\bsq\.? ?(km|mi|miles?|kilomet\w+)\b|\bsquare (kilometers?|kilometres?|miles?|km|mi)\b", " sqarea "),
     (r"\be[- ]cig(arette)?s?\b", " ecigarette "),
     (r"%", " percent "),
     (r"\$", " dollar "),
@@ -24,7 +24,7 @@ PHRASES = [
 STOP = frozenset("""
 a an the of in on by for to with at from is are was be been being that who which what whom whose how it its
 there their they them this these those each every across among and or as do does did have has had having per
-can will would than then so if into over under about up out off very just also
+can will would than then so if into over under about up out off very just also many much
 map maps shows show showing shown state states country countries us usa america american americans world
 worldwide global globally national nation nations region regions regional place places here
 i think maybe guess probably something like kind sort
@@ -105,8 +105,13 @@ def _clean(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text)
 
 
-def tokenize(text: str) -> list[Token]:
-    """Content tokens of a phrase, in order, de-duplicated."""
+def tokenize(text: str, keep_weak: bool = False) -> list[Token]:
+    """Content tokens of a phrase, in order, de-duplicated.
+
+    Generic measurement words ("rate", "percent", "people") are dropped when
+    the phrase says anything else. ``keep_weak`` keeps them, which shows how
+    many words the phrase really had.
+    """
     words = _clean(text)
     kept: list[str] = []
     for word in words:
@@ -116,7 +121,7 @@ def tokenize(text: str) -> list[Token]:
             continue
         kept.append(word)
     strong = [w for w in kept if not _is_weak(w)]
-    chosen = strong if any(w != "NEG" for w in strong) else kept
+    chosen = kept if keep_weak else strong if any(w != "NEG" for w in strong) else kept
     seen: set[str] = set()
     out: list[Token] = []
     for word in chosen:

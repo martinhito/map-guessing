@@ -20,7 +20,7 @@ expr = "POPESTIMATE2025"
 synonyms = [
   "population", "total population", "how many people live there", "number of people", "residents",
   "number of residents", "population size", "people", "inhabitants", "number of inhabitants", "populations",
-  "how many people", "population count", "headcount", "population total",
+  "population count", "headcount", "population total",
 ]
 related = [
   "population density", "population growth", "electoral votes", "house seats", "gdp", "voters", "cities",

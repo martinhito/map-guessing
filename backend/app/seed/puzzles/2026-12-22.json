@@ -1,7 +1,7 @@
 {
  "id": "2026-12-22",
  "datasetId": "world-life-expectancy",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Life expectancy at birth",
  "maxGuesses": 6,
@@ -37,9 +37,6 @@
   },
   {
    "text": "how long people are expected to live"
-  },
-  {
-   "text": "years people live"
   },
   {
    "text": "average length of life"
@@ -1261,7 +1258,7 @@
   },
   "missing": 22
  },
- "createdAt": "2026-12-10T14:40:24.561077+00:00",
+ "createdAt": "2026-12-10T14:43:31.544475+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-22"
 }

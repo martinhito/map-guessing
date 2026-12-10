@@ -1,7 +1,7 @@
 {
  "id": "2026-12-20",
  "datasetId": "world-renewable-energy",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Renewable share of energy use",
  "maxGuesses": 6,
@@ -1243,7 +1243,7 @@
   },
   "missing": 26
  },
- "createdAt": "2026-12-10T14:40:24.325573+00:00",
+ "createdAt": "2026-12-10T14:43:31.294765+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-20"
 }

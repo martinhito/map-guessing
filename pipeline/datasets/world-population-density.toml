@@ -17,12 +17,14 @@ indicator = "EN.POP.DNST"
 
 [lexicon]
 synonyms = [
-  "population density", "people per square kilometer", "people per square mile", "density", "how crowded it is",
-  "people per km2", "density of population", "crowdedness",
+  "population density", "people per square kilometer", "people per square mile", "density",
+  "people per km2", "density of population",
   "how densely populated", "population per square kilometer", "inhabitants per square kilometer",
   "how densely people live", "population per square mile", "densely populated",
 ]
 related = [
+  "square miles",
+  "crowded",
   "population", "people", "area", "land area", "size", "urbanization", "cities", "overpopulation",
   "total population", "urban population", "number of people",
 ]

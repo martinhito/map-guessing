@@ -144,10 +144,7 @@ export default function GuessPanel({
                 {attempt.nudge && <p className="log-nudge">{attempt.nudge}</p>}
               </div>
               <div className="log-heat">
-                <span className="log-label">
-                  {heat.label}
-                  {!attempt.isHint && <small>{heat.step}/6</small>}
-                </span>
+                <span className="log-label">{heat.label}</span>
                 {!attempt.isHint && <RampMeter heat={heat} />}
               </div>
             </li>

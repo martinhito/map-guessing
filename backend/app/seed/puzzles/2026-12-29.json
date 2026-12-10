@@ -1,7 +1,7 @@
 {
  "id": "2026-12-29",
  "datasetId": "us-depression",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Adults diagnosed with depression",
  "maxGuesses": 6,
@@ -488,7 +488,7 @@
   },
   "missing": 1
  },
- "createdAt": "2026-12-10T14:40:25.487093+00:00",
+ "createdAt": "2026-12-10T14:43:32.487240+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-29"
 }

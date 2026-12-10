@@ -55,6 +55,13 @@ def load_examples(extra: Path | None) -> list[dict]:
     return examples
 
 
+def learnable(example: dict) -> bool:
+    """Leave out the few guesses that only a guard rail can get right: they
+    share every word with an accepted phrasing yet are wrong ("fat" against
+    "fat people"), so they would teach the tree that word overlap means nothing."""
+    return not (vetoed(example["x"]) and example["x"]["f1"] >= 0.73 and not example["y"])
+
+
 def matrix(examples):
     return [[e["x"][f] for f in FEATURES] for e in examples], [e["y"] for e in examples]
 
@@ -106,7 +113,8 @@ def main() -> int:
     # Held-out evaluation: every puzzle is scored by a tree that never saw it.
     predictions = [0] * len(examples)
     for train_idx, test_idx in GroupKFold(n_splits=7).split(X, y, groups):
-        model = new_tree().fit([X[i] for i in train_idx], [y[i] for i in train_idx])
+        fit_idx = [i for i in train_idx if learnable(examples[i])]
+        model = new_tree().fit([X[i] for i in fit_idx], [y[i] for i in fit_idx])
         for i, pred in zip(test_idx, model.predict([X[i] for i in test_idx])):
             # Score what the game does: the tree, then the negation guard rail.
             predictions[i] = 0 if vetoed(examples[i]["x"]) else int(pred)
@@ -129,7 +137,8 @@ def main() -> int:
             kind = "accepted but wrong" if p else "rejected but right"
             print(f"  {kind:19} {e['group']:30} {e['guess']!r}  f1={e['x']['f1']:.2f} vocab={e['x']['vocab']:.2f} char={e['x']['char']:.2f}")
 
-    final = new_tree().fit(X, y)
+    keep = [i for i, e in enumerate(examples) if learnable(e)]
+    final = new_tree().fit([X[i] for i in keep], [y[i] for i in keep])
     tree = export(final)
     print("\nTree trained on all data:\n" + describe(tree))
     if not args.check:

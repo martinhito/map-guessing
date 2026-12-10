@@ -25,8 +25,9 @@ synonyms = [
   "share of seniors", 
 ]
 related = [
+  "old",
   "median age", "average age", "age", "life expectancy", "aging", "youth", "young population",
-  "pensions", "retirement", "demographics", "birth rate", "dependency ratio",
+  "demographics", "birth rate", "dependency ratio",
 ]
 
 [[guided]]

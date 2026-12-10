@@ -1,7 +1,7 @@
 {
  "id": "2026-12-24",
  "datasetId": "us-population",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Population",
  "maxGuesses": 6,
@@ -40,9 +40,6 @@
   },
   {
    "text": "populations"
-  },
-  {
-   "text": "how many people"
   },
   {
    "text": "population count"
@@ -480,7 +477,7 @@
   },
   "missing": 0
  },
- "createdAt": "2026-12-10T14:40:24.835985+00:00",
+ "createdAt": "2026-12-10T14:43:31.841489+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-24"
 }

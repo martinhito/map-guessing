@@ -43,11 +43,15 @@ def tree_probability(features: dict[str, float], tree: dict | None = None) -> fl
 
 
 def vetoed(features: dict[str, float]) -> bool:
-    """Guard rail applied on top of the tree: a guess that disagrees with the
-    answer about a negation ("with" vs "without health insurance") is wrong
-    however many words it shares. This is a rule rather than something learned
-    because only a few puzzles have a negated answer to learn it from."""
-    return features["neg_clash"] >= 1.0
+    """Guard rails applied on top of the tree. These are rules rather than
+    something learned, because few puzzles have examples to learn them from.
+
+    - A guess that disagrees with the answer about a negation ("with" vs
+      "without health insurance") is wrong however many words it shares.
+    - A one-word guess counts only if that word is listed on its own as an
+      answer. "fat people" being accepted does not make "fat" correct.
+    """
+    return features["neg_clash"] >= 1.0 or features.get("lone_unlisted", 0.0) >= 1.0
 
 
 @lru_cache(maxsize=512)

@@ -1,7 +1,7 @@
 {
  "id": "2026-12-15",
  "datasetId": "world-co2-per-capita",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "CO2 emissions per capita",
  "maxGuesses": 6,
@@ -1200,7 +1200,7 @@
   },
   "missing": 35
  },
- "createdAt": "2026-12-10T14:40:23.716357+00:00",
+ "createdAt": "2026-12-10T14:43:30.659396+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-15"
 }

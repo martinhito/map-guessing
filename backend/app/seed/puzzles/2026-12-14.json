@@ -1,7 +1,7 @@
 {
  "id": "2026-12-14",
  "datasetId": "world-urban-population",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Share of people living in cities",
  "maxGuesses": 6,
@@ -1258,7 +1258,7 @@
   },
   "missing": 22
  },
- "createdAt": "2026-12-10T14:40:23.604421+00:00",
+ "createdAt": "2026-12-10T14:43:30.532045+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-14"
 }

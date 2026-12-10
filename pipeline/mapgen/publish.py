@@ -20,7 +20,7 @@ PREFIX = "puzzles/"
 
 # Bump this when the seed puzzles' content changes (hints, synonyms, colours).
 # On its next start the backend refreshes any seeded puzzle with a lower number.
-SEED_VERSION = 2
+SEED_VERSION = 3
 
 
 class SeedTarget:

@@ -1,7 +1,7 @@
 {
  "id": "2026-12-23",
  "datasetId": "us-average-pay",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Average annual pay",
  "maxGuesses": 6,
@@ -508,7 +508,7 @@
   },
   "missing": 0
  },
- "createdAt": "2026-12-10T14:40:24.704483+00:00",
+ "createdAt": "2026-12-10T14:43:31.703582+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-23"
 }

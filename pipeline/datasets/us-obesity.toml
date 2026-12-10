@@ -25,9 +25,11 @@ synonyms = [
   "obesity", "obesity rate", "obese adults", "percent of adults who are obese", "share of people who are obese",
   "obesity prevalence", "adults with obesity", "obese population", "how many people are obese", "percentage obese",
   "people with a bmi over 30", "bmi over 30", "obese people", "rate of obesity", "adult obesity", "obesity levels",
-  "fat people", "percent fat", "severely overweight adults",
+  "severely overweight adults",
 ]
 related = [
+  "fat people",
+  "fat",
   "overweight", "weight", "bmi", "body mass index", "diabetes", "diet", "fast food", "exercise", "health",
   "heart disease", "calories", "fitness", "unhealthy", "inactive",
 ]

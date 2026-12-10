@@ -1,7 +1,7 @@
 {
  "id": "2027-01-02",
  "datasetId": "world-internet-users",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Share of people using the internet",
  "maxGuesses": 6,
@@ -1140,7 +1140,7 @@
   },
   "missing": 48
  },
- "createdAt": "2026-12-10T14:40:25.991651+00:00",
+ "createdAt": "2026-12-10T14:43:32.985140+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2027-01-02"
 }

@@ -1,7 +1,7 @@
 {
  "id": "2026-12-18",
  "datasetId": "world-population-density",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Population density",
  "maxGuesses": 6,
@@ -21,16 +21,10 @@
    "text": "density"
   },
   {
-   "text": "how crowded it is"
-  },
-  {
    "text": "people per km2"
   },
   {
    "text": "density of population"
-  },
-  {
-   "text": "crowdedness"
   },
   {
    "text": "how densely populated"
@@ -52,6 +46,8 @@
   }
  ],
  "relatedTerms": [
+  "square miles",
+  "crowded",
   "population",
   "people",
   "area",
@@ -1237,7 +1233,7 @@
   },
   "missing": 23
  },
- "createdAt": "2026-12-10T14:40:24.087454+00:00",
+ "createdAt": "2026-12-10T14:43:31.043879+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-18"
 }

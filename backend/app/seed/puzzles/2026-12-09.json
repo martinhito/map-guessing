@@ -1,7 +1,7 @@
 {
  "id": "2026-12-09",
  "datasetId": "us-temperature",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Average annual temperature",
  "maxGuesses": 6,
@@ -30,12 +30,6 @@
    "text": "average yearly temp"
   },
   {
-   "text": "how hot it is"
-  },
-  {
-   "text": "how warm it is"
-  },
-  {
    "text": "avg temp"
   },
   {
@@ -48,15 +42,6 @@
    "text": "average temp in fahrenheit"
   },
   {
-   "text": "heat"
-  },
-  {
-   "text": "how hot"
-  },
-  {
-   "text": "warmth"
-  },
-  {
    "text": "typical temperature"
   },
   {
@@ -67,6 +52,8 @@
   }
  ],
  "relatedTerms": [
+  "heat",
+  "hot",
   "weather",
   "climate",
   "sunshine",
@@ -473,7 +460,7 @@
   },
   "missing": 3
  },
- "createdAt": "2026-12-10T14:40:22.978366+00:00",
+ "createdAt": "2026-12-10T14:43:29.874980+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-09"
 }

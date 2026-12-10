@@ -8,6 +8,8 @@ from app.matching.text import canonical, tokenize
 OBESITY = ["Adult obesity rate", "obesity", "obese adults", "percent of adults who are obese", "people with a bmi over 30"]
 UNINSURED = ["Adults without health insurance", "uninsured", "no health insurance", "people without health coverage"]
 UNEMPLOYMENT = ["Unemployment rate", "unemployment", "jobless rate", "people out of work"]
+FAT_PEOPLE_OK = [*OBESITY, "fat people", "percent fat"]
+DENSITY = ["Population density", "density", "people per square mile", "people per square kilometer"]
 GDP = ["GDP per capita", "gdp per person", "income per capita", "average income"]
 
 
@@ -15,6 +17,9 @@ GDP = ["GDP per capita", "gdp per person", "income per capita", "average income"
     "guess, accepted",
     [
         ("obesity", OBESITY),
+        ("fat people", FAT_PEOPLE_OK),                 # the listed two-word phrasing still counts
+        ("people per sq mile", DENSITY),
+        ("density", DENSITY),                          # one word, listed on its own
         ("Obesity rate by state", OBESITY),
         ("obesty rate", OBESITY),                      # typo
         ("the % of adults who are obese", OBESITY),    # filler and symbols
@@ -36,6 +41,9 @@ def test_accepts(guess, accepted):
     "guess, accepted",
     [
         ("overweight", OBESITY),
+        ("fat", FAT_PEOPLE_OK),                         # "fat people" is listed; the bare word is not
+        ("square miles", DENSITY),                     # filler dropped from "people per square mile"
+        ("work", UNEMPLOYMENT),                        # ... and from "people out of work"
         ("diabetes rate", OBESITY),
         ("bmi", OBESITY),                              # one word of a longer phrasing
         ("health insurance", UNINSURED),               # the opposite

@@ -1,7 +1,7 @@
 {
  "id": "2026-12-10",
  "datasetId": "us-obesity",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Adult obesity rate",
  "maxGuesses": 6,
@@ -60,16 +60,12 @@
    "text": "obesity levels"
   },
   {
-   "text": "fat people"
-  },
-  {
-   "text": "percent fat"
-  },
-  {
    "text": "severely overweight adults"
   }
  ],
  "relatedTerms": [
+  "fat people",
+  "fat",
   "overweight",
   "weight",
   "bmi",
@@ -490,7 +486,7 @@
   },
   "missing": 1
  },
- "createdAt": "2026-12-10T14:40:23.102076+00:00",
+ "createdAt": "2026-12-10T14:43:30.013684+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-10"
 }

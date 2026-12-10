@@ -20,7 +20,7 @@ measure = "03"
 synonyms = [
   "unemployment", "unemployment rate", "jobless rate", "joblessness", "percent unemployed", "unemployed people",
   "people without jobs", "people out of work", "share of workers without a job", "jobless", "unemployed",
-  "rate of unemployment", "out of work", "people looking for work", "percent of people without a job",
+  "rate of unemployment", "people looking for work", "percent of people without a job",
   "unemployed workers", "no job",
 ]
 related = [

@@ -25,9 +25,10 @@ synonyms = [
   "binge drinking", "binge drinking rate", "binge drinkers", "heavy drinking", "heavy drinkers",
   "excessive drinking", "excessive alcohol use", "percent of adults who binge drink", "people who binge drink",
   "heavy alcohol use", "heavy alcohol consumption", "binge alcohol use", "drinking too much",
-  "excessive alcohol consumption", "problem drinking", "getting drunk", "people who get drunk", "drunkenness",
+  "excessive alcohol consumption", "problem drinking", "getting drunk", "people who get drunk",
 ]
 related = [
+  "drunkenness",
   "alcohol", "drinking", "alcohol consumption", "beer", "bars", "breweries", "wine", "liquor", "alcoholism",
   "drunk driving", "dui", "smoking", "drinkers", "alcohol use",
 ]

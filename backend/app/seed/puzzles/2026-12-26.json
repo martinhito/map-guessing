@@ -1,7 +1,7 @@
 {
  "id": "2026-12-26",
  "datasetId": "world-over-65",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Share of population aged 65 and over",
  "maxGuesses": 6,
@@ -70,6 +70,7 @@
   }
  ],
  "relatedTerms": [
+  "old",
   "median age",
   "average age",
   "age",
@@ -77,8 +78,6 @@
   "aging",
   "youth",
   "young population",
-  "pensions",
-  "retirement",
   "demographics",
   "birth rate",
   "dependency ratio"
@@ -1258,7 +1257,7 @@
   },
   "missing": 22
  },
- "createdAt": "2026-12-10T14:40:25.079745+00:00",
+ "createdAt": "2026-12-10T14:43:32.094047+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-26"
 }

@@ -1,114 +1,763 @@
 {
  "us-obesity": {
-  "correct": ["obesity rates by state", "how many adults are obese", "obesty rate", "% of people who are obese", "percentage of obese people in each state", "obese", "the obesity rate", "share of adults with obesity", "adult obesity prevalence"],
-  "wrong": ["overweight", "overweight adults", "diabetes rate", "average weight", "bmi", "average bmi", "fast food restaurants per capita", "people who exercise", "heart disease deaths", "unhealthy people", "childhood obesity and diabetes deaths", "gym memberships"]
+  "correct": [
+   "obesity rates by state",
+   "how many adults are obese",
+   "obesty rate",
+   "% of people who are obese",
+   "percentage of obese people in each state",
+   "obese",
+   "the obesity rate",
+   "share of adults with obesity",
+   "adult obesity prevalence"
+  ],
+  "wrong": [
+   "overweight",
+   "overweight adults",
+   "diabetes rate",
+   "average weight",
+   "bmi",
+   "average bmi",
+   "fast food restaurants per capita",
+   "people who exercise",
+   "heart disease deaths",
+   "unhealthy people",
+   "childhood obesity and diabetes deaths",
+   "gym memberships",
+   "fat",
+   "fat people"
+  ]
  },
  "us-life-expectancy": {
-  "correct": ["life expectancy by state", "average life expectency", "how long people live in each state", "avg lifespan", "life expectancy at birth in years", "expected life span", "average age of death", "how long do people live"],
-  "wrong": ["median age", "average age", "retirement age", "death rate", "percent over 65", "elderly population", "age", "infant mortality", "healthcare quality", "oldest people", "quality of life"]
+  "correct": [
+   "life expectancy by state",
+   "average life expectency",
+   "how long people live in each state",
+   "avg lifespan",
+   "life expectancy at birth in years",
+   "expected life span",
+   "average age of death",
+   "how long do people live"
+  ],
+  "wrong": [
+   "median age",
+   "average age",
+   "retirement age",
+   "death rate",
+   "percent over 65",
+   "elderly population",
+   "age",
+   "infant mortality",
+   "healthcare quality",
+   "oldest people",
+   "quality of life",
+   "live"
+  ]
  },
  "us-smoking": {
-  "correct": ["smoking rates", "percent of people who smoke", "cigarette smokers by state", "% smokers", "smoking rate among adults", "adults that smoke", "how many adults smoke cigarettes", "cigarete smoking", "smoker rate"],
-  "wrong": ["vaping", "lung cancer rate", "tobacco farms", "marijuana use", "e-cigarette use", "drinking", "chewing tobacco use", "cancer deaths", "cigarette tax", "drug overdoses", "non smokers", "people who do not smoke"]
+  "correct": [
+   "smoking rates",
+   "percent of people who smoke",
+   "cigarette smokers by state",
+   "% smokers",
+   "smoking rate among adults",
+   "adults that smoke",
+   "how many adults smoke cigarettes",
+   "cigarete smoking",
+   "smoker rate"
+  ],
+  "wrong": [
+   "vaping",
+   "lung cancer rate",
+   "tobacco farms",
+   "marijuana use",
+   "e-cigarette use",
+   "drinking",
+   "chewing tobacco use",
+   "cancer deaths",
+   "cigarette tax",
+   "drug overdoses",
+   "non smokers",
+   "people who do not smoke"
+  ]
  },
  "us-binge-drinking": {
-  "correct": ["binge drinking rate by state", "percent of adults who binge drink", "binge drinkng", "heavy drinking rate", "people that binge drink", "% binge drinkers", "excessive drinking rate", "binge drinking prevalence"],
-  "wrong": ["alcohol consumption", "drinking", "beer consumption per capita", "bars per capita", "dui arrests", "alcohol", "number of breweries", "drunk driving deaths", "wine consumption", "people who drink alcohol", "alcoholism deaths", "smoking rate"]
+  "correct": [
+   "binge drinking rate by state",
+   "percent of adults who binge drink",
+   "binge drinkng",
+   "heavy drinking rate",
+   "people that binge drink",
+   "% binge drinkers",
+   "excessive drinking rate",
+   "binge drinking prevalence"
+  ],
+  "wrong": [
+   "alcohol consumption",
+   "drinking",
+   "beer consumption per capita",
+   "bars per capita",
+   "dui arrests",
+   "alcohol",
+   "number of breweries",
+   "drunk driving deaths",
+   "wine consumption",
+   "people who drink alcohol",
+   "alcoholism deaths",
+   "smoking rate",
+   "drunk"
+  ]
  },
  "us-uninsured": {
-  "correct": ["uninsured rate by state", "percent of people without health insurance", "people with no health insurance", "% uninsured", "adults lacking health insurance", "no health insurence", "share of adults who are uninsured", "people not covered by health insurance", "percent without health coverage"],
-  "wrong": ["health insurance", "people with health insurance", "insured rate", "health insurance coverage", "medicaid enrollment", "healthcare costs", "medicare", "doctors per capita", "poverty rate", "medical debt", "health insurance premiums", "percent with health coverage"]
+  "correct": [
+   "uninsured rate by state",
+   "percent of people without health insurance",
+   "people with no health insurance",
+   "% uninsured",
+   "adults lacking health insurance",
+   "no health insurence",
+   "share of adults who are uninsured",
+   "people not covered by health insurance",
+   "percent without health coverage"
+  ],
+  "wrong": [
+   "health insurance",
+   "people with health insurance",
+   "insured rate",
+   "health insurance coverage",
+   "medicaid enrollment",
+   "healthcare costs",
+   "medicare",
+   "doctors per capita",
+   "poverty rate",
+   "medical debt",
+   "health insurance premiums",
+   "percent with health coverage"
+  ]
  },
  "us-depression": {
-  "correct": ["depression rates by state", "percent of adults with depression", "people diagnosed with depression", "depresion rate", "% of people who are depressed", "adults who have depression", "rate of depression diagnosis", "share of adults ever told they have depression"],
-  "wrong": ["mental health", "suicide rate", "anxiety", "happiness", "mental illness rate", "antidepressant use", "loneliness", "unhappiness", "therapy", "stress levels", "poor mental health days", "seasonal sadness"]
+  "correct": [
+   "depression rates by state",
+   "percent of adults with depression",
+   "people diagnosed with depression",
+   "depresion rate",
+   "% of people who are depressed",
+   "adults who have depression",
+   "rate of depression diagnosis",
+   "share of adults ever told they have depression"
+  ],
+  "wrong": [
+   "mental health",
+   "suicide rate",
+   "anxiety",
+   "happiness",
+   "mental illness rate",
+   "antidepressant use",
+   "loneliness",
+   "unhappiness",
+   "therapy",
+   "stress levels",
+   "poor mental health days",
+   "seasonal sadness"
+  ]
  },
  "us-temperature": {
-  "correct": ["average temperature by state", "avg temperature", "mean annual temperature", "average temprature", "averge temperature", "avrage yearly temperature", "yearly average temperature in fahrenheit", "average annual temp", "how hot each state is", "temperature in degrees"],
-  "wrong": ["weather", "climate", "average high temperature in july", "sunny days", "humidity", "record high temperature", "snowfall", "latitude", "hottest day", "rainfall", "days above 90 degrees", "elevation"]
+  "correct": [
+   "average temperature by state",
+   "avg temperature",
+   "mean annual temperature",
+   "average temprature",
+   "averge temperature",
+   "avrage yearly temperature",
+   "yearly average temperature in fahrenheit",
+   "average annual temp",
+   "temperature in degrees"
+  ],
+  "wrong": [
+   "weather",
+   "climate",
+   "average high temperature in july",
+   "sunny days",
+   "humidity",
+   "record high temperature",
+   "snowfall",
+   "latitude",
+   "hottest day",
+   "rainfall",
+   "days above 90 degrees",
+   "elevation",
+   "hot",
+   "heat",
+   "warm"
+  ]
  },
  "us-precipitation": {
-  "correct": ["annual rainfall by state", "average precipitation", "inches of rain per year", "rainfal", "yearly precipitation in inches", "how much rain each state gets", "total rainfall", "precipitation per year", "amount of rainfall"],
-  "wrong": ["snowfall", "weather", "humidity", "rainy days", "climate", "drought", "average temperature", "flooding", "cloudy days", "inches of snow", "water usage", "tornadoes"]
+  "correct": [
+   "annual rainfall by state",
+   "average precipitation",
+   "inches of rain per year",
+   "rainfal",
+   "yearly precipitation in inches",
+   "how much rain each state gets",
+   "total rainfall",
+   "precipitation per year",
+   "amount of rainfall"
+  ],
+  "wrong": [
+   "snowfall",
+   "weather",
+   "humidity",
+   "rainy days",
+   "climate",
+   "drought",
+   "average temperature",
+   "flooding",
+   "cloudy days",
+   "inches of snow",
+   "water usage",
+   "tornadoes"
+  ]
  },
  "us-unemployment": {
-  "correct": ["unemployment rate by state", "unemployement rate", "unemployment percentge", "percent of people unemployed", "jobless rate by state", "% unemployed", "share of people out of work", "unemployment levels", "people who are unemployed"],
-  "wrong": ["employment rate", "jobs", "labor force participation", "poverty rate", "job growth", "employment", "minimum wage", "people on welfare", "median income", "number of jobs", "employed people", "job openings"]
+  "correct": [
+   "unemployment rate by state",
+   "unemployement rate",
+   "unemployment percentge",
+   "percent of people unemployed",
+   "jobless rate by state",
+   "% unemployed",
+   "share of people out of work",
+   "unemployment levels",
+   "people who are unemployed"
+  ],
+  "wrong": [
+   "employment rate",
+   "jobs",
+   "labor force participation",
+   "poverty rate",
+   "job growth",
+   "employment",
+   "minimum wage",
+   "people on welfare",
+   "median income",
+   "number of jobs",
+   "employed people",
+   "job openings",
+   "work"
+  ]
  },
  "us-average-pay": {
-  "correct": ["average salary by state", "average annual salary", "average wage", "avg pay", "mean annual wage", "average yearly pay", "average salery", "how much workers make", "average worker salary", "annual wages", "average income"],
-  "wrong": ["median household income", "household income", "gdp per capita", "minimum wage", "cost of living", "home prices", "average rent", "wealth", "poverty rate", "net worth", "tax rate", "average hourly wage of teachers"]
+  "correct": [
+   "average salary by state",
+   "average annual salary",
+   "average wage",
+   "avg pay",
+   "mean annual wage",
+   "average yearly pay",
+   "average salery",
+   "how much workers make",
+   "average worker salary",
+   "annual wages",
+   "average income"
+  ],
+  "wrong": [
+   "median household income",
+   "household income",
+   "gdp per capita",
+   "minimum wage",
+   "cost of living",
+   "home prices",
+   "average rent",
+   "wealth",
+   "poverty rate",
+   "net worth",
+   "tax rate",
+   "average hourly wage of teachers"
+  ]
  },
  "us-birth-rate": {
-  "correct": ["birth rate by state", "births per 1,000 people", "birthrate", "births per capita", "number of births per 1000 residents", "birth rates", "babies born per 1000 people", "brith rate"],
-  "wrong": ["death rate", "population growth", "family size", "children per household", "percent under 18", "teen pregnancy rate", "marriage rate", "median age", "number of children", "household size", "kids", "young people"]
+  "correct": [
+   "birth rate by state",
+   "births per 1,000 people",
+   "birthrate",
+   "births per capita",
+   "number of births per 1000 residents",
+   "birth rates",
+   "babies born per 1000 people",
+   "brith rate"
+  ],
+  "wrong": [
+   "death rate",
+   "population growth",
+   "family size",
+   "children per household",
+   "percent under 18",
+   "teen pregnancy rate",
+   "marriage rate",
+   "median age",
+   "number of children",
+   "household size",
+   "kids",
+   "young people"
+  ]
  },
  "us-population": {
-  "correct": ["population by state", "total population", "populaton", "number of people in each state", "state population", "how many people live in each state", "population size", "number of residents"],
-  "wrong": ["population density", "population growth", "electoral votes", "gdp", "number of voters", "land area", "population change", "number of cities", "house seats", "people per square mile", "registered voters", "population over 65"]
+  "correct": [
+   "population by state",
+   "total population",
+   "populaton",
+   "number of people in each state",
+   "state population",
+   "how many people live in each state",
+   "population size",
+   "number of residents"
+  ],
+  "wrong": [
+   "population density",
+   "population growth",
+   "electoral votes",
+   "gdp",
+   "number of voters",
+   "land area",
+   "population change",
+   "number of cities",
+   "house seats",
+   "people per square mile",
+   "registered voters",
+   "population over 65",
+   "many"
+  ]
  },
  "world-life-expectancy": {
-  "correct": ["life expectancy by country", "average life expectancy", "life expectancy at birth", "how long people live", "life expectency", "average lifespan in years", "life span", "expected lifespan"],
-  "wrong": ["median age", "average age", "death rate", "elderly population", "infant mortality", "quality of life", "human development index", "healthcare spending", "age", "retirement age", "population over 65"]
+  "correct": [
+   "life expectancy by country",
+   "average life expectancy",
+   "life expectancy at birth",
+   "how long people live",
+   "life expectency",
+   "average lifespan in years",
+   "life span",
+   "expected lifespan"
+  ],
+  "wrong": [
+   "median age",
+   "average age",
+   "death rate",
+   "elderly population",
+   "infant mortality",
+   "quality of life",
+   "human development index",
+   "healthcare spending",
+   "age",
+   "retirement age",
+   "population over 65"
+  ]
  },
  "world-fertility": {
-  "correct": ["fertility rate by country", "births per woman", "children per woman", "average number of children per woman", "fertilty rate", "total fertility rate", "number of kids per woman", "how many children does the average woman have", "birth rate"],
-  "wrong": ["population growth", "family size", "median age", "young population", "children", "population under 15", "household size", "infant mortality", "teen pregnancy", "number of children", "marriage age", "contraception use"]
+  "correct": [
+   "fertility rate by country",
+   "births per woman",
+   "children per woman",
+   "average number of children per woman",
+   "fertilty rate",
+   "total fertility rate",
+   "number of kids per woman",
+   "how many children does the average woman have",
+   "birth rate"
+  ],
+  "wrong": [
+   "population growth",
+   "family size",
+   "median age",
+   "young population",
+   "children",
+   "population under 15",
+   "household size",
+   "infant mortality",
+   "teen pregnancy",
+   "number of children",
+   "marriage age",
+   "contraception use"
+  ]
  },
  "world-population-density": {
-  "correct": ["population density by country", "people per square km", "people per square mile", "populaton density", "density of population", "population per square kilometer", "how densely populated", "people per km2"],
-  "wrong": ["population", "total population", "land area", "urban population", "number of people", "country size", "urbanization", "largest cities", "overpopulation", "population growth", "people", "city density rankings by gdp"]
+  "correct": [
+   "population density by country",
+   "people per square km",
+   "people per square mile",
+   "populaton density",
+   "density of population",
+   "population per square kilometer",
+   "how densely populated",
+   "people per km2"
+  ],
+  "wrong": [
+   "population",
+   "total population",
+   "land area",
+   "urban population",
+   "number of people",
+   "country size",
+   "urbanization",
+   "largest cities",
+   "overpopulation",
+   "population growth",
+   "people",
+   "city density rankings by gdp",
+   "square miles",
+   "crowded"
+  ]
  },
  "world-forest-area": {
-  "correct": ["forest cover by country", "percent of land covered by forest", "forest area", "percentage of forest", "forest coverage", "forrest cover", "share of land that is forested", "tree cover", "how much forest"],
-  "wrong": ["deforestation", "rainforest", "green space", "vegetation", "national parks", "protected land", "rainfall", "biodiversity", "timber production", "deforestation rate", "agricultural land", "wilderness"]
+  "correct": [
+   "forest cover by country",
+   "percent of land covered by forest",
+   "forest area",
+   "percentage of forest",
+   "forest coverage",
+   "forrest cover",
+   "share of land that is forested",
+   "tree cover",
+   "how much forest"
+  ],
+  "wrong": [
+   "deforestation",
+   "rainforest",
+   "green space",
+   "vegetation",
+   "national parks",
+   "protected land",
+   "rainfall",
+   "biodiversity",
+   "timber production",
+   "deforestation rate",
+   "agricultural land",
+   "wilderness"
+  ]
  },
  "world-internet-users": {
-  "correct": ["internet users by country", "percent of population using the internet", "internet access", "internet penetration rate", "share of people online", "people with internet", "% of people who use the internet", "internet usage rate", "intenet access"],
-  "wrong": ["internet speed", "smartphone ownership", "mobile phone subscriptions", "broadband speed", "social media use", "computers per capita", "technology", "electricity access", "cell phones", "internet freedom", "facebook users", "internet censorship"]
+  "correct": [
+   "internet users by country",
+   "percent of population using the internet",
+   "internet access",
+   "internet penetration rate",
+   "share of people online",
+   "people with internet",
+   "% of people who use the internet",
+   "internet usage rate",
+   "intenet access"
+  ],
+  "wrong": [
+   "internet speed",
+   "smartphone ownership",
+   "mobile phone subscriptions",
+   "broadband speed",
+   "social media use",
+   "computers per capita",
+   "technology",
+   "electricity access",
+   "cell phones",
+   "internet freedom",
+   "facebook users",
+   "internet censorship"
+  ]
  },
  "world-urban-population": {
-  "correct": ["urban population by country", "percent of people living in cities", "urbanization rate", "share of population living in urban areas", "urban population percentage", "urbanisation", "people who live in cities", "percent urban population", "urbanizaton"],
-  "wrong": ["rural population", "population density", "number of cities", "largest city population", "people living in rural areas", "city size", "megacities", "population", "housing", "industrialization", "people living in slums", "percent rural"]
+  "correct": [
+   "urban population by country",
+   "percent of people living in cities",
+   "urbanization rate",
+   "share of population living in urban areas",
+   "urban population percentage",
+   "urbanisation",
+   "people who live in cities",
+   "percent urban population",
+   "urbanizaton"
+  ],
+  "wrong": [
+   "rural population",
+   "population density",
+   "number of cities",
+   "largest city population",
+   "people living in rural areas",
+   "city size",
+   "megacities",
+   "population",
+   "housing",
+   "industrialization",
+   "people living in slums",
+   "percent rural"
+  ]
  },
  "world-gdp-per-capita": {
-  "correct": ["gdp per capita by country", "gdp per person", "income per capita", "per capita gdp", "gdp per capta", "average income per person", "gross domestic product per person", "gdp per capita in us dollars", "average income"],
-  "wrong": ["gdp", "total gdp", "economy size", "poverty rate", "cost of living", "economic growth", "gdp growth", "human development index", "minimum wage", "national debt", "economy", "richest people"]
+  "correct": [
+   "gdp per capita by country",
+   "gdp per person",
+   "income per capita",
+   "per capita gdp",
+   "gdp per capta",
+   "average income per person",
+   "gross domestic product per person",
+   "gdp per capita in us dollars",
+   "average income"
+  ],
+  "wrong": [
+   "gdp",
+   "total gdp",
+   "economy size",
+   "poverty rate",
+   "cost of living",
+   "economic growth",
+   "gdp growth",
+   "human development index",
+   "minimum wage",
+   "national debt",
+   "economy",
+   "richest people"
+  ]
  },
  "world-over-65": {
-  "correct": ["population over 65 by country", "percent of population aged 65 and over", "elderly population share", "share of people over 65", "percentage of old people", "senior citizen population", "people aged 65+", "proportion of elderly", "percent elderly"],
-  "wrong": ["median age", "life expectancy", "average age", "retirement age", "aging", "population under 15", "birth rate", "age", "young population", "pension spending", "youth population", "death rate"]
+  "correct": [
+   "population over 65 by country",
+   "percent of population aged 65 and over",
+   "elderly population share",
+   "share of people over 65",
+   "percentage of old people",
+   "senior citizen population",
+   "people aged 65+",
+   "proportion of elderly",
+   "percent elderly"
+  ],
+  "wrong": [
+   "median age",
+   "life expectancy",
+   "average age",
+   "retirement age",
+   "aging",
+   "population under 15",
+   "birth rate",
+   "age",
+   "young population",
+   "pension spending",
+   "youth population",
+   "death rate",
+   "old"
+  ]
  },
  "world-renewable-energy": {
-  "correct": ["renewable energy share by country", "percent of energy from renewables", "renewable energy consumption", "share of renewable energy", "renewable energy use", "renewble energy", "percentage of energy that comes from renewable sources", "green energy share", "clean energy use"],
-  "wrong": ["energy consumption", "solar power", "electricity use", "co2 emissions", "oil production", "wind power", "hydropower", "nuclear power", "energy use per capita", "fossil fuel use", "electricity access", "coal consumption"]
+  "correct": [
+   "renewable energy share by country",
+   "percent of energy from renewables",
+   "renewable energy consumption",
+   "share of renewable energy",
+   "renewable energy use",
+   "renewble energy",
+   "percentage of energy that comes from renewable sources",
+   "green energy share",
+   "clean energy use"
+  ],
+  "wrong": [
+   "energy consumption",
+   "solar power",
+   "electricity use",
+   "co2 emissions",
+   "oil production",
+   "wind power",
+   "hydropower",
+   "nuclear power",
+   "energy use per capita",
+   "fossil fuel use",
+   "electricity access",
+   "coal consumption"
+  ]
  },
  "world-women-in-parliament": {
-  "correct": ["women in parliament by country", "percent of parliament seats held by women", "share of women in parliament", "female members of parliament", "women in government", "percentage of women in national parliaments", "women lawmakers", "female politicians", "women in parliment"],
-  "wrong": ["gender equality", "women", "women in the workforce", "female population", "democracy index", "gender pay gap", "women's rights", "female leaders of state history", "parliament size", "voter turnout", "female ceos", "female labor force participation"]
+  "correct": [
+   "women in parliament by country",
+   "percent of parliament seats held by women",
+   "share of women in parliament",
+   "female members of parliament",
+   "women in government",
+   "percentage of women in national parliaments",
+   "women lawmakers",
+   "female politicians",
+   "women in parliment"
+  ],
+  "wrong": [
+   "gender equality",
+   "women",
+   "women in the workforce",
+   "female population",
+   "democracy index",
+   "gender pay gap",
+   "women's rights",
+   "female leaders of state history",
+   "parliament size",
+   "voter turnout",
+   "female ceos",
+   "female labor force participation"
+  ]
  },
  "world-military-spending": {
-  "correct": ["military spending by country", "military spending as percent of gdp", "defense spending", "military expenditure share of gdp", "defence spending as a share of gdp", "military budget", "milatary spending", "how much countries spend on their military", "defense spending % of gdp"],
-  "wrong": ["military size", "number of soldiers", "army size", "military strength", "nuclear weapons", "government spending", "wars", "arms exports", "military", "active troops", "education spending", "national debt"]
+  "correct": [
+   "military spending by country",
+   "military spending as percent of gdp",
+   "defense spending",
+   "military expenditure share of gdp",
+   "defence spending as a share of gdp",
+   "military budget",
+   "milatary spending",
+   "how much countries spend on their military",
+   "defense spending % of gdp"
+  ],
+  "wrong": [
+   "military size",
+   "number of soldiers",
+   "army size",
+   "military strength",
+   "nuclear weapons",
+   "government spending",
+   "wars",
+   "arms exports",
+   "military",
+   "active troops",
+   "education spending",
+   "national debt"
+  ]
  },
  "world-agriculture-employment": {
-  "correct": ["employment in agriculture by country", "percent of workforce in agriculture", "share of workers in farming", "people working in agriculture", "agricultural employment", "percent of people who are farmers", "share of jobs in farming", "percentage of workers employed in agriculture", "farmers"],
-  "wrong": ["agriculture", "agricultural land", "farmland", "rural population", "agriculture share of gdp", "food production", "arable land", "crop production", "unemployment", "poverty", "farming", "agricultural output"]
+  "correct": [
+   "employment in agriculture by country",
+   "percent of workforce in agriculture",
+   "share of workers in farming",
+   "people working in agriculture",
+   "agricultural employment",
+   "percent of people who are farmers",
+   "share of jobs in farming",
+   "percentage of workers employed in agriculture",
+   "farmers"
+  ],
+  "wrong": [
+   "agriculture",
+   "agricultural land",
+   "farmland",
+   "rural population",
+   "agriculture share of gdp",
+   "food production",
+   "arable land",
+   "crop production",
+   "unemployment",
+   "poverty",
+   "farming",
+   "agricultural output"
+  ]
  },
  "world-infant-mortality": {
-  "correct": ["infant mortality by country", "infant mortality rate", "infant deaths per 1000 births", "baby death rate", "child mortality", "infant mortalty", "babies who die before age one", "infant death rate", "deaths of infants"],
-  "wrong": ["death rate", "mortality", "life expectancy", "birth rate", "maternal mortality", "malaria deaths", "poverty", "disease", "healthcare", "deaths", "hunger", "malnutrition rate"]
+  "correct": [
+   "infant mortality by country",
+   "infant mortality rate",
+   "infant deaths per 1000 births",
+   "baby death rate",
+   "child mortality",
+   "infant mortalty",
+   "babies who die before age one",
+   "infant death rate",
+   "deaths of infants"
+  ],
+  "wrong": [
+   "death rate",
+   "mortality",
+   "life expectancy",
+   "birth rate",
+   "maternal mortality",
+   "malaria deaths",
+   "poverty",
+   "disease",
+   "healthcare",
+   "deaths",
+   "hunger",
+   "malnutrition rate"
+  ]
  },
  "world-arable-land": {
-  "correct": ["arable land by country", "percent of land that is arable", "arable land share", "farmland percentage", "cropland", "share of land used for crops", "arible land", "land suitable for farming", "percent farmland"],
-  "wrong": ["agriculture", "farming", "food production", "forest cover", "desert", "crop production", "soil quality", "farmers", "rainfall", "wheat production", "land area", "agriculture share of gdp"]
+  "correct": [
+   "arable land by country",
+   "percent of land that is arable",
+   "arable land share",
+   "farmland percentage",
+   "cropland",
+   "share of land used for crops",
+   "arible land",
+   "land suitable for farming",
+   "percent farmland"
+  ],
+  "wrong": [
+   "agriculture",
+   "farming",
+   "food production",
+   "forest cover",
+   "desert",
+   "crop production",
+   "soil quality",
+   "farmers",
+   "rainfall",
+   "wheat production",
+   "land area",
+   "agriculture share of gdp"
+  ]
  },
  "world-electricity-access": {
-  "correct": ["access to electricity by country", "percent of population with electricity", "electricity access", "people with access to electricity", "electrification rate", "share of people who have electricity", "acess to electricity", "percentage with electricity", "households with electricity"],
-  "wrong": ["electricity consumption", "energy use", "power outages", "internet access", "electricity use per capita", "energy", "clean water access", "electricity production", "renewable energy", "infrastructure", "electricity prices", "power plants"]
+  "correct": [
+   "access to electricity by country",
+   "percent of population with electricity",
+   "electricity access",
+   "people with access to electricity",
+   "electrification rate",
+   "share of people who have electricity",
+   "acess to electricity",
+   "percentage with electricity",
+   "households with electricity"
+  ],
+  "wrong": [
+   "electricity consumption",
+   "energy use",
+   "power outages",
+   "internet access",
+   "electricity use per capita",
+   "energy",
+   "clean water access",
+   "electricity production",
+   "renewable energy",
+   "infrastructure",
+   "electricity prices",
+   "power plants"
+  ]
  },
  "world-co2-per-capita": {
-  "correct": ["co2 emissions per capita by country", "carbon emissions per person", "co2 per capita", "carbon dioxide emissions per capita", "per capita carbon emissions", "emissions per person", "carbon footprint per person", "co2 emmissions per capita", "per capita co2 emissions"],
-  "wrong": ["co2 emissions", "total emissions", "pollution", "air quality", "carbon emissions", "energy use", "oil production", "climate change", "greenhouse gas emissions", "fossil fuel use", "emissions", "air pollution"]
+  "correct": [
+   "co2 emissions per capita by country",
+   "carbon emissions per person",
+   "co2 per capita",
+   "carbon dioxide emissions per capita",
+   "per capita carbon emissions",
+   "emissions per person",
+   "carbon footprint per person",
+   "co2 emmissions per capita",
+   "per capita co2 emissions"
+  ],
+  "wrong": [
+   "co2 emissions",
+   "total emissions",
+   "pollution",
+   "air quality",
+   "carbon emissions",
+   "energy use",
+   "oil production",
+   "climate change",
+   "greenhouse gas emissions",
+   "fossil fuel use",
+   "emissions",
+   "air pollution"
+  ]
  }
 }

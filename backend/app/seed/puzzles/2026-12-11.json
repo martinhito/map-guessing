@@ -1,7 +1,7 @@
 {
  "id": "2026-12-11",
  "datasetId": "world-military-spending",
- "seedVersion": 2,
+ "seedVersion": 3,
  "imageUrl": "",
  "answer": "Military spending as a share of GDP",
  "maxGuesses": 6,
@@ -977,7 +977,7 @@
   },
   "missing": 80
  },
- "createdAt": "2026-12-10T14:40:23.227600+00:00",
+ "createdAt": "2026-12-10T14:43:30.142328+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-11"
 }

@@ -23,7 +23,7 @@ period = "2021"
 synonyms = [
   "life expectancy", "average life expectancy", "how long people live", "average lifespan", "lifespan",
   "life span", "expected lifespan", "average age at death", "how long people are expected to live",
-  "years people live", "average length of life", "longevity", "expected years of life", "life expectancy in years",
+  "average length of life", "longevity", "expected years of life", "life expectancy in years",
   "how long you live", "mean lifespan", "average age people die", "age of death",
 ]
 related = [
