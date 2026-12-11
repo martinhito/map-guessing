@@ -42,9 +42,8 @@ export default function HelpModal({ tries, onClose }: { tries: number; onClose: 
       </ul>
 
       <p className="modal-fine">
-        A new map appears at midnight, US Eastern time. Figures come straight from the publishing agency, such as the
-        CDC, the Census Bureau, NOAA, the Bureau of Labor Statistics or the World Bank; the source is named on the
-        plate once you finish.
+        A new map appears at midnight, US Eastern. The figures come straight from the agency that publishes them, named
+        once you finish.
       </p>
     </Modal>
   );
