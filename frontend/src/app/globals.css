@@ -11,17 +11,18 @@
    ========================================================================== */
 
 :root {
-  --bg: #fbf8f1;
-  --card: #fffdf8;
-  --sunk: #f1ece0;
+  /* Light mode is warm on purpose: paper under a lamp, not a white screen. */
+  --bg: #f8eed8;
+  --card: #fff6e3;
+  --sunk: #efe1c4;
   --ink: #1f1b2e;
   --mid: #5d596d;
   --edge: #1f1b2e; /* outlines and hard shadows */
-  --dash: #b9b3c6;
-  --sea: #f1ece0;
-  --graticule: #ddd6c6;
-  --nodata: #ebe6da;
-  --nodata-line: #c4bcab;
+  --dash: #c2b499;
+  --sea: #efe1c4;
+  --graticule: #dccdae;
+  --nodata: #eadcc0;
+  --nodata-line: #c3b391;
   --error: #c0392b;
   --hint: #7659c2;
   --shadow: 5px 5px 0 var(--edge);
@@ -31,8 +32,8 @@
   --background: var(--bg);
   --foreground: var(--ink);
   --card-bg: var(--card);
-  --border: #d8d2c4;
-  --border-dark: #a9a2b6;
+  --border: #dccdae;
+  --border-dark: #b3a584;
   --muted: var(--mid);
   --primary: #2c8a57;
   --primary-hover: #24754a;
@@ -48,7 +49,7 @@
   --cold-bg: rgba(207, 67, 39, 0.14);
   --hint-bg: rgba(118, 89, 194, 0.14);
   --header-bg: var(--bg);
-  --header-border: #d8d2c4;
+  --header-border: #dccdae;
 
   color-scheme: light;
 }
