@@ -7,6 +7,7 @@ import MapPlate from "@/components/MapPlate";
 import ResultModal from "@/components/ResultModal";
 import { useGame } from "@/hooks/useGame";
 import { resetPuzzle } from "@/lib/api";
+import { spellCount } from "@/lib/heat";
 import { rampVars } from "@/lib/ramp";
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 }
 
 const HELP_SEEN_KEY = "map_guess_help_seen";
+const DEFAULT_TRIES = 7; // shown only until the puzzle, which carries its own limit, has loaded
 
 function formatDate(id: string): string {
   const parsed = /^\d{4}-\d{2}-\d{2}$/.test(id) ? new Date(`${id}T12:00:00`) : null;
@@ -63,7 +65,7 @@ export default function GameClient({ puzzleId }: Props) {
             </span>
             <span>
               <strong>Can You Guess the Map?</strong>
-              <em>One map · no title · six tries</em>
+              <em>One map · no title · {spellCount(puzzle?.maxGuesses ?? DEFAULT_TRIES)} tries</em>
             </span>
           </a>
           <div className="masthead-meta">
@@ -173,7 +175,7 @@ export default function GameClient({ puzzleId }: Props) {
           onClose={() => setShowResult(false)}
         />
       )}
-      {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
+      {showHelp && <HelpModal tries={puzzle?.maxGuesses ?? DEFAULT_TRIES} onClose={() => setShowHelp(false)} />}
     </div>
   );
 }

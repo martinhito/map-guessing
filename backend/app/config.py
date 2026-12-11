@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     # Game settings
     default_similarity_threshold: float = 0.85
-    max_guesses: int = 6
+    max_guesses: int = 7
 
     # Database
     database_url: str = "sqlite:///./map_guessing.db"

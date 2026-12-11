@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import RampMeter from "./RampMeter";
-import { heatOf } from "@/lib/heat";
+import { heatOf, spellCount } from "@/lib/heat";
 import { Attempt, PuzzleResponse } from "@/lib/types";
 
 interface Props {
@@ -74,6 +74,7 @@ export default function GuessPanel({
   const takeHint = async () => {
     setConfirmHint(false);
     await onHint();
+    inputRef.current?.focus();
   };
 
   return (
@@ -84,7 +85,7 @@ export default function GuessPanel({
             ? solved
               ? "You named it. New map tomorrow."
               : "Out of guesses. The answer is on the map."
-            : "What is it showing? You get six tries."}
+            : `What is it showing? You get ${spellCount(puzzle.maxGuesses)} tries.`}
         </h2>
       </header>
 
@@ -107,7 +108,10 @@ export default function GuessPanel({
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="go"
-            disabled={busy}
+            // Read-only, not disabled, while a guess is being checked: a disabled
+            // field drops focus, and the cursor should stay put for the next guess.
+            readOnly={busy}
+            aria-busy={busy}
           />
           <button type="submit" disabled={busy || !value.trim()}>
             {busy ? <span className="spinner small" /> : "Guess"}

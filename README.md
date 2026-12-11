@@ -1,7 +1,7 @@
 # Can You Guess the Map?
 
 A daily game: one choropleth map with its title removed. Work out what it shows
-in six guesses.
+in seven guesses.
 
 - **Maps are generated, not found.** A pipeline pulls figures straight from the
   publishing agency (CDC, Census Bureau, NOAA, BLS, World Bank) and the browser

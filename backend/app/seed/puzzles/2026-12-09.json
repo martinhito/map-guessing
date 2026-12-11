@@ -1,10 +1,10 @@
 {
  "id": "2026-12-09",
  "datasetId": "us-temperature",
- "seedVersion": 3,
+ "seedVersion": 4,
  "imageUrl": "",
  "answer": "Average annual temperature",
- "maxGuesses": 6,
+ "maxGuesses": 7,
  "similarityThreshold": 0.85,
  "similarityMode": "decision",
  "answerVariants": [
@@ -460,7 +460,7 @@
   },
   "missing": 3
  },
- "createdAt": "2026-12-10T14:43:29.874980+00:00",
+ "createdAt": "2026-12-11T03:18:06.495312+00:00",
  "inEndlessPool": true,
  "scheduledDate": "2026-12-09"
 }

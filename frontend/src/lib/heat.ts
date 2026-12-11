@@ -32,4 +32,9 @@ export function heatOf(attempt: Attempt, threshold: number): Heat {
   return HEAT.cold;
 }
 
+/** "seven" for 7, so copy can follow the puzzle's own guess limit. */
+export function spellCount(n: number): string {
+  return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] ?? String(n);
+}
+
 export const HEAT_ORDER: HeatKey[] = ["cold", "cool", "warm", "hot", "burning", "correct"];

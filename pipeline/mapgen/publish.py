@@ -20,7 +20,7 @@ PREFIX = "puzzles/"
 
 # Bump this when the seed puzzles' content changes (hints, synonyms, colours).
 # On its next start the backend refreshes any seeded puzzle with a lower number.
-SEED_VERSION = 3
+SEED_VERSION = 4
 
 
 class SeedTarget:
@@ -83,7 +83,7 @@ def puzzle_document(card: dict, puzzle_id: str, image_url: str) -> dict:
         "seedVersion": SEED_VERSION,
         "imageUrl": image_url,
         "answer": answer,
-        "maxGuesses": 6,
+        "maxGuesses": 7,
         "similarityThreshold": 0.85,
         "similarityMode": "decision",
         "answerVariants": [{"text": text} for text in variants],

@@ -2,16 +2,16 @@
 
 import Modal from "./Modal";
 import RampMeter from "./RampMeter";
-import { HEAT, HEAT_ORDER } from "@/lib/heat";
+import { HEAT, HEAT_ORDER, spellCount } from "@/lib/heat";
 
-export default function HelpModal({ onClose }: { onClose: () => void }) {
+export default function HelpModal({ tries, onClose }: { tries: number; onClose: () => void }) {
   return (
     <Modal title="How to play" onClose={onClose}>
       <p className="eyebrow">How to play</p>
       <h2 className="modal-title">Every map has lost its title.</h2>
       <p className="modal-lede">
         Each day there is one map, drawn from public data. The numbers and colours are all there. What they measure
-        is not. Work out what the map shows in six guesses.
+        is not. Work out what the map shows in {spellCount(tries)} guesses.
       </p>
 
       <ol className="steps">

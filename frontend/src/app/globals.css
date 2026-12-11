@@ -1027,6 +1027,10 @@ input {
   box-shadow: 5px 5px 0 var(--s3);
 }
 
+.guess-form input:read-only {
+  color: var(--mid);
+}
+
 .guess-form input::placeholder {
   color: var(--mid);
   font-weight: 500;
